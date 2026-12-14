@@ -1,7 +1,7 @@
+
 <?php
 
 use Illuminate\Support\Str;
-use Pdo\Mysql;
 
 return [
 
@@ -49,14 +49,22 @@ return [
             'strict' => true,
             'engine' => null,
 
-            // Konfigurasi SSL/TLS untuk TiDB Cloud
-            'options' => extension_loaded('pdo_mysql') ? array_filter([
-                Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
-                Mysql::ATTR_SSL_VERIFY_SERVER_CERT => env(
-                    'MYSQL_ATTR_SSL_VERIFY_SERVER_CERT',
-                    true
-                ),
-            ], static fn ($value) => $value !== null) : [],
+            // SSL/TLS TiDB Cloud
+            // Kompatibel dengan PHP 8.3, 8.4, dan 8.5
+            'options' => extension_loaded('pdo_mysql')
+                && env('MYSQL_ATTR_SSL_CA')
+                ? [
+                    (PHP_VERSION_ID >= 80400
+                        ? \Pdo\Mysql::ATTR_SSL_CA
+                        : \PDO::MYSQL_ATTR_SSL_CA
+                    ) => base_path(env('MYSQL_ATTR_SSL_CA')),
+
+                    (PHP_VERSION_ID >= 80400
+                        ? \Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT
+                        : \PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT
+                    ) => env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT', true),
+                ]
+                : [],
         ],
 
         'mariadb' => [
@@ -74,17 +82,23 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? array_filter([
-                Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA')
-                    ? base_path(env('MYSQL_ATTR_SSL_CA'))
-                    : null,
 
-                Mysql::ATTR_SSL_VERIFY_SERVER_CERT => env(
-                    'MYSQL_ATTR_SSL_VERIFY_SERVER_CERT',
-                    true
-                ),
-            ], static fn ($value) => $value !== null) : [],
-                    ],
+            // SSL/TLS MariaDB
+            'options' => extension_loaded('pdo_mysql')
+                && env('MYSQL_ATTR_SSL_CA')
+                ? [
+                    (PHP_VERSION_ID >= 80400
+                        ? \Pdo\Mysql::ATTR_SSL_CA
+                        : \PDO::MYSQL_ATTR_SSL_CA
+                    ) => base_path(env('MYSQL_ATTR_SSL_CA')),
+
+                    (PHP_VERSION_ID >= 80400
+                        ? \Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT
+                        : \PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT
+                    ) => env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT', true),
+                ]
+                : [],
+        ],
 
         'pgsql' => [
             'driver' => 'pgsql',
