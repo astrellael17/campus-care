@@ -32,6 +32,14 @@ export default defineConfig({
                 'resources/css/pengaduan.css',
                 'resources/js/pengaduan.js',
 
+                // Pemeriksaan Awal DASS-21
+                'resources/css/dass21.css',
+                'resources/js/dass21.js',
+
+                // Halaman Konfirmasi Pemeriksaan Awal
+                'resources/css/hasil-dass.css',
+                'resources/js/hasil-dass.js',
+
                 // Tracking
                 'resources/css/tracking.css',
 
