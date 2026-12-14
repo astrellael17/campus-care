@@ -1,0 +1,1183 @@
+/* =========================================
+   CAMPUSCARE - MULTI ROLE DASHBOARD
+   ========================================= */
+
+:root {
+    --primary: #0067C1;
+    --primary-dark: #00315B;
+    --primary-soft: #EAF4FF;
+    --dark: #08183F;
+    --text: #193654;
+    --muted: #647D99;
+    --border: #D4E6FA;
+    --background: #FFFFFF;
+
+    /* Design System CampusCare */
+    --cc-dominant: #EAF4FF;
+    --cc-secondary: #D6EAFE;
+    --cc-accent: #0067C1;
+    --cc-accent-hover: #003F7E;
+    --cc-accent-dark: #00315B;
+    --cc-surface: #FFFFFF;
+    --cc-border: #D4E6FA;
+    --cc-text: #08183F;
+    --cc-text-secondary: #193654;
+    --cc-muted: #647D99;
+
+    /* Layout */
+    --cc-navbar-height: 70px;
+    --cc-sidebar-width: 16%;
+    --cc-content-gap: 27px;
+}
+
+
+/* =========================================
+   1. GLOBAL RESET
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--dark);
+    font-family: "DM Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   2. NAVBAR
+   ========================================= */
+
+.dashboard-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+
+    height: var(--cc-navbar-height);
+    padding: 0 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar-brand-area,
+.navbar-right,
+.navbar-role {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand-area {
+    gap: 14px;
+}
+
+.dashboard-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--dark);
+
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.dashboard-brand-icon {
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 11px;
+
+    background: linear-gradient(
+        135deg,
+        #0067C1,
+        #00315B
+    );
+
+    color: #ffffff;
+    font-size: 24px;
+}
+
+.brand-dot {
+    color: var(--primary);
+}
+
+.navbar-right {
+    gap: 20px;
+}
+
+.navbar-role {
+    gap: 11px;
+}
+
+.role-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+
+    background: var(--primary);
+    color: #ffffff;
+
+    font-weight: 800;
+}
+
+.navbar-role strong,
+.navbar-role small {
+    display: block;
+}
+
+.navbar-role strong {
+    font-size: 12px;
+}
+
+.navbar-role small {
+    margin-top: 2px;
+
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.logout-button {
+    padding: 9px 15px;
+
+    border: 1px solid var(--primary);
+    border-radius: 11px;
+
+    background: var(--primary);
+    color: #FFFFFF;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background: var(--primary-dark);
+}
+
+.sidebar-toggle {
+    display: none;
+
+    border: none;
+
+    background: transparent;
+    color: var(--primary);
+
+    font-size: 23px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   3. MAIN LAYOUT
+   ========================================= */
+
+.dashboard-container {
+    display: flex;
+
+    min-height: calc(
+        100vh - var(--cc-navbar-height)
+    );
+}
+
+
+/* =========================================
+   4. SIDEBAR DASAR
+   ========================================= */
+
+.dashboard-sidebar {
+    position: sticky;
+    top: var(--cc-navbar-height);
+
+    flex: 0 0 var(--cc-sidebar-width);
+    width: var(--cc-sidebar-width);
+
+    height: calc(
+        100vh - var(--cc-navbar-height)
+    );
+
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 26px 15px 18px;
+
+    background: linear-gradient(110deg, #0067C1 25%, #00315B 100%);
+
+    border: none;
+    border-radius: 0 18px 0 0;
+    color: #FFFFFF;
+}
+
+.sidebar-label,
+.sidebar-section-label {
+    padding: 0 15px;
+
+    color: #FFFFFF;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.sidebar-label {
+    margin-bottom: 16px;
+}
+
+.sidebar-section-label {
+    margin: 23px 0 10px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    min-height: 46px;
+    padding: 11px 14px;
+
+    border-radius: 10px;
+
+    color: #FFFFFF;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+a.sidebar-link:hover {
+    background: #EAF4FF;
+    color: var(--primary);
+}
+
+.sidebar-link.active {
+    position: relative;
+
+    background: #D6EAFE;
+    color: var(--primary);
+
+    font-weight: 700;
+}
+
+.sidebar-link.active::before {
+    content: none;
+    display: none;
+}
+
+.sidebar-icon {
+    width: 19px;
+    flex-shrink: 0;
+
+    text-align: center;
+
+    color: inherit;
+    font-size: 19px;
+}
+
+.sidebar-disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.sidebar-disabled small {
+    margin-left: auto;
+    font-size: 9px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+
+    padding: 25px 13px 10px;
+}
+
+.sidebar-heart {
+    display: none;
+}
+
+.sidebar-bottom p {
+    max-width: 180px;
+
+    margin: 4px 0 12px;
+
+    color: #FFFFFF;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.sidebar-small-line {
+    width: 30px;
+    height: 3px;
+
+    border-radius: 5px;
+
+    background: #FFFFFF;
+}
+
+
+/* =========================================
+   5. CONTENT
+   ========================================= */
+
+.dashboard-main {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 0 27px 22px;
+}
+
+
+/* =========================================
+   6. HERO DASHBOARD
+   ========================================= */
+
+.dashboard-hero {
+    position: relative;
+
+    overflow: hidden;
+
+    margin-bottom: 20px;
+    padding: 26px 28px;
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    background: linear-gradient(90deg, #0067C1 0%, #00315B 100%);
+    color: #FFFFFF;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-eyebrow {
+    color: #FFFFFF;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.dashboard-hero h1 {
+    margin: 9px 0;
+
+    font-size: clamp(24px, 3vw, 34px);
+    letter-spacing: -1px;
+}
+
+.dashboard-hero p {
+    max-width: 650px;
+
+    margin: 0;
+
+    color: #FFFFFF;
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.hero-decoration {
+    position: absolute;
+
+    right: 48px;
+    top: -49px;
+
+    color: rgba(0, 103, 193, 0.12);
+
+    font-size: 230px;
+    line-height: 1;
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   7. ROLE INFORMATION
+   ========================================= */
+
+.dashboard-role-banner {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 18px;
+    padding: 15px 19px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.role-banner-icon {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 13px;
+
+    background: var(--primary-soft);
+    color: var(--primary);
+
+    font-size: 24px;
+}
+
+.role-banner-text {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.role-banner-text strong {
+    font-size: 12px;
+}
+
+.role-banner-text p {
+    margin: 5px 0 0;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.role-banner-badge {
+    padding: 9px 13px;
+
+    border-radius: 9px;
+
+    background: #0067C1;
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   8. STAT CARDS
+   ========================================= */
+
+.stats-grid {
+    display: grid;
+
+    grid-template-columns: repeat(
+        4,
+        minmax(0, 1fr)
+    );
+
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    min-width: 0;
+    padding: 20px 16px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.stat-card-icon {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 51px;
+    height: 51px;
+
+    border-radius: 13px;
+
+    background: #EAF4FF;
+    color: var(--primary);
+
+    font-size: 26px;
+}
+
+.stat-card-content {
+    min-width: 0;
+}
+
+.stat-card-content span {
+    display: block;
+
+    color: #647D99;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.stat-card-content strong {
+    display: block;
+
+    margin-top: 4px;
+
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   9. CHARTS AND PANELS
+   ========================================= */
+
+.dashboard-chart-grid {
+    display: grid;
+
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.dashboard-panel {
+    min-width: 0;
+
+    padding: 20px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.panel-heading h2,
+.privacy-panel h2 {
+    margin: 0;
+
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.panel-tag {
+    padding: 7px 10px;
+
+    border: 1px solid #D4E6FA;
+    border-radius: 8px;
+
+    color: #647D99;
+
+    font-size: 10px;
+
+    white-space: nowrap;
+}
+
+.chart-bar-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+}
+
+.chart-bar-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    margin-bottom: 7px;
+
+    font-size: 11px;
+}
+
+.chart-bar-label span {
+    color: #193654;
+}
+
+.chart-bar-label strong {
+    color: var(--primary);
+}
+
+.chart-bar-track {
+    height: 13px;
+
+    overflow: hidden;
+
+    background: #EAF4FF;
+
+    border-radius: 10px;
+}
+
+.chart-bar-fill {
+    height: 100%;
+    min-width: 2px;
+
+    background: linear-gradient(
+        90deg,
+        #0067C1,
+        #78B7F5
+    );
+
+    border-radius: inherit;
+}
+
+.chart-bar-fill-light {
+    background: linear-gradient(
+        90deg,
+        #78B7F5,
+        #D6EAFE
+    );
+}
+
+.empty-state {
+    padding: 35px 12px;
+
+    border-radius: 10px;
+
+    background: #F7FAFE;
+    color: var(--muted);
+
+    font-size: 12px;
+
+    text-align: center;
+}
+
+.dashboard-footnote {
+    margin: -5px 0 17px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   10. BOTTOM PANELS
+   ========================================= */
+
+.dashboard-lower-grid {
+    display: grid;
+
+    grid-template-columns: 1.5fr 1fr;
+
+    gap: 15px;
+}
+
+.panel-description {
+    margin: 0 0 18px;
+
+    color: #647D99;
+
+    font-size: 12px;
+    line-height: 1.85;
+}
+
+.dashboard-primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+    padding: 11px 18px;
+
+    border-radius: 9px;
+
+    background: linear-gradient(
+        115deg,
+        #0067C1,
+        #00315B
+    );
+
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.dashboard-primary-button:hover {
+    background: var(--primary-dark);
+    color: #ffffff;
+}
+
+.privacy-panel {
+    background: linear-gradient(
+        130deg,
+        #F7FAFE,
+        #EAF4FF
+    );
+}
+
+.privacy-panel-icon {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    margin-bottom: 14px;
+
+    border-radius: 12px;
+
+    background: #D6EAFE;
+    color: var(--primary);
+
+    font-size: 23px;
+}
+
+.privacy-panel p {
+    color: #647D99;
+
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.privacy-line {
+    width: 35px;
+    height: 3px;
+
+    margin: 18px 0;
+
+    border-radius: 4px;
+
+    background: var(--primary);
+}
+
+.privacy-panel > span {
+    color: #647D99;
+
+    font-size: 10px;
+}
+
+
+/* =========================================
+   11. DATA PENGADUAN TABLE
+   ========================================= */
+
+.report-search {
+    display: flex;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.report-search input {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 12px 14px;
+
+    border: 1px solid #D4E6FA;
+    border-radius: 9px;
+
+    outline: none;
+
+    color: var(--dark);
+
+    font-size: 12px;
+}
+
+.report-search input:focus {
+    border-color: var(--primary);
+}
+
+.report-search button {
+    padding: 10px 20px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: var(--primary);
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+.table-responsive {
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+.dashboard-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 11px;
+
+    text-align: left;
+}
+
+.dashboard-table th {
+    padding: 13px 11px;
+
+    background: #EAF4FF;
+
+    color: #193654;
+
+    white-space: nowrap;
+}
+
+.dashboard-table td {
+    padding: 15px 11px;
+
+    border-bottom: 1px solid #E3EDF8;
+
+    color: #193654;
+}
+
+.report-number {
+    color: var(--dark) !important;
+
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+.report-status {
+    display: inline-block;
+
+    padding: 6px 10px;
+
+    border-radius: 15px;
+
+    background: #fff0db;
+    color: #a56a0c;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.table-empty {
+    padding: 30px !important;
+
+    text-align: center;
+}
+
+.pagination-links {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 20px;
+
+    font-size: 11px;
+}
+
+.pagination-links a {
+    color: var(--primary);
+
+    font-weight: 700;
+}
+
+.pagination-links span {
+    color: #647D99;
+}
+
+
+/* =========================================
+   12. LOGO CAMPUSCARE
+   ========================================= */
+
+.dashboard-logo {
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+
+    object-fit: contain;
+
+    border-radius: 11px;
+}
+
+
+/* =========================================
+   13. RESPONSIVE DASAR - LAPTOP
+   ========================================= */
+
+@media (max-width: 1200px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+    }
+
+}
+
+
+/* =========================================
+   14. RESPONSIVE DASAR - TABLET
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .sidebar-toggle {
+        display: block;
+    }
+
+    .dashboard-sidebar {
+        position: fixed;
+
+        top: var(--cc-navbar-height);
+        left: 0;
+        bottom: 0;
+
+        z-index: 190;
+
+        height: calc(
+            100dvh - var(--cc-navbar-height)
+        );
+
+        transform: translateX(-110%);
+
+        transition: transform 0.25s ease;
+
+        box-shadow:
+            15px 0 35px rgba(0, 49, 91, 0.12);
+    }
+
+    .dashboard-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .sidebar-backdrop {
+        position: fixed;
+
+        inset: var(--cc-navbar-height) 0 0;
+
+        z-index: 180;
+
+        background: rgba(0, 24, 63, 0.35);
+    }
+
+    .dashboard-main {
+        width: 100%;
+
+        padding: 20px 18px 35px;
+    }
+
+}
+
+
+/* =========================================
+   15. RESPONSIVE DASAR - HANDPHONE
+   ========================================= */
+
+@media (max-width: 680px) {
+
+    .dashboard-navbar {
+        padding: 0 14px;
+    }
+
+    .dashboard-brand {
+        gap: 7px;
+
+        font-size: 17px;
+    }
+
+    .dashboard-brand-icon {
+        width: 34px;
+        height: 34px;
+
+        font-size: 21px;
+    }
+
+    .dashboard-logo {
+        width: 35px;
+        height: 35px;
+
+        border-radius: 9px;
+    }
+
+    .navbar-role div {
+        display: none;
+    }
+
+    .navbar-right {
+        gap: 8px;
+    }
+
+    .logout-button {
+        padding: 8px 10px;
+    }
+
+    .dashboard-main {
+        padding: 15px 12px 28px;
+    }
+
+    .dashboard-hero {
+        padding: 23px 18px;
+    }
+
+    .hero-decoration {
+        right: -10px;
+
+        opacity: 0.5;
+    }
+
+    .dashboard-role-banner {
+        flex-wrap: wrap;
+
+        padding: 13px;
+    }
+
+    .role-banner-badge {
+        margin-left: 62px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+
+        gap: 9px;
+    }
+
+    .stat-card {
+        gap: 9px;
+        padding: 14px 10px;
+    }
+
+    .stat-card-icon {
+        width: 37px;
+        height: 37px;
+
+        font-size: 20px;
+    }
+
+    .stat-card-content span {
+        font-size: 10px;
+    }
+
+    .stat-card-content strong {
+        font-size: 21px;
+    }
+
+    .dashboard-chart-grid,
+    .dashboard-lower-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-panel {
+        padding: 17px;
+    }
+
+    .panel-heading {
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* =========================================
+   16. RESPONSIVE DASAR - HANDPHONE KECIL
+   ========================================= */
+
+@media (max-width: 380px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .role-avatar {
+        display: none;
+    }
+
+}
+
+
+
+/* Sidebar dasar untuk halaman internal tanpa override khusus. */
+@media (max-width: 1024px) and (min-width: 901px) {
+    .dashboard-sidebar { flex-basis: 220px; width: 220px; }
+}
+@media (max-width: 900px) {
+    .dashboard-sidebar { width: min(245px, 85vw); border-radius: 0; }
+}
+.dashboard-main:has(#statistikLaporanPage) { padding-top: 0; }
+.sidebar-link:focus-visible, .logout-button:focus-visible, .sidebar-toggle:focus-visible {
+    outline: 2px solid #78B7F5; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .sidebar-link, .dashboard-sidebar, .logout-button { transition: none; }
+}

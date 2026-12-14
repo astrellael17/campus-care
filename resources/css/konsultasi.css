@@ -1,0 +1,1646 @@
+
+/* ============================================================
+   1. RESET DAN VARIABEL
+   ============================================================ */
+
+:root {
+    --kc-primary: #0067C1;
+    --kc-primary-dark: #00315B;
+    --kc-primary-hover: #00549E;
+    --kc-dark: #12304A;
+    --kc-text: #29445B;
+    --kc-muted: #596D82;
+    --kc-pink: #EAF3FF;
+    --kc-pink-light: #F5F9FF;
+    --kc-pink-border: #C8DDF5;
+    --kc-border: #DCE7F2;
+    --kc-white: #ffffff;
+    --kc-background: #FFFFFF;
+    --kc-success: #27835b;
+    --kc-warning: #ae771f;
+    --kc-danger: #af4151;
+    --kc-shadow: 0 8px 28px rgba(0, 49, 91, 0.055);
+    --kc-content-width: var(--cc-user-max-width, 1400px);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--kc-background);
+    color: var(--kc-dark);
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+a {
+    color: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ============================================================
+   2. BANNER KONSULTASI
+   ============================================================ */
+
+.konsultasi-hero,
+.konsultasi-hero-aligned {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: var(--cc-user-container-width, min(calc(100% - 64px), var(--kc-content-width)));
+    min-height: 120px;
+    margin: 0 auto;
+    overflow: hidden;
+    background: linear-gradient(
+        110deg,
+        #0067C1 0%,
+        #00549E 55%,
+        #00315B 100%
+    );
+    border: 1px solid rgba(0, 49, 91, 0.08);
+    border-top: none;
+    border-radius: 0 0 13px 13px;
+}
+
+.konsultasi-hero::before,
+.konsultasi-hero::after {
+    content: none;
+    display: none;
+}
+
+.konsultasi-hero-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 16px 24px;
+}
+
+.konsultasi-eyebrow {
+    display: block;
+    width: fit-content;
+    margin: 0 0 8px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    color: #DCEBFA;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    line-height: 1.5;
+}
+
+.konsultasi-hero h1 {
+    max-width: 930px;
+    margin: 0 0 8px;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    line-height: 1.25;
+}
+
+.konsultasi-hero p {
+    max-width: 850px;
+    margin: 0;
+    color: #F2F7FD;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.65;
+}
+
+/* ============================================================
+   3. KONTEN UTAMA
+   ============================================================ */
+
+.konsultasi-main,
+.konsultasi-main-compact {
+    width: var(--cc-user-container-width, min(calc(100% - 64px), var(--kc-content-width)));
+    margin: 13px auto 45px;
+}
+
+.konsultasi-panel,
+.konsultasi-panel-compact {
+    width: 100%;
+    min-width: 0;
+    padding: 17px 20px 19px;
+    background: var(--kc-white);
+    border: 1px solid #DCE7F2;
+    border-radius: 18px;
+    box-shadow: var(--kc-shadow);
+}
+
+/* ============================================================
+   4. PESAN SUKSES DAN ERROR PENDAFTARAN
+   ============================================================ */
+
+.konsultasi-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 16px;
+    padding: 13px 15px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.konsultasi-alert > span:first-child {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.konsultasi-alert p {
+    margin: 0;
+}
+
+.konsultasi-alert-error {
+    background: #fff0f3;
+    border-color: #f1cbd6;
+    color: #993450;
+}
+
+.konsultasi-alert-error > span:first-child {
+    background: #f9dce5;
+    color: #a02c4a;
+}
+
+.konsultasi-alert-error strong {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 800;
+}
+
+.konsultasi-alert-error ul {
+    margin: 5px 0 0;
+    padding-left: 18px;
+}
+
+.konsultasi-alert-error li {
+    margin-bottom: 3px;
+}
+
+/* ============================================================
+   5. TAB JADWAL DAN RIWAYAT KONSULTASI
+   ============================================================ */
+
+.konsultasi-tabs {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    margin-bottom: 13px;
+    border-bottom: 1px solid #DCE7F2;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.konsultasi-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    flex-shrink: 0;
+    min-width: 215px;
+    min-height: 46px;
+    padding: 10px 17px;
+    background: #ffffff;
+    border: 1px solid #DCE7F2;
+    border-bottom: 3px solid transparent;
+    border-radius: 11px 11px 0 0;
+    color: #29445B;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.konsultasi-tab:hover {
+    background: #F2F7FD;
+    color: var(--kc-primary);
+}
+
+.konsultasi-tab.active {
+    background: #EAF3FF;
+    border-bottom-color: var(--kc-primary);
+    color: var(--kc-primary);
+}
+
+.konsultasi-tab > span:first-child {
+    color: var(--kc-primary);
+    font-size: 15px;
+    line-height: 1;
+}
+
+.konsultasi-tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 6px;
+    background: var(--kc-primary);
+    border-radius: 20px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* ============================================================
+   6. JUDUL BAGIAN KONSULTASI
+   ============================================================ */
+
+.konsultasi-tab-content,
+.konsultasi-tab-content-compact {
+    min-width: 0;
+}
+
+.konsultasi-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.konsultasi-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    background: #EAF3FF;
+    border-radius: 12px;
+    color: var(--kc-primary);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.konsultasi-section-heading h2 {
+    margin: 0 0 4px;
+    color: var(--kc-dark);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.35;
+}
+
+.konsultasi-section-heading p {
+    margin: 0;
+    color: var(--kc-muted);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+/* ============================================================
+   7. INFORMASI PENDAFTARAN
+   ============================================================ */
+
+.konsultasi-info-box {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 12px;
+    margin-bottom: 11px;
+    background: #F2F7FD;
+    border: 1px solid #C8DDF5;
+    border-radius: 10px;
+}
+
+.konsultasi-info-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 23px;
+    height: 23px;
+    background: #DCEBFA;
+    border-radius: 50%;
+    color: var(--kc-primary);
+    font-size: 15px;
+    line-height: 1;
+}
+
+.konsultasi-info-box p {
+    margin: 0;
+    color: #536B82;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.konsultasi-info-box strong,
+.konsultasi-info-box b {
+    color: #00315B;
+}
+
+/* Pemilihan nomor laporan pendampingan */
+.konsultasi-report-selector {
+    padding: 12px 14px;
+    background: #F5F9FF;
+}
+
+.konsultasi-report-selector form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    width: 100%;
+    min-width: 0;
+}
+
+.konsultasi-report-selector label {
+    color: var(--kc-primary-dark);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.konsultasi-report-selector select {
+    flex: 1 1 220px;
+    min-width: 0;
+    max-width: 340px;
+    min-height: 44px;
+    padding: 8px 12px;
+    background: var(--kc-white);
+    border: 1px solid var(--kc-pink-border);
+    border-radius: 8px;
+    color: var(--kc-dark);
+    font-size: 14px;
+}
+
+.konsultasi-report-selector select:focus-visible {
+    outline: 3px solid rgba(0, 103, 193, 0.35);
+    outline-offset: 2px;
+}
+
+.konsultasi-report-selector .konsultasi-empty-action {
+    margin-top: 0;
+    border: 1px solid var(--kc-primary);
+    font-size: 14px;
+}
+
+.konsultasi-report-selector > p {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .konsultasi-report-selector form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .konsultasi-report-selector select {
+        flex: none;
+        width: 100%;
+        max-width: none;
+        font-size: 16px;
+    }
+
+    .konsultasi-report-selector .konsultasi-empty-action {
+        width: 100%;
+        min-height: 44px;
+    }
+}
+
+/* ============================================================
+   8. GRID JADWAL KONSULTASI
+   ============================================================ */
+
+.konsultasi-schedule-grid,
+.konsultasi-schedule-grid-compact {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+    margin-bottom: 12px;
+}
+
+.konsultasi-schedule-card,
+.konsultasi-schedule-card-compact {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 14px 15px;
+    background: #ffffff;
+    border: 1px solid #C8DDF5;
+    border-radius: 13px;
+    box-shadow: 0 3px 13px rgba(0, 49, 91, 0.035);
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.konsultasi-schedule-card:hover {
+    transform: translateY(-2px);
+    border-color: #A9C9E8;
+    box-shadow: 0 7px 18px rgba(0, 49, 91, 0.075);
+}
+
+/* ============================================================
+   9. PROFIL TIM KONSELING
+   ============================================================ */
+
+.konsultasi-card-profile {
+    --kc-profile-avatar-size: 50px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: var(--kc-profile-avatar-size);
+}
+
+.konsultasi-avatar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 37px;
+    height: 37px;
+    overflow: hidden;
+    background: linear-gradient(
+        135deg,
+        #EAF3FF,
+        #DCEBFA
+    );
+    border: 1px solid #C8DDF5;
+    border-radius: 50%;
+    color: #0067C1;
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* ============================================================
+   FOTO DINAMIS ANGGOTA TIM KONSELING
+   ============================================================ */
+
+/*
+   Foto berasal dari foto_path pada database
+   melalui Laravel Storage disk public.
+
+   Aturan ini hanya memengaruhi foto di dalam
+   avatar, tanpa mengubah ukuran atau desain card.
+
+   Jika foto gagal dimuat, fallback avatar
+   pada Blade tetap terlihat.
+*/
+
+/* Ukuran khusus kartu jadwal; avatar riwayat tetap seperti semula. */
+.konsultasi-card-profile > .konsultasi-avatar {
+    width: var(--kc-profile-avatar-size);
+    height: var(--kc-profile-avatar-size);
+    border: 1px solid var(--kc-pink-border);
+    font-size: 24px;
+}
+
+.konsultasi-avatar img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+}
+
+/* ============================================================
+   INFORMASI PROFIL ANGGOTA
+   ============================================================ */
+
+.konsultasi-profile-info {
+    min-width: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.konsultasi-profile-info h3 {
+    margin: 0 0 3px;
+    color: #12304A;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.konsultasi-profile-info p {
+    margin: 0;
+    color: #596D82;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.konsultasi-profile-info small {
+    display: block;
+    margin-top: 3px;
+    color: #596D82;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.konsultasi-card-divider {
+    width: 100%;
+    height: 1px;
+    margin: 10px 0;
+    background: #DCE7F2;
+}
+
+/* ============================================================
+   10. DETAIL JADWAL KONSULTASI
+   ============================================================ */
+
+.konsultasi-card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 9px;
+}
+
+.konsultasi-detail-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    color: #29445B;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.konsultasi-detail-row > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.konsultasi-detail-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    color: #0067C1;
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* ============================================================
+   11. STATUS KUOTA JADWAL
+   ============================================================ */
+
+.konsultasi-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: auto;
+    margin-bottom: 8px;
+}
+
+.konsultasi-card-meta small {
+    color: #596D82;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.konsultasi-slot-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 26px;
+    padding: 4px 9px;
+    border: 1px solid transparent;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.konsultasi-slot-status.is-available {
+    background: #e9f8ef;
+    border-color: #cfeadb;
+    color: #2c8156;
+}
+
+.konsultasi-slot-status.is-full {
+    background: #fff0e0;
+    border-color: #f4dec3;
+    color: #ad741e;
+}
+
+/* ============================================================
+   12. TOMBOL PENDAFTARAN KONSULTASI
+   ============================================================ */
+
+.konsultasi-register-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 7px 12px;
+    background: linear-gradient(
+        110deg,
+        #0067C1,
+        #00549E
+    );
+    border: 1px solid #0067C1;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: center;
+    transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.konsultasi-register-button:hover:not(:disabled) {
+    background: #00315B;
+    box-shadow: 0 5px 14px rgba(0, 75, 140, 0.18);
+    transform: translateY(-1px);
+}
+
+.konsultasi-register-button:disabled {
+    background: #E8EEF5;
+    border-color: #E8EEF5;
+    color: #8A9AAD;
+    box-shadow: none;
+    transform: none;
+}
+
+/* ============================================================
+   13. STATISTIK RIWAYAT KONSULTASI
+   ============================================================ */
+
+.konsultasi-history-summary,
+.konsultasi-history-summary.konsultasi-history-summary-compact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 230px));
+    justify-content: start;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+.konsultasi-history-summary > div,
+.konsultasi-history-summary-compact .konsultasi-history-stat-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+    min-height: 82px;
+    padding: 16px 18px;
+    background: #F5F9FF;
+    border: 1px solid #DCE7F2;
+    border-radius: 12px;
+}
+
+.konsultasi-history-summary span {
+    color: #596D82;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.konsultasi-history-summary strong {
+    color: var(--kc-primary);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+/* ============================================================
+   14. DAFTAR RIWAYAT KONSULTASI
+   ============================================================ */
+
+.konsultasi-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.konsultasi-history-card {
+    min-width: 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #DCE7F2;
+    border-radius: 15px;
+    box-shadow: 0 3px 13px rgba(0, 49, 91, 0.035);
+}
+
+.konsultasi-history-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 15px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #DCE7F2;
+}
+
+.konsultasi-history-person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.konsultasi-history-person h3 {
+    margin: 0 0 5px;
+    color: #12304A;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.konsultasi-history-person small {
+    display: block;
+    color: #596D82;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.konsultasi-history-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.konsultasi-history-details > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.konsultasi-history-details span {
+    color: #596D82;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.konsultasi-history-details strong {
+    color: #29445B;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+/* ============================================================
+   15. BADGE STATUS RIWAYAT
+   ============================================================ */
+
+.konsultasi-history-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 28px;
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.konsultasi-history-status.status-menunggu_konfirmasi {
+    background: #fff3df;
+    border-color: #f4dfbb;
+    color: #9c711e;
+}
+
+.konsultasi-history-status.status-dijadwalkan {
+    background: #edf3ff;
+    border-color: #d7e4fa;
+    color: #4f6cab;
+}
+
+.konsultasi-history-status.status-selesai {
+    background: #e8f7ef;
+    border-color: #cbead8;
+    color: #2d8258;
+}
+
+.konsultasi-history-status.status-dibatalkan {
+    background: #fff0f1;
+    border-color: #f2d4d9;
+    color: #aa5260;
+}
+
+/* ============================================================
+   16. PESAN STATUS RIWAYAT
+   ============================================================ */
+
+.konsultasi-history-message {
+    margin-top: 17px;
+    padding: 12px 15px;
+    background: #fff6e9;
+    border: 1px solid #f5e6c9;
+    border-radius: 9px;
+    color: #8d6c39;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.konsultasi-history-message.is-confirmed {
+    background: #eff4ff;
+    border-color: #dde7fa;
+    color: #536fa1;
+}
+
+.konsultasi-history-message.is-completed {
+    background: #ecf8f1;
+    border-color: #d3ebdd;
+    color: #387d58;
+}
+
+.konsultasi-history-message.is-cancelled {
+    background: #fff1f3;
+    border-color: #f1d8de;
+    color: #a45b68;
+}
+
+/* ============================================================
+   17. JADWAL DAN RIWAYAT KOSONG
+   ============================================================ */
+
+.konsultasi-empty-state {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 245px;
+    padding: 37px 20px;
+    background: #F8FBFF;
+    border: 1px dashed #C8DDF5;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.konsultasi-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 14px;
+    background: #EAF3FF;
+    border-radius: 50%;
+    color: #0067C1;
+    font-size: 27px;
+}
+
+.konsultasi-empty-state h3 {
+    margin: 0 0 8px;
+    color: #12304A;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.konsultasi-empty-state p {
+    max-width: 410px;
+    margin: 0;
+    color: #596D82;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.konsultasi-empty-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 18px;
+    padding: 10px 17px;
+    background: var(--kc-primary);
+    border-radius: 9px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.konsultasi-empty-action:hover {
+    background: var(--kc-primary-dark);
+    color: #ffffff;
+}
+
+/* ============================================================
+   18. PAGINASI LARAVEL
+   ============================================================ */
+
+.konsultasi-pagination {
+    max-width: 100%;
+    margin: 20px 0;
+    padding-top: 18px;
+    border-top: 1px solid #DCE7F2;
+    overflow-x: auto;
+}
+
+.konsultasi-pagination nav {
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+.konsultasi-pagination a,
+.konsultasi-pagination span {
+    font-size: 14px;
+}
+
+.konsultasi-pagination a {
+    text-decoration: none;
+}
+
+.konsultasi-pagination a:hover {
+    color: var(--kc-primary);
+}
+
+/* ============================================================
+   19. MODAL KONFIRMASI PENDAFTARAN
+   ============================================================ */
+
+.konsultasi-modal {
+    position: fixed;
+    width: min(92vw, 530px);
+    max-width: 530px;
+    max-height: min(88vh, 760px);
+    padding: 0;
+    background: #ffffff;
+    border: 1px solid #C8DDF5;
+    border-radius: 19px;
+    color: #12304A;
+    font-family: "DM Sans", Arial, sans-serif;
+    box-shadow: 0 24px 85px rgba(0, 35, 68, 0.27);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.konsultasi-modal:not([open]) {
+    display: none;
+}
+
+.konsultasi-modal::backdrop {
+    background: rgba(0, 31, 59, 0.62);
+    backdrop-filter: blur(4px);
+}
+
+.konsultasi-modal[open] {
+    animation: konsultasi-modal-enter 0.2s ease-out;
+}
+
+@keyframes konsultasi-modal-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ============================================================
+   20. HEADER MODAL
+   ============================================================ */
+
+.konsultasi-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 25px 27px 21px;
+    background: linear-gradient(
+        115deg,
+        #F5F9FF,
+        #EAF3FF
+    );
+    border-bottom: 1px solid #DCE7F2;
+}
+
+.konsultasi-modal-header > div {
+    min-width: 0;
+}
+
+.konsultasi-modal-eyebrow {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--kc-primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.konsultasi-modal-header h2 {
+    margin: 0 0 8px;
+    color: #12304A;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.konsultasi-modal-header p {
+    max-width: 360px;
+    margin: 0;
+    color: #596D82;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.konsultasi-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    background: #ffffff;
+    border: 1px solid #C8DDF5;
+    border-radius: 9px;
+    color: #0067C1;
+    font-size: 23px;
+    line-height: 1;
+}
+
+.konsultasi-modal-close:hover {
+    background: #EAF3FF;
+}
+
+/* ============================================================
+   21. ISI MODAL KONFIRMASI
+   ============================================================ */
+
+.konsultasi-modal-body {
+    padding: 23px 27px;
+}
+
+.konsultasi-confirmation-card {
+    background: #F8FBFF;
+    border: 1px solid #DCE7F2;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.konsultasi-confirmation-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #DCE7F2;
+}
+
+.konsultasi-confirmation-row:last-child {
+    border-bottom: none;
+}
+
+.konsultasi-confirmation-row > span {
+    flex: 0 0 31%;
+    color: #596D82;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.konsultasi-confirmation-row > strong {
+    flex: 1;
+    min-width: 0;
+    color: #29445B;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.6;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.konsultasi-modal-help {
+    margin: 17px 0 0;
+    color: #596D82;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.konsultasi-modal-help strong {
+    color: var(--kc-primary);
+}
+
+/* ============================================================
+   22. TOMBOL MODAL
+   ============================================================ */
+
+.konsultasi-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 18px 27px 24px;
+    border-top: 1px solid #DCE7F2;
+}
+
+.konsultasi-cancel-button,
+.konsultasi-confirm-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 18px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.konsultasi-cancel-button {
+    background: #ffffff;
+    border: 1px solid #C8DDF5;
+    color: #00315B;
+}
+
+.konsultasi-cancel-button:hover {
+    background: #EAF3FF;
+}
+
+.konsultasi-confirm-button {
+    background: var(--kc-primary);
+    border: 1px solid var(--kc-primary);
+    color: #ffffff;
+}
+
+.konsultasi-confirm-button:hover:not(:disabled) {
+    background: var(--kc-primary-dark);
+}
+
+.konsultasi-confirm-button:disabled {
+    background: #A9C9E8;
+    border-color: #A9C9E8;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   23. AKSESIBILITAS HALAMAN KONSULTASI
+   ============================================================ */
+
+.konsultasi-tab:focus-visible,
+.konsultasi-register-button:focus-visible,
+.konsultasi-empty-action:focus-visible,
+.konsultasi-modal button:focus-visible {
+    outline: 3px solid rgba(0, 103, 193, 0.35);
+    outline-offset: 3px;
+}
+
+/* ============================================================
+   24. RESPONSIVE LAPTOP
+   ============================================================ */
+
+@media (max-width: 1200px) {
+
+    .konsultasi-schedule-grid,
+    .konsultasi-schedule-grid-compact {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* ============================================================
+   25. RESPONSIVE TABLET
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+    .konsultasi-hero,
+    .konsultasi-hero-aligned,
+    .konsultasi-main,
+    .konsultasi-main-compact {
+        width: var(--cc-user-container-width, min(calc(100% - 48px), var(--kc-content-width)));
+    }
+
+    .konsultasi-hero-inner {
+        padding: 16px 20px;
+    }
+
+    .konsultasi-panel,
+    .konsultasi-panel-compact {
+        padding: 17px;
+    }
+
+    .konsultasi-card-profile {
+        --kc-profile-avatar-size: 60px;
+        gap: 14px;
+    }
+
+}
+
+/* ============================================================
+   26. RESPONSIVE MOBILE
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    /* BANNER */
+
+    .konsultasi-hero,
+    .konsultasi-hero-aligned {
+        width: var(--cc-user-container-width, calc(100% - 32px));
+        min-height: 125px;
+        border-radius: 0 0 12px 12px;
+    }
+
+    .konsultasi-hero-inner {
+        padding: 18px;
+    }
+
+    .konsultasi-eyebrow {
+        margin-bottom: 7px;
+        font-size: 11px;
+        letter-spacing: 1.2px;
+    }
+
+    .konsultasi-hero h1 {
+        margin-bottom: 8px;
+        font-size: 24px;
+        letter-spacing: -0.7px;
+    }
+
+    .konsultasi-hero p {
+        max-width: 100%;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* KONTEN */
+
+    .konsultasi-main,
+    .konsultasi-main-compact {
+        width: var(--cc-user-container-width, calc(100% - 32px));
+        margin: 12px auto 45px;
+    }
+
+    .konsultasi-panel,
+    .konsultasi-panel-compact {
+        padding: 14px;
+        border-radius: 16px;
+    }
+
+    /* TAB JADWAL DAN RIWAYAT */
+
+    .konsultasi-tabs {
+        margin-bottom: 14px;
+    }
+
+    .konsultasi-tab {
+        min-width: 165px;
+        min-height: 44px;
+        padding: 9px 12px;
+        gap: 7px;
+        font-size: 14px;
+    }
+
+    .konsultasi-tab > span:first-child {
+        font-size: 13px;
+    }
+
+    /* JUDUL BAGIAN */
+
+    .konsultasi-heading-icon {
+        width: 43px;
+        height: 43px;
+        border-radius: 12px;
+        font-size: 19px;
+    }
+
+    .konsultasi-section-heading {
+        align-items: flex-start;
+        gap: 11px;
+        margin-bottom: 12px;
+    }
+
+    .konsultasi-section-heading h2 {
+        font-size: 20px;
+    }
+
+    .konsultasi-section-heading p {
+        font-size: 14px;
+    }
+
+    /* JADWAL */
+
+    .konsultasi-schedule-grid,
+    .konsultasi-schedule-grid-compact {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .konsultasi-schedule-card,
+    .konsultasi-schedule-card-compact {
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    .konsultasi-card-profile {
+        --kc-profile-avatar-size: 56px;
+        gap: 14px;
+    }
+
+    .konsultasi-profile-info h3 {
+        font-size: 15px;
+    }
+
+    .konsultasi-card-details {
+        gap: 8px;
+    }
+
+    /* INFORMASI PENDAFTARAN */
+
+    .konsultasi-info-box {
+        padding: 10px 11px;
+        gap: 10px;
+    }
+
+    .konsultasi-info-box p {
+        font-size: 14px;
+    }
+
+    /* STATISTIK RIWAYAT */
+
+    .konsultasi-history-summary,
+    .konsultasi-history-summary.konsultasi-history-summary-compact {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        justify-content: stretch;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    .konsultasi-history-summary > div,
+    .konsultasi-history-summary-compact .konsultasi-history-stat-card {
+        min-height: 75px;
+        padding: 13px 14px;
+    }
+
+    .konsultasi-history-summary span {
+        font-size: 13px;
+    }
+
+    .konsultasi-history-summary strong {
+        font-size: 24px;
+    }
+
+    /* KARTU RIWAYAT */
+
+    .konsultasi-history-card {
+        padding: 16px;
+    }
+
+    .konsultasi-history-top {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .konsultasi-history-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .konsultasi-history-details strong {
+        font-size: 14px;
+    }
+
+    /* MODAL PENDAFTARAN */
+
+    .konsultasi-modal {
+        width: calc(100vw - 24px);
+        border-radius: 15px;
+    }
+
+    .konsultasi-modal-header {
+        padding: 20px 19px;
+    }
+
+    .konsultasi-modal-header h2 {
+        font-size: 20px;
+    }
+
+    .konsultasi-modal-body {
+        padding: 19px;
+    }
+
+    .konsultasi-confirmation-row {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .konsultasi-confirmation-row > span,
+    .konsultasi-confirmation-row > strong {
+        font-size: 14px;
+    }
+
+    .konsultasi-modal-actions {
+        padding: 15px 19px 20px;
+    }
+
+    .konsultasi-cancel-button,
+    .konsultasi-confirm-button {
+        flex: 1;
+        padding: 10px 12px;
+    }
+
+}
+
+/* ============================================================
+   27. RESPONSIVE IPHONE DAN HP KECIL
+   ============================================================ */
+
+@media (max-width: 440px) {
+
+    .konsultasi-hero h1 {
+        font-size: 24px;
+    }
+
+    /* STATISTIK RIWAYAT DUA KOLOM */
+
+    .konsultasi-history-summary,
+    .konsultasi-history-summary.konsultasi-history-summary-compact {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .konsultasi-history-summary > div,
+    .konsultasi-history-summary-compact .konsultasi-history-stat-card {
+        min-width: 0;
+        min-height: 72px;
+        padding: 11px 12px;
+        border-radius: 10px;
+    }
+
+    .konsultasi-history-summary span {
+        font-size: 13px;
+    }
+
+    .konsultasi-history-summary strong {
+        font-size: 24px;
+    }
+
+}
+
+/* ============================================================
+   28. RESPONSIVE MOBILE SANGAT KECIL
+   ============================================================ */
+
+@media (max-width: 380px) {
+
+    .konsultasi-history-summary,
+    .konsultasi-history-summary.konsultasi-history-summary-compact {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .konsultasi-history-details {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+/* ============================================================
+   29. PENGURANGAN ANIMASI
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .konsultasi-tab,
+    .konsultasi-schedule-card,
+    .konsultasi-register-button,
+    .konsultasi-cancel-button,
+    .konsultasi-confirm-button {
+        transition: none;
+    }
+
+    .konsultasi-modal[open] {
+        animation: none;
+    }
+
+}
+
+/* ============================================================
+   30. POPUP SUKSES PENDAFTARAN (3 DETIK)
+   ============================================================ */
+.konsultasi-success-popup {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(400px, calc(100% - 32px));
+    max-height: calc(100vh - 32px);
+    padding: 30px 26px 24px;
+    overflow: auto;
+    background: #fff;
+    border: 1px solid #DCE7F2;
+    border-radius: 20px;
+    color: #12304A;
+    text-align: center;
+    font-family: "DM Sans", Arial, sans-serif;
+    box-shadow: 0 24px 85px rgba(0, 35, 68, 0.25);
+}
+.konsultasi-success-popup:not([open]) { display: none; }
+.konsultasi-success-popup[open] { animation: konsultasi-modal-enter 0.2s ease-out; }
+.konsultasi-success-popup::backdrop { background: rgba(0, 31, 59, 0.42); }
+.konsultasi-success-icon {
+    display: grid;
+    place-items: center;
+    width: 66px;
+    height: 66px;
+    margin: 0 auto 16px;
+    background: #E6F7ED;
+    color: #27835b;
+    border-radius: 50%;
+}
+.konsultasi-success-popup h2 {
+    margin: 0 0 10px;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+.konsultasi-success-popup p {
+    margin: 0;
+    color: #536B82;
+    font-size: 14px;
+    line-height: 1.65;
+}
+.konsultasi-success-progress {
+    height: 4px;
+    margin: 22px 0 9px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #DCEBFA;
+}
+.konsultasi-success-progress span {
+    display: block;
+    height: 100%;
+    background: #0067C1;
+    transform-origin: left;
+    animation: konsultasi-success-countdown 3s linear forwards;
+}
+.konsultasi-success-popup small { color: #536B82; font-size: 12px; }
+@keyframes konsultasi-success-countdown {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .konsultasi-success-popup[open],
+    .konsultasi-success-progress span { animation: none; }
+}

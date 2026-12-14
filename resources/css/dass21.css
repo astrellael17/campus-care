@@ -1,0 +1,1997 @@
+
+/* ============================================================
+   CAMPUSCARE - PEMERIKSAAN AWAL
+   ============================================================ */
+
+
+/* ============================================================
+   1. VARIABEL WARNA DAN DASAR HALAMAN
+   ============================================================ */
+
+body.campuscare-dass21 {
+    --dass-primary: #0067c1;
+    --dass-primary-hover: #0055a5;
+    --dass-navy: #00315b;
+    --dass-dark: #102c50;
+
+    --dass-text: #344860;
+    --dass-muted: #687b91;
+
+    --dass-pastel: #dcebfa;
+    --dass-pastel-light: #f3f8ff;
+
+    --dass-border: #dce7f3;
+    --dass-white: #ffffff;
+
+    --dass-danger: #c43b4b;
+    --dass-success: #218453;
+
+    --dass-content-width: var(--cc-user-max-width, 1400px);
+
+    --dass-shadow:
+        0 5px 20px rgba(0, 49, 91, 0.055);
+
+    --dass-question-number-width: 56px;
+    --dass-question-score-width: 112px;
+
+    /* Kompatibilitas variabel navbar */
+
+    --cc-primary: #0067c1;
+    --cc-primary-dark: #0055a5;
+    --cc-heading: #102c50;
+    --cc-muted: #687b91;
+
+    margin: 0;
+    min-width: 0;
+    min-height: 100vh;
+
+    background: #ffffff;
+    color: var(--dass-dark);
+
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+.campuscare-dass21,
+.campuscare-dass21 *,
+.campuscare-dass21 *::before,
+.campuscare-dass21 *::after {
+    box-sizing: border-box;
+}
+
+.campuscare-dass21 button,
+.campuscare-dass21 input,
+.campuscare-dass21 select,
+.campuscare-dass21 textarea {
+    font-family: inherit;
+}
+
+.campuscare-dass21 button {
+    cursor: pointer;
+}
+
+.campuscare-dass21 button:disabled {
+    cursor: not-allowed;
+}
+
+.campuscare-dass21 [hidden] {
+    display: none !important;
+}
+
+.campuscare-dass21 a {
+    text-decoration: none;
+}
+
+.campuscare-dass21 svg {
+    flex-shrink: 0;
+}
+
+
+/* ============================================================
+   2. NAVBAR KHUSUS HALAMAN PEMERIKSAAN AWAL
+   ============================================================ */
+
+/*
+   Navbar utama tetap dari partials.navbar.
+
+   Selector di bawah hanya menyesuaikan warna.
+   Struktur dan mekanisme navbar tidak diubah.
+*/
+
+.campuscare-dass21 .navbar-campuscare,
+.campuscare-dass21 .cc-navbar {
+    background: #ffffff;
+
+    border-bottom: 1px solid #e4ebf3;
+
+    box-shadow:
+        0 2px 10px rgba(0, 49, 91, 0.035);
+}
+
+.campuscare-dass21 .navbar-campuscare .brand,
+.campuscare-dass21 .cc-navbar-brand,
+.campuscare-dass21 .cc-navbar-brand-name {
+    color: var(--dass-dark);
+}
+
+
+/* Menu navigasi */
+
+.campuscare-dass21
+.navbar-campuscare .menu-link,
+.campuscare-dass21
+.cc-navbar-link {
+    color: #41546d;
+}
+
+.campuscare-dass21
+.navbar-campuscare .menu-link:hover,
+.campuscare-dass21
+.cc-navbar-link:hover {
+    color: var(--dass-primary);
+}
+
+.campuscare-dass21
+.navbar-campuscare .menu-link.active,
+.campuscare-dass21
+.cc-navbar-link.active,
+.campuscare-dass21
+.navbar-campuscare .menu-link[aria-current="page"],
+.campuscare-dass21
+.cc-navbar-link[aria-current="page"] {
+    background: transparent;
+
+    color: var(--dass-primary);
+
+    font-weight: 800;
+}
+
+.campuscare-dass21
+.navbar-campuscare .menu-link.active::after,
+.campuscare-dass21
+.cc-navbar-link.active::after,
+.campuscare-dass21
+.navbar-campuscare .menu-link[aria-current="page"]::after,
+.campuscare-dass21
+.cc-navbar-link[aria-current="page"]::after {
+    background: var(--dass-primary);
+}
+
+
+/* Tombol akun */
+
+.campuscare-dass21
+.navbar-campuscare .btn-auth,
+.campuscare-dass21
+.cc-navbar-logout,
+.campuscare-dass21
+.cc-navbar-register {
+    background: var(--dass-primary);
+
+    border-color: var(--dass-primary);
+
+    color: #ffffff;
+}
+
+.campuscare-dass21
+.navbar-campuscare .btn-auth:hover,
+.campuscare-dass21
+.cc-navbar-logout:hover,
+.campuscare-dass21
+.cc-navbar-register:hover {
+    background: var(--dass-primary-hover);
+
+    border-color: var(--dass-primary-hover);
+
+    color: #ffffff;
+}
+
+
+/* ============================================================
+   3. NOTIFIKASI NAVBAR
+   ============================================================ */
+
+.campuscare-dass21 .cc-notification-button {
+    background: #e8f3ff;
+
+    border-color: #d7e8fa;
+
+    color: var(--dass-primary);
+}
+
+.campuscare-dass21
+.cc-notification-button:hover {
+    background: #dcecff;
+
+    border-color: #bfdcf6;
+}
+
+.campuscare-dass21 .cc-notification-count {
+    background: var(--dass-primary);
+
+    color: #ffffff;
+}
+
+.campuscare-dass21 .cc-notification-dropdown {
+    background: #ffffff;
+
+    border-color: var(--dass-border);
+
+    box-shadow:
+        0 15px 40px rgba(0, 49, 91, 0.14);
+}
+
+.campuscare-dass21
+.cc-notification-item:hover,
+.campuscare-dass21
+.cc-notification-item.unread {
+    background: #eef6ff;
+}
+
+.campuscare-dass21
+.cc-notification-item-icon,
+.campuscare-dass21
+.cc-notification-empty-icon {
+    background: #e4f1ff;
+
+    color: var(--dass-primary);
+}
+
+.campuscare-dass21
+.cc-notification-unread-dot {
+    background: var(--dass-primary);
+}
+
+
+/* ============================================================
+   4. BANNER PEMERIKSAAN AWAL
+   ============================================================ */
+
+.campuscare-dass21 .hero-section,
+.campuscare-dass21 .hero-section-compact {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: min(
+        calc(100% - 64px),
+        var(--dass-content-width)
+    );
+
+    min-height: 120px;
+
+    margin: 0 auto;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        110deg,
+        #0067c1 0%,
+        #00549e 42%,
+        #00315b 100%
+    );
+
+    border: none;
+    border-radius: 19px;
+}
+
+
+/* Tanpa dekorasi gelombang */
+
+.campuscare-dass21 .hero-section::before,
+.campuscare-dass21 .hero-section::after {
+    content: none;
+    display: none;
+}
+
+.campuscare-dass21 .hero-container {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 24px 34px;
+}
+
+.campuscare-dass21 .hero-content {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 950px;
+}
+
+.campuscare-dass21 .hero-label {
+    display: block;
+
+    width: fit-content;
+
+    margin: 0 0 8px;
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+
+    color: #e4f2ff;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 1.4px;
+    line-height: 1.4;
+}
+
+.campuscare-dass21 .hero-label::before,
+.campuscare-dass21 .hero-label::after {
+    content: none;
+    display: none;
+}
+
+.campuscare-dass21 .hero-title {
+    margin: 0 0 6px;
+
+    color: #ffffff;
+
+    font-size: 24px;
+    font-weight: 800;
+
+    letter-spacing: -0.8px;
+    line-height: 1.2;
+}
+
+.campuscare-dass21 .hero-description {
+    max-width: 780px;
+
+    margin: 0;
+
+    color: #f0f7ff;
+
+    font-size: 15px;
+    font-weight: 400;
+
+    line-height: 1.55;
+}
+
+
+/* ============================================================
+   5. AREA UTAMA PEMERIKSAAN AWAL
+   ============================================================ */
+
+.campuscare-dass21 .dass-main,
+.campuscare-dass21 .dass-main-wide {
+    position: relative;
+    z-index: 1;
+
+    width: min(
+        calc(100% - 64px),
+        var(--dass-content-width)
+    );
+
+    max-width: var(--dass-content-width);
+
+    margin: 0 auto;
+    padding: 19px 0 38px;
+}
+
+
+/* ============================================================
+   6. PESAN ERROR SISTEM DAN VALIDASI
+   ============================================================ */
+
+.campuscare-dass21 .dass-system-alert,
+.campuscare-dass21 .dass-validation-alert {
+    width: 100%;
+
+    margin: 0 0 18px;
+    padding: 14px 17px;
+
+    background: #fff3f4;
+
+    border: 1px solid #efccd1;
+    border-radius: 11px;
+
+    color: #a12b3c;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.campuscare-dass21
+.dass-validation-alert strong {
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-weight: 800;
+}
+
+.campuscare-dass21
+.dass-validation-alert p {
+    margin: 0 0 8px;
+}
+
+.campuscare-dass21
+.dass-validation-alert ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+
+/* ============================================================
+   7. CARD UTAMA PEMERIKSAAN
+   ============================================================ */
+
+.campuscare-dass21 .dass-card,
+.campuscare-dass21 .dass-card-wide {
+    width: 100%;
+    min-width: 0;
+
+    max-width: none;
+
+    margin: 0;
+    padding: 25px 29px 23px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--dass-border);
+    border-radius: 19px;
+
+    box-shadow: var(--dass-shadow);
+
+    scroll-margin-top: 90px;
+}
+
+
+/* ============================================================
+   8. HEADER CARD UTAMA
+   ============================================================ */
+
+.campuscare-dass21 .dass-card-header,
+.campuscare-dass21 .dass-card-header-clean {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 0 0 19px;
+    padding: 0;
+}
+
+.campuscare-dass21 .dass-header-content {
+    min-width: 0;
+    width: 100%;
+}
+
+.campuscare-dass21 .dass-header-content h2 {
+    margin: 0 0 5px;
+
+    color: var(--dass-dark);
+
+    font-size: 20px;
+    font-weight: 800;
+
+    letter-spacing: -0.65px;
+    line-height: 1.3;
+}
+
+.campuscare-dass21 .dass-header-content p {
+    margin: 0;
+
+    color: var(--dass-muted);
+
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+
+/* ============================================================
+   9. GRID EMPAT CARD INFORMASI
+   ============================================================ */
+
+.campuscare-dass21 .dass-info-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 15px 17px;
+
+    width: 100%;
+
+    margin: 0 0 23px;
+}
+
+
+/* ============================================================
+   10. CARD INFORMASI UMUM
+   ============================================================ */
+
+.campuscare-dass21 .dass-info-card {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 17px 18px;
+
+    background: #ffffff;
+
+    border: 1px solid #d8e6f5;
+    border-radius: 14px;
+
+    box-shadow:
+        0 2px 9px rgba(0, 49, 91, 0.025);
+
+    color: var(--dass-text);
+}
+
+.campuscare-dass21 .dass-info-card:hover {
+    border-color: #b7d4f0;
+}
+
+.campuscare-dass21 .dass-info-card-content {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.campuscare-dass21
+.dass-info-card-content h3 {
+    margin: 1px 0 8px;
+
+    color: var(--dass-dark);
+
+    font-size: 16px;
+    font-weight: 800;
+
+    line-height: 1.4;
+
+    letter-spacing: -0.2px;
+}
+
+.campuscare-dass21
+.dass-info-card-content p {
+    margin: 0 0 8px;
+
+    color: #5c7088;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.campuscare-dass21
+.dass-info-card-content p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ============================================================
+   11. IKON CARD INFORMASI
+   ============================================================ */
+
+.campuscare-dass21 .dass-info-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    margin: 0;
+    padding: 0;
+
+    background: #e5f2ff;
+
+    border: none;
+    border-radius: 12px;
+
+    color: var(--dass-primary);
+}
+
+.campuscare-dass21
+.dass-info-card-icon svg {
+    display: block;
+
+    width: 23px;
+    height: 23px;
+
+    stroke: currentColor;
+}
+
+
+/* ============================================================
+   12. INFORMASI PEMERIKSAAN
+   ============================================================ */
+
+.campuscare-dass21 .dass-info-about {
+    background: #ffffff;
+}
+
+.campuscare-dass21 .dass-info-context {
+    background: #ffffff;
+}
+
+.campuscare-dass21 .dass-info-instructions {
+    background: #ffffff;
+}
+
+.campuscare-dass21 .dass-info-important {
+    background: #ffffff;
+}
+
+
+/* ============================================================
+   13. PETUNJUK PENGISIAN
+   ============================================================ */
+
+.campuscare-dass21
+.dass-info-instructions
+.dass-info-card-content > p {
+    margin-bottom: 8px;
+}
+
+.campuscare-dass21
+.dass-instructions-icon {
+    background: #e5f2ff;
+
+    color: var(--dass-primary);
+}
+
+
+/* ============================================================
+   14. KETERANGAN SKALA JAWABAN 0-3
+   ============================================================ */
+
+.campuscare-dass21 .scale-legend,
+.campuscare-dass21 .scale-legend-horizontal {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 8px 12px;
+
+    width: 100%;
+
+    margin-top: 11px;
+}
+
+.campuscare-dass21 .legend-item {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    min-width: 0;
+
+    color: #536b83;
+
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.campuscare-dass21 .legend-number {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 25px;
+    height: 25px;
+
+    background: #e4f1ff;
+
+    border-radius: 50%;
+
+    color: var(--dass-primary);
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+
+/* ============================================================
+   15. PROGRESS PEMERIKSAAN
+   ============================================================ */
+
+.campuscare-dass21 .dass-progress {
+    width: 100%;
+
+    margin: 0 0 18px;
+}
+
+.campuscare-dass21 .progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin: 0 0 9px;
+
+    color: var(--dass-dark);
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.campuscare-dass21 #progressPercent {
+    color: var(--dass-primary);
+
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.campuscare-dass21 .progress-bar-track {
+    width: 100%;
+    height: 8px;
+
+    overflow: hidden;
+
+    background: #e0eefa;
+
+    border-radius: 999px;
+}
+
+.campuscare-dass21 .progress-bar-fill {
+    width: 20%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #0067c1 0%,
+        #0054a2 100%
+    );
+
+    border-radius: 999px;
+
+    transition:
+        width 0.3s ease;
+}
+
+.campuscare-dass21 #progressDescription {
+    margin: 8px 0 0;
+
+    color: var(--dass-muted);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   16. TABEL PEMERIKSAAN
+   ============================================================ */
+
+.campuscare-dass21 .dass-step {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #dce7f3;
+    border-radius: 12px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #c1d8ef transparent;
+}
+
+.campuscare-dass21 .dass-step[hidden] {
+    display: none !important;
+}
+
+
+/* ============================================================
+   17. HEADER TABEL PERTANYAAN
+   ============================================================ */
+
+.campuscare-dass21
+.dass-question-table-heading {
+    display: grid;
+
+    grid-template-columns:
+        var(--dass-question-number-width)
+        minmax(260px, 1fr)
+        repeat(
+            4,
+            var(--dass-question-score-width)
+        );
+
+    align-items: stretch;
+
+    width: 100%;
+    min-width: 764px;
+
+    background: #edf6ff;
+
+    border-bottom: 1px solid #d9e8f7;
+
+    color: var(--dass-navy);
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.campuscare-dass21 .table-heading-number,
+.campuscare-dass21 .table-heading-statement,
+.campuscare-dass21 .table-heading-score {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding: 11px 8px;
+
+    border-right: 1px solid #d9e8f7;
+
+    text-align: center;
+}
+
+.campuscare-dass21 .table-heading-statement {
+    justify-content: flex-start;
+
+    padding-left: 15px;
+
+    text-align: left;
+}
+
+.campuscare-dass21 .table-heading-score {
+    flex-direction: column;
+
+    gap: 4px;
+
+    padding: 9px 5px;
+}
+
+.campuscare-dass21
+.table-heading-score:last-child {
+    border-right: none;
+}
+
+.campuscare-dass21
+.table-heading-score strong {
+    display: grid;
+    place-items: center;
+
+    width: 27px;
+    height: 27px;
+
+    background: #dcecff;
+
+    border-radius: 50%;
+
+    color: var(--dass-primary);
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.campuscare-dass21
+.table-heading-score small {
+    display: block;
+
+    color: #465e78;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    line-height: 1.4;
+}
+
+
+/* ============================================================
+   18. BARIS PERTANYAAN
+   ============================================================ */
+
+.campuscare-dass21 .question-card,
+.campuscare-dass21 .question-card-row {
+    display: block;
+
+    width: 100%;
+    min-width: 764px;
+
+    margin: 0;
+    padding: 0;
+
+    background: #ffffff;
+
+    border: none;
+    border-bottom: 1px solid #e3edf7;
+    border-radius: 0;
+
+    transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.campuscare-dass21
+.question-card:last-child {
+    border-bottom: none;
+}
+
+.campuscare-dass21
+.question-card:nth-child(odd) {
+    background: #fbfdff;
+}
+
+.campuscare-dass21
+.question-card:hover {
+    background: #f4f9ff;
+}
+
+.campuscare-dass21
+.question-card:focus-within {
+    position: relative;
+    z-index: 1;
+
+    background: #f3f9ff;
+
+    box-shadow:
+        inset 0 0 0 1px #b9d7f3;
+}
+
+
+/* ============================================================
+   19. GRID NOMOR, PERNYATAAN, JAWABAN
+   ============================================================ */
+
+.campuscare-dass21 .question-content,
+.campuscare-dass21 .question-content-row {
+    display: grid;
+
+    grid-template-columns:
+        var(--dass-question-number-width)
+        minmax(260px, 1fr)
+        repeat(
+            4,
+            var(--dass-question-score-width)
+        );
+
+    align-items: stretch;
+
+    gap: 0;
+
+    width: 100%;
+}
+
+
+/* ============================================================
+   20. NOMOR PERTANYAAN
+   ============================================================ */
+
+.campuscare-dass21 .question-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    grid-column: 1;
+    grid-row: 1;
+
+    min-height: 54px;
+
+    padding: 9px;
+
+    background: transparent;
+
+    border: none;
+    border-right: 1px solid #e3edf7;
+    border-radius: 0;
+
+    color: #506784;
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+
+/* ============================================================
+   21. TEKS PERTANYAAN
+   ============================================================ */
+
+.campuscare-dass21 .question-text {
+    display: flex;
+    align-items: center;
+
+    grid-column: 2;
+    grid-row: 1;
+
+    min-width: 0;
+
+    margin: 0;
+    padding: 10px 15px;
+
+    border-right: 1px solid #e3edf7;
+
+    color: #344860;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    line-height: 1.55;
+}
+
+
+/* ============================================================
+   22. KOLOM PILIHAN JAWABAN
+   ============================================================ */
+
+.campuscare-dass21 .answer-options,
+.campuscare-dass21 .answer-options-horizontal {
+    display: grid;
+
+    grid-column: 3 / 7;
+    grid-row: 1;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    align-items: stretch;
+    justify-items: stretch;
+
+    gap: 0;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ============================================================
+   23. AREA KLIK SETIAP JAWABAN
+   ============================================================ */
+
+.campuscare-dass21 .answer-option {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 54px;
+
+    margin: 0;
+    padding: 8px;
+
+    background: transparent;
+
+    border-right: 1px solid #e3edf7;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease;
+}
+
+.campuscare-dass21
+.answer-option:last-child {
+    border-right: none;
+}
+
+.campuscare-dass21
+.answer-option:hover {
+    background: #eaf4ff;
+}
+
+
+/* ============================================================
+   24. INPUT RADIO
+   ============================================================ */
+
+.campuscare-dass21
+.answer-option input[type="radio"] {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    margin: 0;
+    padding: 0;
+
+    opacity: 0;
+}
+
+
+/* Lingkaran radio */
+
+.campuscare-dass21 .radio-circle {
+    display: block;
+    flex-shrink: 0;
+
+    width: 22px;
+    height: 22px;
+
+    background: #ffffff;
+
+    border: 1.5px solid #7894ae;
+    border-radius: 50%;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* Nilai sudah ditampilkan pada header */
+
+.campuscare-dass21 .answer-value {
+    display: none;
+}
+
+
+/* ============================================================
+   25. RADIO DIPILIH
+   ============================================================ */
+
+.campuscare-dass21
+.answer-option:hover .radio-circle {
+    border-color: var(--dass-primary);
+
+    background: #f1f8ff;
+}
+
+.campuscare-dass21
+.answer-option input:checked + .radio-circle {
+    background: var(--dass-primary);
+
+    border-color: var(--dass-primary);
+
+    box-shadow:
+        inset 0 0 0 4px #ffffff;
+}
+
+.campuscare-dass21
+.answer-option:has(input:checked) {
+    background: #eaf4ff;
+}
+
+.campuscare-dass21
+.answer-option input:focus-visible + .radio-circle {
+    outline: 3px solid #b6d9f8;
+
+    outline-offset: 3px;
+}
+
+
+/* ============================================================
+   26. VALIDASI PERTANYAAN
+   ============================================================ */
+
+.campuscare-dass21
+.question-card.has-error {
+    background: #fff7f8;
+
+    box-shadow:
+        inset 3px 0 0 var(--dass-danger);
+}
+
+.campuscare-dass21
+.question-error {
+    margin: 0;
+    padding: 9px 15px;
+
+    background: #fff1f3;
+
+    border-top: 1px solid #f1d2d8;
+
+    color: var(--dass-danger);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   27. TOMBOL NAVIGASI PEMERIKSAAN
+   ============================================================ */
+
+.campuscare-dass21 .dass-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 13px;
+
+    margin-top: 20px;
+    padding-top: 17px;
+
+    border-top: 1px solid #e4edf6;
+}
+
+.campuscare-dass21 .btn-dass-back,
+.campuscare-dass21 .btn-dass-next {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 44px;
+
+    padding: 9px 20px;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+    text-align: center;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* Tombol Kembali */
+
+.campuscare-dass21 .btn-dass-back {
+    background: #ffffff;
+
+    border: 1px solid var(--dass-primary);
+
+    color: var(--dass-primary);
+}
+
+.campuscare-dass21
+.btn-dass-back:hover:not(:disabled) {
+    background: #eaf4ff;
+
+    color: var(--dass-primary-hover);
+}
+
+.campuscare-dass21
+.btn-dass-back:disabled {
+    opacity: 0.45;
+
+    cursor: not-allowed;
+}
+
+
+/* Tombol Selanjutnya dan Kirim */
+
+.campuscare-dass21 .btn-dass-next {
+    background: var(--dass-primary);
+
+    border: 1px solid var(--dass-primary);
+
+    color: #ffffff;
+
+    box-shadow:
+        0 4px 10px rgba(0, 103, 193, 0.13);
+}
+
+.campuscare-dass21
+.btn-dass-next:hover:not(:disabled) {
+    background: var(--dass-primary-hover);
+
+    border-color: var(--dass-primary-hover);
+
+    color: #ffffff;
+
+    transform: translateY(-1px);
+}
+
+.campuscare-dass21
+.btn-dass-next:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+
+/* Nomor bagian */
+
+.campuscare-dass21
+.dass-step-counter {
+    color: #536b83;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+
+/* ============================================================
+   28. INFORMASI PRIVASI
+   ============================================================ */
+
+.campuscare-dass21 .dass-privacy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    margin-top: 20px;
+    padding-top: 15px;
+
+    border-top: 1px solid #e4edf6;
+}
+
+.campuscare-dass21
+.dass-privacy > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: var(--dass-primary);
+}
+
+.campuscare-dass21 .dass-privacy p {
+    max-width: 900px;
+
+    margin: 0;
+
+    color: #536b83;
+
+    font-size: 13px;
+    line-height: 1.55;
+
+    text-align: center;
+}
+
+
+/* ============================================================
+   29. AKSESIBILITAS
+   ============================================================ */
+
+.campuscare-dass21
+.dass-card button:focus-visible,
+.campuscare-dass21
+.dass-card a:focus-visible {
+    outline: 2px solid rgba(0, 103, 193, 0.5);
+
+    outline-offset: 3px;
+}
+
+
+/* ============================================================
+   30. DESKTOP DENGAN TINGGI LAYAR TERBATAS
+   ============================================================ */
+
+@media (min-width: 1101px) and (max-height: 850px) {
+
+    .campuscare-dass21
+    .hero-section {
+        min-height: 112px;
+
+        margin-top: 0;
+    }
+
+    .campuscare-dass21
+    .hero-container {
+        padding: 17px 27px;
+    }
+
+    .campuscare-dass21
+    .hero-title {
+        font-size: 24px;
+    }
+
+    .campuscare-dass21
+    .dass-main {
+        padding-top: 13px;
+    }
+
+    .campuscare-dass21
+    .dass-card {
+        padding: 20px 24px;
+    }
+
+    .campuscare-dass21
+    .dass-card-header {
+        margin-bottom: 14px;
+    }
+
+    .campuscare-dass21
+    .dass-info-grid {
+        gap: 11px 13px;
+
+        margin-bottom: 17px;
+    }
+
+    .campuscare-dass21
+    .dass-info-card {
+        padding: 13px 14px;
+
+        gap: 10px;
+    }
+
+    .campuscare-dass21
+    .dass-info-card-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .campuscare-dass21
+    .dass-info-card-icon svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .campuscare-dass21
+    .dass-info-card-content h3 {
+        margin-bottom: 5px;
+
+        font-size: 16px;
+    }
+
+    .campuscare-dass21
+    .dass-info-card-content p {
+        margin-bottom: 5px;
+
+        font-size: 14px;
+    }
+
+    .campuscare-dass21
+    .scale-legend {
+        margin-top: 8px;
+        gap: 6px 9px;
+    }
+
+    .campuscare-dass21
+    .legend-number {
+        width: 23px;
+        height: 23px;
+    }
+
+    .campuscare-dass21
+    .dass-progress {
+        margin-bottom: 13px;
+    }
+
+    .campuscare-dass21
+    .question-number,
+    .campuscare-dass21
+    .answer-option {
+        min-height: 54px;
+    }
+
+    .campuscare-dass21
+    .dass-actions {
+        margin-top: 15px;
+        padding-top: 12px;
+    }
+
+}
+
+
+/* ============================================================
+   31. RESPONSIVE LAPTOP
+   ============================================================ */
+
+@media (max-width: 1200px) {
+
+    body.campuscare-dass21 {
+        --dass-question-score-width: 100px;
+    }
+
+    .campuscare-dass21
+    .dass-info-grid {
+        gap: 14px;
+    }
+
+    .campuscare-dass21
+    .dass-info-card {
+        padding: 15px;
+    }
+
+    .campuscare-dass21
+    .dass-info-card-content h3 {
+        font-size: 16px;
+    }
+
+    .campuscare-dass21
+    .dass-card {
+        padding: 22px;
+    }
+
+}
+
+
+/* ============================================================
+   32. RESPONSIVE TABLET
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+    body.campuscare-dass21 {
+        --dass-question-score-width: 100px;
+    }
+
+    .campuscare-dass21
+    .hero-section,
+    .campuscare-dass21
+    .dass-main {
+        width: calc(100% - 36px);
+    }
+
+    .campuscare-dass21
+    .hero-section {
+        min-height: 120px;
+
+        margin-top: 0;
+    }
+
+    .campuscare-dass21
+    .hero-container {
+        padding: 19px 24px;
+    }
+
+    .campuscare-dass21
+    .dass-main {
+        padding-top: 15px;
+    }
+
+    .campuscare-dass21
+    .dass-card {
+        padding: 21px;
+    }
+
+    /* Empat card menjadi satu kolom
+       pada tablet sempit */
+
+    .campuscare-dass21
+    .dass-info-grid {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+    }
+
+    .campuscare-dass21
+    .dass-info-card {
+        padding: 16px 17px;
+    }
+
+    .campuscare-dass21
+    .scale-legend {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+    }
+
+    .campuscare-dass21
+    .dass-question-table-heading,
+    .campuscare-dass21
+    .question-card {
+        min-width: 764px;
+    }
+
+}
+
+
+/* ============================================================
+   33. RESPONSIVE SMARTPHONE
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    .campuscare-dass21
+    .hero-section,
+    .campuscare-dass21
+    .dass-main {
+        width: calc(100% - 24px);
+    }
+
+    /* Banner */
+
+    .campuscare-dass21
+    .hero-section {
+        min-height: 112px;
+
+        margin-top: 0;
+
+        border-radius: 15px;
+    }
+
+    .campuscare-dass21
+    .hero-container {
+        padding: 17px 18px;
+    }
+
+    .campuscare-dass21
+    .hero-label {
+        margin-bottom: 6px;
+
+        font-size: 12px;
+    }
+
+    .campuscare-dass21
+    .hero-title {
+        margin-bottom: 6px;
+
+        font-size: 24px;
+    }
+
+    .campuscare-dass21
+    .hero-description {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    /* Konten */
+
+    .campuscare-dass21
+    .dass-main {
+        padding: 13px 0 32px;
+    }
+
+    .campuscare-dass21
+    .dass-card {
+        padding: 18px 15px;
+
+        border-radius: 15px;
+    }
+
+    /* Header */
+
+    .campuscare-dass21
+    .dass-card-header {
+        margin-bottom: 16px;
+    }
+
+    .campuscare-dass21
+    .dass-header-content h2 {
+        font-size: 20px;
+    }
+
+    .campuscare-dass21
+    .dass-header-content p {
+        font-size: 14px;
+    }
+
+    /* Empat card informasi */
+
+    .campuscare-dass21
+    .dass-info-grid {
+        grid-template-columns: 1fr;
+
+        gap: 11px;
+
+        margin-bottom: 20px;
+    }
+
+    .campuscare-dass21
+    .dass-info-card {
+        gap: 11px;
+
+        padding: 14px;
+
+        border-radius: 12px;
+    }
+
+    .campuscare-dass21
+    .dass-info-card-icon {
+        width: 37px;
+        height: 37px;
+
+        border-radius: 10px;
+    }
+
+    .campuscare-dass21
+    .dass-info-card-icon svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .campuscare-dass21
+    .dass-info-card-content h3 {
+        font-size: 16px;
+    }
+
+    .campuscare-dass21
+    .dass-info-card-content p {
+        font-size: 14px;
+    }
+
+    /* Legenda 0-3 */
+
+    .campuscare-dass21
+    .scale-legend {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 9px;
+    }
+
+    /* Progress */
+
+    .campuscare-dass21
+    .dass-progress {
+        margin-bottom: 15px;
+    }
+
+    .campuscare-dass21
+    .progress-heading {
+        font-size: 14px;
+    }
+
+    /* Tabel dapat digeser
+       di dalam area pertanyaan */
+
+    .campuscare-dass21
+    .dass-step {
+        overflow-x: auto;
+    }
+
+    .campuscare-dass21
+    .dass-question-table-heading,
+    .campuscare-dass21
+    .question-card {
+        min-width: 764px;
+    }
+
+    /* Tombol */
+
+    .campuscare-dass21
+    .dass-actions {
+        margin-top: 17px;
+        padding-top: 14px;
+
+        gap: 9px;
+    }
+
+    .campuscare-dass21
+    .btn-dass-back,
+    .campuscare-dass21
+    .btn-dass-next {
+        min-height: 44px;
+
+        padding: 8px 12px;
+
+        font-size: 14px;
+    }
+
+    /* Privasi */
+
+    .campuscare-dass21
+    .dass-privacy {
+        align-items: flex-start;
+        margin-top: 17px;
+    }
+
+    .campuscare-dass21
+    .dass-privacy p {
+        font-size: 13px;
+        text-align: left;
+    }
+
+}
+
+
+/* ============================================================
+   34. RESPONSIVE SMARTPHONE KECIL
+   ============================================================ */
+
+@media (max-width: 430px) {
+
+    .campuscare-dass21
+    .hero-title {
+        font-size: 24px;
+    }
+
+    .campuscare-dass21
+    .dass-card {
+        padding: 16px 12px;
+    }
+
+    .campuscare-dass21
+    .scale-legend {
+        gap: 9px 7px;
+    }
+
+    .campuscare-dass21
+    .legend-item {
+        gap: 6px;
+
+        font-size: 13px;
+    }
+
+    .campuscare-dass21
+    .legend-number {
+        width: 23px;
+        height: 23px;
+    }
+
+    .campuscare-dass21
+    .dass-actions {
+        flex-wrap: wrap;
+    }
+
+    .campuscare-dass21
+    .dass-step-counter {
+        order: -1;
+
+        width: 100%;
+
+        text-align: center;
+    }
+
+    .campuscare-dass21
+    .btn-dass-back,
+    .campuscare-dass21
+    .btn-dass-next {
+        flex: 1;
+    }
+
+}
+
+
+/* ============================================================
+   35. RESPONSIVE PENGGUNA REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .campuscare-dass21
+    .progress-bar-fill,
+    .campuscare-dass21
+    .question-card,
+    .campuscare-dass21
+    .answer-option,
+    .campuscare-dass21
+    .radio-circle,
+    .campuscare-dass21
+    .btn-dass-back,
+    .campuscare-dass21
+    .btn-dass-next {
+        transition: none;
+    }
+
+}
+
+
+/* 36. ALIGNMENT GLOBAL — banner dalam wrapper Blade */
+body.campuscare-dass21:has(#campuscareNavbar) .hero-section[aria-labelledby="dassHeroTitle"] {
+    width: 100%;
+    max-width: var(--cc-user-container-width, min(var(--dass-content-width), calc(100% - 64px)));
+    margin: 0 auto;
+    min-height: var(--cc-assessment-banner-height, 120px);
+    border-radius: 0 0 var(--cc-assessment-banner-radius, 13px) var(--cc-assessment-banner-radius, 13px);
+    background: var(--cc-assessment-banner-background, linear-gradient(110deg, #0067c1, #00549e 55%, #00315b));
+}
+body.campuscare-dass21:has(#campuscareNavbar) .hero-section[aria-labelledby="dassHeroTitle"] .hero-container {
+    padding: var(--cc-assessment-banner-padding, 16px 24px);
+}
+body.campuscare-dass21:has(#campuscareNavbar) :is(.dass-main, .dass-main-wide) {
+    width: 100%;
+    max-width: var(--cc-user-container-width, min(var(--dass-content-width), calc(100% - 64px)));
+    margin-inline: auto;
+}
+.campuscare-dass21 .hero-label { font-size: 12px; }
+.campuscare-dass21 .hero-description { font-size: 15px; }
+
+/* 37. MODAL KEBERHASILAN PEMERIKSAAN AWAL */
+body.campuscare-dass21:has(.dass-success-overlay) { overflow: hidden; }
+.campuscare-dass21 .dass-success-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 31, 61, .62);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    overflow-y: auto;
+}
+.campuscare-dass21 .dass-success-modal {
+    width: 100%;
+    max-width: 445px;
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 30px 27px 25px;
+    background: #fff;
+    border: 1px solid #dce8f5;
+    border-radius: 21px;
+    box-shadow: 0 25px 75px rgba(0, 31, 61, .25);
+    text-align: center;
+}
+.campuscare-dass21 .dass-success-icon {
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 16px;
+    background: #e4f5ec;
+    border-radius: 50%;
+    color: #218453;
+    font-size: 33px;
+    font-weight: 800;
+}
+.campuscare-dass21 .dass-success-modal h2 {
+    margin: 0 0 10px;
+    color: var(--dass-dark);
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+.campuscare-dass21 .dass-success-modal p {
+    margin: 0;
+    color: var(--dass-muted);
+    font-size: 14px;
+    line-height: 1.65;
+}
+.campuscare-dass21 .dass-success-question {
+    margin: 20px 0 16px;
+    padding: 15px;
+    background: #edf6fc;
+    border: 1px solid #dceaf5;
+    border-radius: 12px;
+}
+.campuscare-dass21 .dass-success-question h3 {
+    margin: 0 0 7px;
+    color: var(--dass-navy);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.45;
+}
+.campuscare-dass21 .dass-success-actions { display: grid; gap: 10px; margin: 0; }
+.campuscare-dass21 .dass-success-actions button {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--dass-primary);
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+.campuscare-dass21 .dass-success-yes { background: var(--dass-primary); color: #fff; }
+.campuscare-dass21 .dass-success-yes:hover { background: var(--dass-primary-hover); }
+.campuscare-dass21 .dass-success-no { background: #fff; color: var(--dass-primary); }
+.campuscare-dass21 .dass-success-no:hover { background: #edf6ff; }
+.campuscare-dass21 .dass-success-actions button:focus-visible { outline: 3px solid #8bbde9; outline-offset: 3px; }
+.campuscare-dass21 .dass-success-actions [role="alert"] { color: var(--dass-danger); }
+.campuscare-dass21 .dass-success-modal .dass-success-privacy { margin-top: 16px; font-size: 12px; }
+@media (max-width: 600px) {
+    .campuscare-dass21 .dass-success-overlay { padding: 16px; }
+    .campuscare-dass21 .dass-success-modal {
+        max-height: calc(100vh - 32px);
+        max-height: calc(100dvh - 32px);
+        padding: 24px 20px;
+        border-radius: 16px;
+    }
+}

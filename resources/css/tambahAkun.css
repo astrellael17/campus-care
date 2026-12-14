@@ -1,0 +1,918 @@
+
+/* ============================================================
+   CAMPUSCARE - TAMBAH AKUN PETUGAS
+   Administrator
+   File: resources/css/tambahAkun.css
+   ============================================================ */
+
+
+/* ============================================================
+   1. DESIGN TOKENS DAN KONTAINER UTAMA
+   ============================================================ */
+
+.tap-page {
+    --tap-primary: #0067C1;
+    --tap-primary-dark: #00315B;
+    --tap-text: #08183F;
+    --tap-muted: #647D99;
+    --tap-border: #D4E6FA;
+
+    width: 100%;
+    min-width: 0;
+
+    font-family: "DM Sans", Arial, sans-serif;
+    color: var(--tap-text);
+}
+
+.tap-page,
+.tap-page *,
+.tap-page *::before,
+.tap-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   2. BREADCRUMB
+   ============================================================ */
+
+.tap-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    min-height: 20px;
+    margin: 0 0 10px;
+
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.tap-breadcrumb a {
+    color: #647D99;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.tap-breadcrumb a:hover {
+    color: var(--tap-primary);
+}
+
+.tap-breadcrumb > span {
+    color: #8095AD;
+}
+
+.tap-breadcrumb strong {
+    color: var(--tap-primary);
+    font-weight: 800;
+}
+
+
+/* ============================================================
+   3. HEADER BIRU
+   ============================================================ */
+
+.tap-hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    gap: 14px;
+
+    width: 100%;
+    min-height: 150px;
+
+    margin: 0 0 14px;
+    padding: 18px 25px;
+
+    background: linear-gradient(90deg, #0067C1 0%, #00315B 100%);
+
+    border: 1px solid rgba(0, 103, 193, 0.08);
+    border-radius: 16px;
+
+    color: #ffffff;
+}
+
+
+/* ============================================================
+   4. TOMBOL KEMBALI
+   ============================================================ */
+
+.tap-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: 30px;
+    padding: 6px 12px;
+
+    background: rgba(255, 255, 255, 0.13);
+
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-radius: 8px;
+
+    color: #ffffff;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.tap-back:hover {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.tap-back > span {
+    font-size: 17px;
+    line-height: 1;
+}
+
+
+/* ============================================================
+   5. IKON DAN JUDUL HEADER
+   ============================================================ */
+
+.tap-hero-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.tap-hero-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 47px;
+    height: 47px;
+
+    background: rgba(255, 255, 255, 0.14);
+
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 11px;
+
+    color: #ffffff;
+}
+
+.tap-hero-text {
+    min-width: 0;
+}
+
+.tap-eyebrow {
+    display: block;
+
+    margin: 0 0 8px;
+
+    color: #EAF4FF;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.15px;
+    line-height: 1.4;
+}
+
+.tap-hero-text h1 {
+    margin: 0 0 9px;
+
+    color: #ffffff;
+
+    font-size: clamp(21px, 2.1vw, 27px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+}
+
+.tap-hero-text p {
+    margin: 0;
+
+    color: #F5FAFF;
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   6. NOTIFIKASI VALIDASI ERROR
+   ============================================================ */
+
+.tap-alert {
+    margin: 0 0 12px;
+    padding: 11px 14px;
+
+    background: #fff0f3;
+
+    border: 1px solid #eec9d4;
+    border-radius: 10px;
+
+    color: #992f4c;
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.tap-alert strong {
+    display: block;
+}
+
+.tap-alert ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+}
+
+.tap-alert li {
+    overflow-wrap: anywhere;
+}
+
+.tap-alert[hidden] {
+    display: none !important;
+}
+
+
+/* ============================================================
+   7. KARTU INFORMASI AKUN
+   ============================================================ */
+
+.tap-card {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    background: #ffffff;
+
+    border: 1px solid #D4E6FA;
+    border-radius: 15px;
+
+    box-shadow:
+        0 4px 15px rgba(0, 49, 91, 0.035);
+
+    overflow: hidden;
+}
+
+.tap-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    min-height: 56px;
+    padding: 11px 20px;
+
+    background: linear-gradient(
+        100deg,
+        #F5FAFF 0%,
+        #F5FAFF 100%
+    );
+
+    border-bottom: 1px solid #EAF4FF;
+}
+
+.tap-card-title {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.tap-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 31px;
+    height: 31px;
+
+    background: #EAF4FF;
+
+    border: 1px solid #D4E6FA;
+    border-radius: 9px;
+
+    color: #0067C1;
+}
+
+.tap-card-title h2 {
+    margin: 0;
+
+    color: #08183F;
+
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.tap-required-info {
+    color: #647D99;
+
+    font-size: 10px;
+}
+
+.tap-required-info b,
+.tap-field label span {
+    color: #c32c51;
+}
+
+
+/* ============================================================
+   8. FORM TAMBAH AKUN
+   ============================================================ */
+
+.tap-form {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.tap-form-body {
+    padding: 18px 20px 17px;
+}
+
+.tap-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 14px 19px;
+}
+
+.tap-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+    min-width: 0;
+}
+
+.tap-full {
+    grid-column: 1 / -1;
+}
+
+.tap-field label {
+    color: #00315B;
+
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+
+/* ============================================================
+   9. INPUT DAN SELECT
+   ============================================================ */
+
+.tap-field input,
+.tap-field select {
+    width: 100%;
+    height: 40px;
+    min-height: 40px;
+
+    margin: 0;
+    padding: 9px 12px;
+
+    background: #ffffff;
+
+    border: 1px solid #D4E6FA;
+    border-radius: 9px;
+
+    color: #08183F;
+
+    font-family: inherit;
+    font-size: 11px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.tap-field input::placeholder {
+    color: #8095AD;
+}
+
+.tap-field input:focus,
+.tap-field select:focus {
+    border-color: #0067C1;
+
+    box-shadow:
+        0 0 0 3px rgba(0, 103, 193, 0.1);
+}
+
+.tap-field input[aria-invalid="true"],
+.tap-field select[aria-invalid="true"] {
+    border-color: #c3425e;
+}
+
+.tap-field input[aria-invalid="true"]:focus,
+.tap-field select[aria-invalid="true"]:focus {
+    border-color: #c3425e;
+
+    box-shadow:
+        0 0 0 3px rgba(195, 66, 94, 0.1);
+}
+
+.tap-field select {
+    cursor: pointer;
+    padding-right: 30px;
+}
+
+.tap-field input:disabled,
+.tap-field select:disabled {
+    background: #F5FAFF;
+
+    color: #8095AD;
+
+    cursor: not-allowed;
+}
+
+.tap-error {
+    color: #b23850;
+
+    font-size: 10px;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   10. INPUT PASSWORD
+   ============================================================ */
+
+.tap-password-wrap {
+    position: relative;
+
+    width: 100%;
+}
+
+.tap-field .tap-password-wrap input {
+    padding-right: 44px;
+}
+
+.tap-password-toggle {
+    position: absolute;
+
+    top: 50%;
+    right: 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 32px;
+
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 7px;
+
+    color: #647D99;
+
+    cursor: pointer;
+
+    transform: translateY(-50%);
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.tap-password-toggle:hover {
+    background: #F5FAFF;
+    color: #0067C1;
+}
+
+.tap-password-toggle[aria-pressed="true"] {
+    background: #F5FAFF;
+    color: #0067C1;
+}
+
+.tap-password-toggle svg {
+    display: block;
+
+    flex-shrink: 0;
+}
+
+.tap-password-toggle:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   11. FOOTER FORM
+   ============================================================ */
+
+.tap-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    min-height: 64px;
+    padding: 12px 20px;
+
+    background: linear-gradient(
+        105deg,
+        #F5FAFF 0%,
+        #ffffff 35%,
+        #ffffff 100%
+    );
+
+    border-top: 1px solid #EAF4FF;
+}
+
+
+/* ============================================================
+   12. TOMBOL FORM
+   ============================================================ */
+
+.tap-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 37px;
+    padding: 9px 16px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.tap-btn svg {
+    display: block;
+
+    flex-shrink: 0;
+}
+
+
+/* ============================================================
+   13. TOMBOL BATAL
+   ============================================================ */
+
+.tap-btn-cancel {
+    background: #ffffff;
+
+    border-color: #D4E6FA;
+
+    color: #0067C1;
+}
+
+.tap-btn-cancel:hover {
+    background: #F5FAFF;
+
+    color: #00315B;
+
+    text-decoration: none;
+}
+
+
+/* ============================================================
+   14. TOMBOL SIMPAN
+   ============================================================ */
+
+.tap-btn-save {
+    background: linear-gradient(
+        110deg,
+        #0067C1 0%,
+        #0055A3 100%
+    );
+
+    border-color: #0067C1;
+
+    color: #ffffff;
+}
+
+.tap-btn-save:hover:not(:disabled) {
+    background: #00315B;
+
+    border-color: #00315B;
+
+    color: #ffffff;
+}
+
+.tap-btn-save:disabled {
+    opacity: 0.65;
+
+    cursor: not-allowed;
+}
+
+
+/* Status ketika formulir sedang diproses. */
+
+.tap-form[aria-busy="true"] .tap-btn-save {
+    opacity: 0.65;
+
+    cursor: wait;
+}
+
+
+/* ============================================================
+   15. FOCUS DAN AKSESIBILITAS
+   ============================================================ */
+
+.tap-btn:focus-visible,
+.tap-back:focus-visible,
+.tap-breadcrumb a:focus-visible,
+.tap-password-toggle:focus-visible {
+    outline: 3px solid rgba(0, 103, 193, 0.3);
+
+    outline-offset: 2px;
+}
+
+.tap-back:focus-visible {
+    outline-color: rgba(255, 255, 255, 0.8);
+}
+
+
+/* ============================================================
+   16. DESKTOP - FIT LAYAR
+
+   Menyesuaikan tinggi header dan input ketika
+   tinggi browser lebih terbatas.
+   ============================================================ */
+
+@media (min-width: 901px) and (max-height: 850px) {
+
+    .tap-breadcrumb {
+        min-height: 17px;
+        margin-bottom: 7px;
+    }
+
+    .tap-hero {
+        min-height: 122px;
+
+        padding: 12px 20px;
+        margin-bottom: 10px;
+
+        gap: 9px;
+    }
+
+    .tap-back {
+        min-height: 26px;
+        padding: 5px 10px;
+    }
+
+    .tap-hero-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .tap-eyebrow {
+        margin-bottom: 5px;
+    }
+
+    .tap-hero-text h1 {
+        margin-bottom: 5px;
+
+        font-size: 22px;
+    }
+
+    .tap-card-header {
+        min-height: 48px;
+
+        padding: 9px 17px;
+    }
+
+    .tap-form-body {
+        padding: 14px 17px;
+    }
+
+    .tap-grid {
+        gap: 11px 16px;
+    }
+
+    .tap-field {
+        gap: 5px;
+    }
+
+    .tap-field input,
+    .tap-field select {
+        min-height: 36px;
+        height: 36px;
+
+        padding: 7px 10px;
+    }
+
+    .tap-field select {
+        padding-right: 30px;
+    }
+
+    .tap-field .tap-password-wrap input {
+        padding-right: 44px;
+    }
+
+    .tap-form-footer {
+        min-height: 54px;
+
+        padding: 9px 17px;
+    }
+
+}
+
+
+/* ============================================================
+   17. RESPONSIVE TABLET
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+    .tap-hero {
+        padding: 16px 20px;
+    }
+
+    .tap-grid {
+        gap: 13px;
+    }
+
+}
+
+
+/* ============================================================
+   18. RESPONSIVE MOBILE
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    .tap-breadcrumb {
+        gap: 5px;
+
+        font-size: 9px;
+    }
+
+    .tap-hero {
+        min-height: 0;
+
+        padding: 16px;
+
+        gap: 13px;
+
+        border-radius: 13px;
+    }
+
+    .tap-hero-heading {
+        gap: 10px;
+
+        align-items: flex-start;
+    }
+
+    .tap-hero-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .tap-eyebrow {
+        font-size: 8px;
+
+        margin-bottom: 6px;
+    }
+
+    .tap-hero-text h1 {
+        font-size: 19px;
+
+        margin-bottom: 7px;
+    }
+
+    .tap-hero-text p {
+        font-size: 10px;
+    }
+
+    .tap-card {
+        border-radius: 12px;
+    }
+
+    .tap-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 7px;
+
+        padding: 12px 14px;
+    }
+
+    .tap-form-body {
+        padding: 14px;
+    }
+
+    .tap-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 13px;
+    }
+
+    .tap-full {
+        grid-column: auto;
+    }
+
+    .tap-field input,
+    .tap-field select {
+        height: 42px;
+        min-height: 42px;
+    }
+
+    .tap-password-toggle {
+        height: 34px;
+    }
+
+    .tap-form-footer {
+        padding: 12px 14px;
+    }
+
+    .tap-btn-cancel {
+        flex: 1;
+    }
+
+    .tap-btn-save {
+        flex: 1.5;
+    }
+
+}
+
+
+/* ============================================================
+   19. RESPONSIVE MOBILE KECIL
+   ============================================================ */
+
+@media (max-width: 380px) {
+
+    .tap-hero-text h1 {
+        font-size: 17px;
+    }
+
+    .tap-form-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tap-btn {
+        width: 100%;
+    }
+
+}
+
+
+/* ============================================================
+   20. REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tap-page *,
+    .tap-page *::before,
+    .tap-page *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}

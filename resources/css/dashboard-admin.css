@@ -1,0 +1,2219 @@
+body.role-admin:has(.admin-hero) {
+    --ad-ui-primary: #0067C1;
+    --ad-ui-primary-dark: #00315B;
+    --ad-ui-primary-light: #78B7F5;
+
+    --ad-ui-title: #08183F;
+    --ad-ui-text: #193654;
+    --ad-ui-muted: #647D99;
+
+    --ad-ui-background: #FFFFFF;
+    --ad-ui-soft: #EAF4FF;
+    --ad-ui-border: #D4E6FA;
+    --ad-ui-input-border: #A9CFFF;
+
+    --ad-ui-hero-gradient: linear-gradient(
+        90deg, #0067C1 0%, #00315B 100%
+    );
+
+    --ad-ui-sidebar-gradient: linear-gradient(
+        110deg, #0067C1 25%, #00315B 100%
+    );
+
+    --ad-ui-table-gradient: linear-gradient(
+        180deg, #C1EBFF 0%, #9DDEFA 100%
+    );
+
+    --ad-ui-table-border: #BBD9F8;
+    --ad-ui-row-border: #E3EDF8;
+    --ad-ui-row-even: #F7FAFE;
+    --ad-ui-row-hover: #EDF6FF;
+
+    --ad-ui-status-bg: #FFF4BB;
+    --ad-ui-status-text: #A58400;
+
+    /* Warna grafik dipertahankan */
+    --ad-ui-green: #A9D9B0;
+    --ad-ui-yellow: #F3D98C;
+    --ad-ui-soft-pink: #78B7F5;
+    --ad-ui-gray: #D9DCE3;
+    --ad-ui-blue: #B8C9ED;
+    --ad-ui-lavender: #D8BCE7;
+
+    --ad-ui-navbar-height: 70px;
+    --ad-ui-sidebar-width: 16%;
+    --ad-ui-main-padding: 0 27px 22px;
+
+    --ad-ui-navbar-padding: 10px 28px;
+    --ad-ui-logo-size: 36px;
+    --ad-ui-brand-font: 22px;
+    --ad-ui-avatar-size: 38px;
+    --ad-ui-avatar-font: 16px;
+    --ad-ui-navbar-gap: 20px;
+    --ad-ui-profile-font: 14px;
+    --ad-ui-role-font: 12px;
+
+    --ad-ui-logout-height: 40px;
+    --ad-ui-logout-width: 88px;
+    --ad-ui-logout-padding: 8px 15px;
+
+    --ad-ui-sidebar-padding: 26px 15px 28px;
+    --ad-ui-sidebar-radius: 0 18px 0 0;
+    --ad-ui-sidebar-label-font: 11px;
+    --ad-ui-sidebar-label-padding: 0 14px;
+
+    --ad-ui-menu-font: 14px;
+    --ad-ui-menu-height: 46px;
+    --ad-ui-menu-gap: 7px;
+    --ad-ui-menu-icon-gap: 10px;
+    --ad-ui-menu-padding: 10px 14px;
+    --ad-ui-menu-radius: 10px;
+    --ad-ui-menu-icon-size: 19px;
+
+    --ad-ui-hero-height: 128px;
+    --ad-ui-hero-padding: 22px 26px;
+    --ad-ui-hero-radius: 17px;
+    --ad-ui-hero-font: clamp(23px, 2.2vw, 30px);
+    --ad-ui-eyebrow-font: 10px;
+    --ad-ui-hero-description-font: 13px;
+
+    --ad-ui-role-height: 58px;
+    --ad-ui-role-padding: 11px 17px;
+    --ad-ui-role-radius: 12px;
+    --ad-ui-role-title-font: 14px;
+    --ad-ui-role-description-font: 13px;
+
+    --ad-ui-stat-columns: repeat(4, minmax(0, 1fr));
+    --ad-ui-stat-gap: 12px;
+    --ad-ui-stat-height: 86px;
+    --ad-ui-stat-padding: 13px 17px;
+    --ad-ui-stat-radius: 13px;
+    --ad-ui-stat-label-font: 13px;
+    --ad-ui-stat-value-font: 30px;
+
+    --ad-ui-analytics-columns:
+        minmax(0, 1.08fr) minmax(0, .92fr);
+    --ad-ui-analytics-gap: 13px;
+    --ad-ui-panel-height: 285px;
+    --ad-ui-panel-padding: 16px 18px;
+    --ad-ui-panel-radius: 15px;
+    --ad-ui-panel-title-font: 18px;
+    --ad-ui-panel-shadow:
+        0 3px 12px rgba(0, 103, 193, .045);
+
+    --ad-ui-filter-width: 145px;
+    --ad-ui-filter-height: 35px;
+    --ad-ui-filter-font: 13px;
+
+    --ad-ui-chart-height: 165px;
+    --ad-ui-chart-axis-width: 25px;
+    --ad-ui-chart-gap: 7px;
+    --ad-ui-bar-gap: 10px;
+    --ad-ui-bar-padding: 7px;
+    --ad-ui-bar-width: 33px;
+    --ad-ui-chart-label-font: 12px;
+
+    --ad-ui-composition-height: 185px;
+    --ad-ui-composition-gap: 18px;
+    --ad-ui-donut-size: 148px;
+    --ad-ui-donut-font: 30px;
+
+    --ad-ui-bottom-padding: 17px 18px 15px;
+    --ad-ui-table-min-width: 640px;
+    --ad-ui-table-header-padding: 11px 13px;
+    --ad-ui-table-cell-padding: 10px 13px;
+    --ad-ui-table-header-font: 13px;
+    --ad-ui-table-font: 13px;
+
+    --ad-ui-arrow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6'/%3E%3C/svg%3E");
+
+    background: var(--ad-ui-background);
+    color: var(--ad-ui-title);
+}
+
+
+/* ============================================================
+   CAMPUSCARE - DASHBOARD ADMINISTRATOR
+   FINAL CSS - BLUE PROFESSIONAL THEME
+
+   Warna utama:
+   Sidebar / Hero  : #0067C1 → #00315B
+   Primary Button  : #0067C1
+   Primary Hover   : #003F7E
+
+   Warna grafik:
+   Pengguna        : #A9D9B0
+   Divisi          : #F3D98C
+   Administrator   : #78B7F5
+
+   ============================================================ */
+
+
+/* ============================================================
+   1. VARIABEL WARNA DAN UKURAN
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) {
+    --admin-primary: #0067C1;
+    --admin-primary-dark: #003F7E;
+    --admin-primary-light: #78B7F5;
+
+    --admin-sidebar: #EAF4FF;
+    --admin-sidebar-active: #D6EAFE;
+
+    --admin-title: #08183F;
+    --admin-text: #193654;
+    --admin-muted: #647D99;
+
+    --admin-border: #D4E6FA;
+    --admin-card-bg: #FFFFFF;
+
+    --admin-pink: #78B7F5;
+    --admin-pink-light: #EAF4FF;
+
+    --admin-chart-green: #A9D9B0;
+    --admin-chart-yellow: #F3D98C;
+    --admin-chart-pink: #78B7F5;
+
+    --admin-chart-height: 175px;
+}
+
+
+/* ============================================================
+   2. LAYOUT UTAMA
+   ============================================================ */
+
+body.role-admin:has(.admin-hero)
+.dashboard-container {
+    width: 100%;
+    min-width: 0;
+    background: var(--ad-ui-background);
+}
+
+body.role-admin:has(.admin-hero)
+.dashboard-main:has(.admin-hero) {
+    min-width: 0;
+    margin-top: 0;
+    padding: var(--ad-ui-main-padding);
+    box-sizing: border-box;
+    background: var(--ad-ui-background);
+}
+
+@media (min-width: 1025px) {
+    body.role-admin:has(.admin-hero)
+    .dashboard-container {
+        display: flex;
+        align-items: stretch;
+        min-height: calc(100dvh - var(--ad-ui-navbar-height));
+    }
+
+    body.role-admin:has(.admin-hero)
+    .dashboard-sidebar {
+        flex: 0 0 var(--ad-ui-sidebar-width);
+        width: var(--ad-ui-sidebar-width);
+        min-width: 0;
+        min-height: calc(100dvh - var(--ad-ui-navbar-height));
+    }
+
+    body.role-admin:has(.admin-hero)
+    .dashboard-main:has(.admin-hero) {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+        max-width: calc(100% - var(--ad-ui-sidebar-width));
+    }
+}
+
+body.role-admin:has(.admin-hero)
+.dashboard-main:has(.admin-hero),
+body.role-admin:has(.admin-hero)
+.dashboard-main:has(.admin-hero) *,
+body.role-admin:has(.admin-hero)
+.dashboard-main:has(.admin-hero) *::before,
+body.role-admin:has(.admin-hero)
+.dashboard-main:has(.admin-hero) *::after {
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   3. NAVBAR
+   ============================================================ */
+
+body.role-admin:has(.admin-hero)
+.dashboard-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    height: var(--ad-ui-navbar-height);
+    min-height: var(--ad-ui-navbar-height);
+    padding: var(--ad-ui-navbar-padding);
+    box-sizing: border-box;
+    background: #FFFFFF;
+    border-bottom: 1px solid #DCEAF9;
+    box-shadow: none;
+}
+
+body.role-admin:has(.admin-hero)
+.navbar-brand-area,
+body.role-admin:has(.admin-hero)
+.dashboard-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+body.role-admin:has(.admin-hero)
+.dashboard-brand {
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+body.role-admin:has(.admin-hero)
+.dashboard-logo {
+    width: var(--ad-ui-logo-size);
+    height: var(--ad-ui-logo-size);
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+body.role-admin:has(.admin-hero)
+.dashboard-brand > span {
+    background: var(--ad-ui-hero-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--ad-ui-primary-dark);
+    font-size: var(--ad-ui-brand-font);
+    font-weight: 800;
+    letter-spacing: -.6px;
+    line-height: 1.2;
+}
+
+body.role-admin:has(.admin-hero)
+.dashboard-brand .brand-dot {
+    display: none;
+}
+
+body.role-admin:has(.admin-hero)
+.navbar-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--ad-ui-navbar-gap);
+    min-width: 0;
+}
+
+body.role-admin:has(.admin-hero)
+.navbar-role {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+body.role-admin:has(.admin-hero)
+.role-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ad-ui-avatar-size);
+    height: var(--ad-ui-avatar-size);
+    flex-shrink: 0;
+    background: var(--ad-ui-primary);
+    border: none;
+    border-radius: 50%;
+    color: #FFFFFF;
+    font-size: var(--ad-ui-avatar-font);
+    font-weight: 700;
+}
+
+body.role-admin:has(.admin-hero)
+.navbar-role strong {
+    display: block;
+    margin: 0;
+    color: var(--ad-ui-title);
+    font-size: var(--ad-ui-profile-font);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+body.role-admin:has(.admin-hero)
+.navbar-role small {
+    display: block;
+    margin-top: 2px;
+    color: #66758D;
+    font-size: var(--ad-ui-role-font);
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+body.role-admin:has(.admin-hero)
+.navbar-right form {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   4. TOMBOL KELUAR
+   ============================================================ */
+
+body.role-admin:has(.admin-hero)
+.logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: var(--ad-ui-logout-width);
+    min-height: var(--ad-ui-logout-height);
+    padding: var(--ad-ui-logout-padding);
+    box-sizing: border-box;
+    background: var(--ad-ui-primary);
+    border: 1px solid var(--ad-ui-primary);
+    border-radius: 11px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: none;
+    transition: background-color .2s ease,
+                border-color .2s ease;
+}
+
+body.role-admin:has(.admin-hero)
+.logout-button::after {
+    content: "";
+    display: inline-block;
+    position: static;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask: var(--ad-ui-arrow-icon) center / contain no-repeat;
+    mask: var(--ad-ui-arrow-icon) center / contain no-repeat;
+    pointer-events: none;
+}
+
+body.role-admin:has(.admin-hero)
+.logout-button:hover {
+    background: #003F7E;
+    border-color: #003F7E;
+    color: #FFFFFF;
+}
+
+/* ============================================================
+   5. SIDEBAR
+   ============================================================ */
+
+body.role-admin:has(.admin-hero)
+.dashboard-sidebar {
+    display: flex;
+    flex-direction: column;
+    padding: var(--ad-ui-sidebar-padding);
+    box-sizing: border-box;
+    background: var(--ad-ui-sidebar-gradient);
+    border: none;
+    border-radius: var(--ad-ui-sidebar-radius);
+    color: #FFFFFF;
+}
+
+body.role-admin:has(.admin-hero)
+.sidebar-label {
+    margin: 0 0 18px;
+    padding: var(--ad-ui-sidebar-label-padding);
+    color: #FFFFFF;
+    font-size: var(--ad-ui-sidebar-label-font);
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1.5;
+}
+
+body.role-admin:has(.admin-hero)
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ad-ui-menu-gap);
+    width: 100%;
+    min-width: 0;
+}
+
+/* ============================================================
+   6. MENU SIDEBAR - FINAL HOVER BIRU PASTEL
+   ============================================================ */
+
+body.role-admin:has(.admin-hero)
+.sidebar-link {
+    --ad-ui-menu-icon: none;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--ad-ui-menu-icon-gap);
+
+    width: 100%;
+    min-width: 0;
+    min-height: var(--ad-ui-menu-height);
+
+    padding: var(--ad-ui-menu-padding);
+    box-sizing: border-box;
+
+    background: transparent;
+    border: none;
+    border-radius: var(--ad-ui-menu-radius);
+
+    color: #FFFFFF;
+    font-size: var(--ad-ui-menu-font);
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+
+    transition:
+        background-color .2s ease,
+        color .2s ease;
+}
+
+body.role-admin:has(.admin-hero)
+.sidebar-link > span:last-child {
+    min-width: 0;
+    color: inherit;
+    white-space: normal;
+}
+
+/* Hover menu yang tidak aktif */
+body.role-admin:has(.admin-hero)
+.sidebar-link:not(.active):is(:hover, :active, :focus-visible) {
+    background: #EAF4FF;
+    color: #0067C1;
+}
+
+/* Menu yang sedang aktif */
+body.role-admin:has(.admin-hero)
+.sidebar-link.active,
+body.role-admin:has(.admin-hero)
+.sidebar-link.active:hover {
+    background: #D6EAFE;
+    color: #0067C1;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0, 49, 91, .08);
+}
+
+body.role-admin:has(.admin-hero)
+.sidebar-link.active::before {
+    content: none;
+    display: none;
+}
+
+/* ============================================================
+   7. IKON MENU SIDEBAR
+   ============================================================ */
+
+/* Dashboard */
+body.role-admin:has(.admin-hero)
+.sidebar-link[href$="/dashboard"] {
+    --ad-ui-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 11 10-9 10 9M5 10v11h5v-7h4v7h5V10'/%3E%3C/svg%3E");
+}
+
+/* Manajemen Akun */
+body.role-admin:has(.admin-hero)
+.sidebar-link:not([href$="/dashboard"]) {
+    --ad-ui-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M2 21v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3zM17 3a4 4 0 0 1 0 8M19 14a5 5 0 0 1 3 4v3h-3'/%3E%3C/svg%3E");
+}
+
+/* Sembunyikan ikon lama */
+body.role-admin:has(.admin-hero)
+.sidebar-link .sidebar-icon {
+    display: none;
+}
+
+/* Ikon mengikuti warna teks */
+body.role-admin:has(.admin-hero)
+.sidebar-link::after {
+    content: "";
+    display: block;
+    position: static;
+    order: -1;
+    width: var(--ad-ui-menu-icon-size);
+    height: var(--ad-ui-menu-icon-size);
+    flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask: var(--ad-ui-menu-icon) center / contain no-repeat;
+    mask: var(--ad-ui-menu-icon) center / contain no-repeat;
+    transform: none;
+    pointer-events: none;
+}
+
+/* ============================================================
+   8. BAGIAN BAWAH SIDEBAR
+   ============================================================ */
+
+body.role-admin:has(.admin-hero)
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 24px 13px 0;
+    color: #FFFFFF;
+}
+
+body.role-admin:has(.admin-hero)
+.sidebar-bottom p {
+    max-width: 100%;
+    margin: 0 0 15px;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.75;
+}
+
+body.role-admin:has(.admin-hero)
+.sidebar-small-line {
+    width: 35px;
+    height: 3px;
+    background: #FFFFFF;
+    border-radius: 99px;
+}
+
+body.role-admin:has(.admin-hero)
+.sidebar-heart,
+body.role-admin:has(.admin-hero)
+.dashboard-sidebar::before,
+body.role-admin:has(.admin-hero)
+.dashboard-sidebar::after {
+    content: none;
+    display: none;
+}
+
+/* ============================================================
+   3. JARAK ATAS KONTEN DASHBOARD
+   ============================================================ */
+
+/*
+   Berlaku hanya pada halaman yang memiliki .admin-hero.
+
+   Tidak mengubah padding horizontal wrapper.
+   Tidak mengubah tinggi atau posisi header utama.
+*/
+
+body.role-admin:has(.admin-hero) .dashboard-main:has(.admin-hero),
+body.role-admin:has(.admin-hero) .dashboard-content:has(.admin-hero),
+body.role-admin:has(.admin-hero) .dashboard-main-content:has(.admin-hero),
+body.role-admin:has(.admin-hero) .main-content:has(.admin-hero),
+body.role-admin:has(.admin-hero) .admin-dashboard-content:has(.admin-hero) {
+    padding-top: 0;
+}
+
+body.role-admin:has(.admin-hero) .admin-hero:first-child {
+    margin-top: 0;
+}
+
+
+/* ============================================================
+   4. HERO / BANNER DASHBOARD ADMINISTRATOR
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-hero,
+body.role-admin:has(.admin-hero) .admin-hero-penanganan {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+    min-height: 128px;
+
+    margin: 0 0 12px;
+    padding: 22px 26px;
+
+    overflow: hidden;
+
+    background: linear-gradient(90deg, #0067C1 0%, #00315B 100%);
+
+    border: none;
+    border-radius: 17px;
+
+    color: #FFFFFF;
+    box-shadow: none;
+}
+
+/* Hilangkan dekorasi dan gelombang */
+
+body.role-admin:has(.admin-hero) .admin-hero::before,
+body.role-admin:has(.admin-hero) .admin-hero::after,
+body.role-admin:has(.admin-hero) .admin-hero-penanganan::before,
+body.role-admin:has(.admin-hero) .admin-hero-penanganan::after {
+    content: none;
+    display: none;
+}
+
+body.role-admin:has(.admin-hero) .admin-hero .hero-content {
+    position: relative;
+    z-index: 1;
+
+    flex: 1;
+
+    width: 100%;
+    max-width: 900px;
+
+    margin: 0;
+    padding: 0;
+}
+
+/* Tulisan kecil di atas judul */
+
+body.role-admin:has(.admin-hero) .admin-hero .hero-eyebrow {
+    display: block;
+
+    width: fit-content;
+
+    margin: 0 0 8px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+
+    color: #FFFFFF;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    line-height: 1.5;
+}
+
+/* Judul Selamat Datang */
+
+body.role-admin:has(.admin-hero) .admin-hero h1 {
+    margin: 0 0 7px;
+    padding: 0;
+
+    color: #FFFFFF;
+
+    font-size: clamp(23px, 2.2vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    line-height: 1.25;
+}
+
+/* Deskripsi banner */
+
+body.role-admin:has(.admin-hero) .admin-hero p {
+    max-width: 780px;
+
+    margin: 0;
+
+    color: #FFFFFF;
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   10. INFORMASI RUANG KERJA
+   ============================================================ */
+
+body.role-admin:has(.admin-hero)
+.admin-role-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--ad-ui-role-height);
+    margin: 0 0 12px;
+    padding: var(--ad-ui-role-padding);
+    background: var(--ad-ui-soft);
+    border: 1px solid var(--ad-ui-border);
+    border-radius: var(--ad-ui-role-radius);
+    box-shadow: 0 3px 10px rgba(0, 103, 193, .035);
+}
+
+body.role-admin:has(.admin-hero)
+.admin-role-banner::before {
+    content: "";
+    position: static;
+    display: block;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 9px;
+    background-color: #C7E7FF;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230067C1' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='18' rx='2'/%3E%3Cpath d='M9 4V2h6v2M9 10h6M9 14h6M9 18h4'/%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 21px 21px;
+    transform: none;
+    pointer-events: none;
+}
+
+body.role-admin:has(.admin-hero)
+.admin-role-banner .role-banner-icon {
+    display: none;
+}
+
+body.role-admin:has(.admin-hero)
+.admin-role-banner .role-banner-text {
+    flex: 1;
+    min-width: 0;
+}
+
+body.role-admin:has(.admin-hero)
+.admin-role-banner .role-banner-text strong {
+    display: block;
+    margin: 0 0 3px;
+    color: var(--ad-ui-title);
+    font-size: var(--ad-ui-role-title-font);
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+body.role-admin:has(.admin-hero)
+.admin-role-banner .role-banner-text p {
+    margin: 0;
+    color: var(--ad-ui-text);
+    font-size: var(--ad-ui-role-description-font);
+    line-height: 1.5;
+}
+
+body.role-admin:has(.admin-hero)
+.admin-role-banner .role-banner-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 7px 13px;
+    background: var(--ad-ui-soft);
+    border: 1px solid #83B9FF;
+    border-radius: 10px;
+    color: var(--ad-ui-primary);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: default;
+    pointer-events: none;
+    box-shadow: none;
+    transform: none;
+    transition: none;
+}
+
+body.role-admin:has(.admin-hero)
+.admin-role-banner .role-banner-badge::before {
+    content: "";
+    display: inline-block;
+    position: static;
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='10' width='14' height='11' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3M12 14v3'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='10' width='14' height='11' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3M12 14v3'/%3E%3C/svg%3E") center / contain no-repeat;
+    pointer-events: none;
+}
+
+/* ============================================================
+   7. GRID KARTU STATISTIK
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-stats-grid {
+    display: grid;
+
+    grid-template-columns: repeat(
+        4,
+        minmax(0, 1fr)
+    );
+
+    gap: 12px;
+
+    width: 100%;
+    margin: 0 0 13px;
+}
+
+body.role-admin:has(.admin-hero) .admin-stat-card {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    min-width: 0;
+    min-height: 86px;
+
+    margin: 0;
+    padding: 13px 17px;
+
+    background: var(--admin-card-bg);
+
+    border: 1px solid var(--admin-border);
+    border-radius: 13px;
+
+    box-shadow:
+        0 2px 9px rgba(0, 103, 193, 0.045);
+}
+
+body.role-admin:has(.admin-hero) .admin-stat-card .stat-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 4px;
+}
+
+body.role-admin:has(.admin-hero) .admin-stat-card
+.stat-card-content span {
+    color: #647D99;
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+body.role-admin:has(.admin-hero) .admin-stat-card
+.stat-card-content strong {
+    color: #08183F;
+
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    line-height: 1.2;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ============================================================
+   8. GRID ANALISIS DASHBOARD
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-analytics-grid,
+body.role-admin:has(.admin-hero) .admin-analytics-grid-penanganan {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.08fr)
+        minmax(0, 0.92fr);
+
+    align-items: stretch;
+
+    gap: 13px;
+
+    width: 100%;
+    margin: 0 0 13px;
+}
+
+body.role-admin:has(.admin-hero) .admin-analytics-grid > *,
+body.role-admin:has(.admin-hero) .admin-analytics-grid-penanganan > * {
+    min-width: 0;
+}
+
+
+/* ============================================================
+   9. PANEL GRAFIK
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-chart-panel {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 285px;
+
+    margin: 0;
+    padding: 17px 18px 15px;
+
+    background: var(--admin-card-bg);
+
+    border: 1px solid var(--admin-border);
+    border-radius: 15px;
+
+    box-shadow:
+        0 2px 9px rgba(0, 103, 193, 0.045);
+}
+
+
+/* ============================================================
+   10. HEADER PANEL GRAFIK
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-chart-panel .panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 9px;
+
+    width: 100%;
+    min-height: 36px;
+
+    margin: 0 0 12px;
+    padding: 0;
+}
+
+body.role-admin:has(.admin-hero) .admin-chart-panel
+.panel-heading h2 {
+    min-width: 0;
+    margin: 0;
+
+    color: var(--admin-title);
+
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    line-height: 1.4;
+}
+
+
+/* ============================================================
+   11. FILTER PERIODE GRAFIK
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-chart-filter-form {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-shrink: 0;
+
+    margin: 0;
+    padding: 0;
+}
+
+body.role-admin:has(.admin-hero) .admin-chart-period-select {
+    width: 147px;
+    max-width: 100%;
+    height: 35px;
+
+    margin: 0;
+    padding: 0 28px 0 10px;
+
+    appearance: none;
+    background: #FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230067C1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 10px center / 14px no-repeat;
+
+    border: 1px solid #D4E6FA;
+    border-radius: 8px;
+
+    color: var(--admin-title);
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: normal;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+body.role-admin:has(.admin-hero) .admin-chart-period-select:hover {
+    border-color: var(--admin-primary);
+}
+
+body.role-admin:has(.admin-hero) .admin-chart-period-select:focus {
+    outline: none;
+
+    border-color: var(--admin-primary);
+
+    box-shadow:
+        0 0 0 3px rgba(0, 103, 193, 0.12);
+}
+
+body.role-admin:has(.admin-hero) .admin-chart-period-select option {
+    background: #FFFFFF;
+    color: var(--admin-title);
+}
+
+
+/* ============================================================
+   12. GRAFIK BATANG VERTIKAL
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-vertical-chart {
+    display: grid;
+
+    grid-template-columns:
+        25px
+        minmax(0, 1fr);
+
+    align-items: start;
+    gap: 7px;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ============================================================
+   13. SUMBU Y GRAFIK
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-chart-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    height: var(--admin-chart-height);
+
+    margin: 0;
+    padding: 0;
+
+    color: #647D99;
+
+    font-size: 11px;
+    line-height: 1;
+
+    font-variant-numeric: tabular-nums;
+}
+
+body.role-admin:has(.admin-hero) .admin-chart-axis span {
+    display: block;
+
+    min-width: 12px;
+    text-align: right;
+}
+
+
+/* ============================================================
+   14. AREA PLOT GRAFIK
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-chart-main {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+}
+
+body.role-admin:has(.admin-hero) .admin-chart-plot {
+    position: relative;
+
+    width: 100%;
+    height: var(--admin-chart-height);
+
+    border-bottom: 1px solid #A9CFFF;
+}
+
+
+/* ============================================================
+   15. GARIS GRID HORIZONTAL
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-chart-gridlines {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    z-index: 0;
+
+    pointer-events: none;
+}
+
+body.role-admin:has(.admin-hero) .admin-chart-gridline {
+    width: 100%;
+    height: 0;
+
+    border-top: 1px dashed #D4E6FA;
+}
+
+body.role-admin:has(.admin-hero) .admin-chart-gridline:last-child {
+    border-top: none;
+}
+
+
+/* ============================================================
+   16. KONTAINER BATANG GRAFIK
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-vertical-bars {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+
+    grid-template-columns: repeat(
+        7,
+        minmax(0, 1fr)
+    );
+
+    align-items: end;
+
+    gap: 8px;
+
+    z-index: 1;
+
+    padding: 0 5px;
+}
+
+body.role-admin:has(.admin-hero) .admin-vertical-bar-item {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    min-width: 0;
+    height: 100%;
+}
+
+body.role-admin:has(.admin-hero) .admin-bar-column {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ============================================================
+   17. WARNA BATANG GRAFIK
+   ============================================================ */
+
+
+/* ============================================================
+   17. WARNA BATANG GRAFIK
+   DASHBOARD ADMINISTRATOR
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-vertical-bar {
+    display: block;
+    flex-shrink: 0;
+
+    width: min(100%, 32px);
+    height: var(--admin-bar-height, 0%);
+
+    background-color: #A9D9B0 !important;
+
+    border-radius: 5px 5px 0 0;
+    transition: height 0.3s ease;
+}
+
+/* Pengguna - Hijau pastel */
+body.role-admin:has(.admin-hero) .admin-vertical-bar.pengguna,
+body.role-admin:has(.admin-hero) .admin-vertical-bar.role-pengguna {
+    background: #A9D9B0 !important;
+    background-color: #A9D9B0 !important;
+}
+
+/* Divisi Penanganan - Kuning pastel */
+body.role-admin:has(.admin-hero) .admin-vertical-bar.divisi-penanganan,
+body.role-admin:has(.admin-hero) .admin-vertical-bar.role-penanganan {
+    background: #F3D98C !important;
+    background-color: #F3D98C !important;
+}
+
+/* Administrator - Biru muda */
+body.role-admin:has(.admin-hero) .admin-vertical-bar.administrator,
+body.role-admin:has(.admin-hero) .admin-vertical-bar.role-administrator {
+    background: #78B7F5 !important;
+    background-color: #78B7F5 !important;
+}
+
+
+/* Warna berdasarkan urutan roleChart dari DashboardController:
+   Pengguna, Divisi Penanganan, Divisi Riset, Administrator. */
+body.role-admin:has(.admin-hero) .admin-vertical-bars > .admin-vertical-bar-item:nth-child(1) .admin-vertical-bar {
+    background-color: #A9D9B0 !important;
+}
+body.role-admin:has(.admin-hero) .admin-vertical-bars > .admin-vertical-bar-item:nth-child(2) .admin-vertical-bar {
+    background-color: #F3D98C !important;
+}
+body.role-admin:has(.admin-hero) .admin-vertical-bars > .admin-vertical-bar-item:nth-child(3) .admin-vertical-bar {
+    background-color: #D5B9E3 !important;
+}
+body.role-admin:has(.admin-hero) .admin-vertical-bars > .admin-vertical-bar-item:nth-child(4) .admin-vertical-bar {
+    background-color: #78B7F5 !important;
+}
+
+/* ============================================================
+   19. LABEL KATEGORI GRAFIK
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-chart-labels {
+    display: grid;
+
+    grid-template-columns: repeat(
+        7,
+        minmax(0, 1fr)
+    );
+
+    align-items: start;
+
+    gap: 8px;
+
+    width: 100%;
+
+    padding: 8px 5px 0;
+}
+
+body.role-admin:has(.admin-hero) .admin-chart-category {
+    min-width: 0;
+
+    color: #193654;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   20. CATATAN DI BAWAH GRAFIK
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-chart-note {
+    width: 100%;
+
+    margin: auto 0 0;
+    padding: 10px 0 0;
+
+    color: #647D99;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   21. KOMPOSISI PENGGUNA
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-composition,
+body.role-admin:has(.admin-hero) .admin-composition-penanganan {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    width: 100%;
+    min-height: 210px;
+
+    margin: 0;
+    padding: 5px 0;
+}
+
+
+/* ============================================================
+   22. GRAFIK DONUT KOMPOSISI PENGGUNA
+   ============================================================ */
+
+/*
+   Pengguna: hijau pastel
+   Petugas: biru muda
+
+   Nilai persentase tetap menggunakan
+   --pelapor-percent dari Blade.
+*/
+
+body.role-admin:has(.admin-hero) .admin-donut {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 154px;
+    height: 154px;
+
+    border-radius: 50%;
+
+    background: conic-gradient(
+        var(--admin-chart-green) 0%,
+        var(--admin-chart-green)
+            var(--pelapor-percent, 0%),
+
+        var(--admin-chart-pink)
+            var(--pelapor-percent, 0%),
+
+        var(--admin-chart-pink) 100%
+    );
+}
+
+body.role-admin:has(.admin-hero) .admin-donut-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 108px;
+    height: 108px;
+
+    background: #FFFFFF;
+    border-radius: 50%;
+}
+
+body.role-admin:has(.admin-hero) .admin-donut-center strong {
+    color: var(--admin-title);
+
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.2;
+
+    font-variant-numeric: tabular-nums;
+}
+
+body.role-admin:has(.admin-hero) .admin-donut-center span {
+    margin-top: 4px;
+
+    color: #647D99;
+
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+
+/* ============================================================
+   23. LEGENDA DONUT
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-donut-legend {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    gap: 13px;
+
+    min-width: 105px;
+    max-width: 165px;
+}
+
+body.role-admin:has(.admin-hero) .admin-legend-row {
+    display: grid;
+
+    grid-template-columns:
+        10px
+        minmax(0, 1fr)
+        auto;
+
+    align-items: start;
+
+    column-gap: 8px;
+    row-gap: 0;
+
+    width: 100%;
+    min-width: 0;
+
+    font-size: 13px;
+}
+
+body.role-admin:has(.admin-hero) .admin-legend-dot {
+    display: block;
+
+    width: 10px;
+    height: 10px;
+
+    margin-top: 2px;
+
+    border-radius: 50%;
+}
+
+body.role-admin:has(.admin-hero) .admin-legend-dot.pelapor {
+    background: var(--admin-chart-green);
+}
+
+body.role-admin:has(.admin-hero) .admin-legend-dot.petugas {
+    background: var(--admin-chart-pink);
+}
+
+body.role-admin:has(.admin-hero) .admin-legend-detail {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+    min-width: 0;
+}
+
+body.role-admin:has(.admin-hero) .admin-legend-detail > span {
+    color: #193654;
+
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+body.role-admin:has(.admin-hero) .admin-legend-detail > small {
+    color: #647D99;
+
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+body.role-admin:has(.admin-hero) .admin-legend-row > strong {
+    color: var(--admin-title);
+
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ============================================================
+   24. SECTION PENGGUNA TERBARU
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-recent-section {
+    display: block;
+
+    width: 100%;
+    margin: 0;
+}
+
+body.role-admin:has(.admin-hero) .admin-recent-panel {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 17px 18px 15px;
+
+    background: var(--admin-card-bg);
+
+    border: 1px solid var(--admin-border);
+    border-radius: 15px;
+
+    box-shadow:
+        0 2px 9px rgba(0, 103, 193, 0.045);
+}
+
+
+/* ============================================================
+   25. HEADER TABEL PENGGUNA TERBARU
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-recent-panel .panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin: 0 0 12px;
+    padding: 0;
+}
+
+body.role-admin:has(.admin-hero) .admin-recent-panel
+.panel-heading h2 {
+    margin: 0;
+
+    color: var(--admin-title);
+
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+body.role-admin:has(.admin-hero) .admin-recent-panel .panel-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    min-height: 28px;
+    padding: 6px 10px;
+
+    background: #EAF4FF;
+
+    border: 1px solid var(--admin-border);
+    border-radius: 8px;
+
+    color: #647D99;
+
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   26. KONTAINER TABEL RESPONSIVE
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-recent-panel
+.table-responsive {
+    width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+
+    border: 1px solid #D4E6FA;
+    border-radius: 10px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #A9CFFF transparent;
+}
+
+
+/* ============================================================
+   27. TABEL PENGGUNA TERBARU
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-user-table {
+    width: 100%;
+    min-width: 540px;
+
+    margin: 0;
+
+    border: 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+
+    table-layout: auto;
+}
+
+body.role-admin:has(.admin-hero) .admin-user-table thead {
+    background: linear-gradient(180deg, #C1EBFF 0%, #9DDEFA 100%);
+}
+body.role-admin:has(.admin-hero) .admin-user-table thead th { background: transparent; }
+
+body.role-admin:has(.admin-hero) .admin-user-table thead th {
+    padding: 11px 13px;
+
+    border: 0;
+    border-bottom: 1px solid #E3EDF8;
+
+    color: #08183F;
+
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.4;
+    text-align: left;
+}
+
+body.role-admin:has(.admin-hero) .admin-user-table tbody tr {
+    background: #FFFFFF;
+
+    transition: background-color 0.16s ease;
+}
+
+body.role-admin:has(.admin-hero) .admin-user-table tbody tr:nth-child(even) { background: #F7FAFE; }
+
+body.role-admin:has(.admin-hero) .admin-user-table tbody tr:hover {
+    background: #EDF6FF;
+}
+
+body.role-admin:has(.admin-hero) .admin-user-table tbody td {
+    padding: 10px 13px;
+
+    border: 0;
+    border-bottom: 1px solid #E3EDF8;
+
+    color: #193654;
+
+    font-size: 13px;
+    line-height: 1.45;
+    text-align: left;
+    vertical-align: middle;
+}
+
+body.role-admin:has(.admin-hero) .admin-user-table
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* ============================================================
+   28. INFORMASI NAMA PENGGUNA
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-user-cell {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    min-width: 0;
+    white-space: normal;
+}
+
+body.role-admin:has(.admin-hero) .admin-user-avatar {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 31px;
+    height: 31px;
+
+    background: #EAF4FF;
+    border-radius: 9px;
+
+    color: #0067C1;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+body.role-admin:has(.admin-hero) .admin-user-cell > span:last-child {
+    min-width: 0;
+
+    color: #08183F;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   29. BADGE ROLE PENGGUNA
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .admin-user-role {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    max-width: 100%;
+    padding: 6px 10px;
+
+    background: #EAF4FF;
+    border-radius: 8px;
+
+    color: #0067C1;
+
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.4;
+    white-space: normal;
+}
+
+body.role-admin:has(.admin-hero) .admin-user-table .table-empty {
+    padding: 23px 15px;
+
+    color: #647D99;
+
+    font-size: 13px;
+    text-align: center;
+}
+
+
+/* ============================================================
+   30. TOMBOL UTAMA DASHBOARD ADMINISTRATOR
+   ============================================================ */
+
+/*
+   Berlaku hanya saat elemen .admin-hero
+   ada pada halaman Dashboard Administrator.
+
+   Ukuran, padding, dan posisi tombol
+   mengikuti aturan CSS yang sudah ada.
+*/
+
+body.role-admin:has(.admin-hero) .btn-primary,
+body.role-admin:has(.admin-hero) .button-primary,
+body.role-admin:has(.admin-hero) .admin-btn-primary {
+    background-color: var(--admin-primary);
+    background-image: none;
+
+    border-color: var(--admin-primary);
+    color: #FFFFFF;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+body.role-admin:has(.admin-hero) .btn-primary:hover,
+body.role-admin:has(.admin-hero) .button-primary:hover,
+body.role-admin:has(.admin-hero) .admin-btn-primary:hover {
+    background-color: var(--admin-primary-dark);
+    border-color: var(--admin-primary-dark);
+
+    color: #FFFFFF;
+}
+
+
+/* ============================================================
+   31. RESPONSIVE LAPTOP KECIL
+   MAX WIDTH 1350PX
+   ============================================================ */
+
+@media (max-width: 1350px) {
+
+    body.role-admin:has(.admin-hero) .admin-analytics-grid,
+    body.role-admin:has(.admin-hero) .admin-analytics-grid-penanganan {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+
+        gap: 12px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-chart-panel {
+        padding: 15px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-chart-panel
+    .panel-heading h2 {
+        font-size: 16px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-chart-period-select {
+        width: 137px;
+        font-size: 12px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-composition,
+    body.role-admin:has(.admin-hero) .admin-composition-penanganan {
+        gap: 12px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-donut {
+        width: 140px;
+        height: 140px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-donut-center {
+        width: 99px;
+        height: 99px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-chart-category {
+        font-size: 11px;
+    }
+}
+
+
+/* ============================================================
+   32. RESPONSIVE TABLET
+   MAX WIDTH 1050PX
+   ============================================================ */
+
+@media (max-width: 1050px) {
+
+    body.role-admin:has(.admin-hero) .admin-stats-grid {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+    }
+
+    body.role-admin:has(.admin-hero) .admin-analytics-grid,
+    body.role-admin:has(.admin-hero) .admin-analytics-grid-penanganan {
+        grid-template-columns: 1fr;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-chart-panel {
+        min-height: 285px;
+        padding: 16px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-vertical-bars,
+    body.role-admin:has(.admin-hero) .admin-chart-labels {
+        gap: 10px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-chart-category {
+        font-size: 13px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-composition,
+    body.role-admin:has(.admin-hero) .admin-composition-penanganan {
+        min-height: 180px;
+        gap: 22px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-donut {
+        width: 154px;
+        height: 154px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-donut-center {
+        width: 108px;
+        height: 108px;
+    }
+}
+
+
+/* ============================================================
+   33. RESPONSIVE MOBILE
+   MAX WIDTH 600PX
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    body.role-admin:has(.admin-hero) {
+        --admin-chart-height: 160px;
+    }
+
+    /* Hero */
+
+    body.role-admin:has(.admin-hero) .admin-hero,
+    body.role-admin:has(.admin-hero) .admin-hero-penanganan {
+        min-height: 112px;
+
+        margin-bottom: 10px;
+        padding: 17px 18px;
+
+        border-radius: 13px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-hero .hero-eyebrow {
+        font-size: 10px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-hero h1 {
+        font-size: 23px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-hero p {
+        font-size: 13px;
+    }
+
+    /* Informasi administrator */
+
+    body.role-admin:has(.admin-hero) .admin-role-banner {
+        align-items: flex-start;
+        flex-wrap: wrap;
+
+        min-height: auto;
+
+        margin-bottom: 10px;
+        padding: 11px 13px;
+    }
+
+    /* Kartu statistik */
+
+    body.role-admin:has(.admin-hero) .admin-stats-grid {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+
+        gap: 9px;
+        margin-bottom: 10px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-stat-card {
+        min-height: 78px;
+        padding: 11px 12px;
+
+        border-radius: 11px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-stat-card
+    .stat-card-content span {
+        font-size: 13px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-stat-card
+    .stat-card-content strong {
+        font-size: 26px;
+    }
+
+    /* Grid grafik */
+
+    body.role-admin:has(.admin-hero) .admin-analytics-grid,
+    body.role-admin:has(.admin-hero) .admin-analytics-grid-penanganan {
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-chart-panel,
+    body.role-admin:has(.admin-hero) .admin-recent-panel {
+        padding: 14px 12px;
+
+        border-radius: 13px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-chart-panel {
+        min-height: 275px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-chart-panel
+    .panel-heading {
+        gap: 8px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-chart-panel
+    .panel-heading h2 {
+        font-size: 16px;
+    }
+
+    /* Filter periode */
+
+    body.role-admin:has(.admin-hero) .admin-chart-period-select {
+        width: 133px;
+        height: 34px;
+
+        font-size: 12px;
+    }
+
+    /* Grafik batang */
+
+    body.role-admin:has(.admin-hero) .admin-vertical-chart {
+        grid-template-columns:
+            23px
+            minmax(0, 1fr);
+
+        gap: 6px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-chart-axis {
+        font-size: 11px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-vertical-bars,
+    body.role-admin:has(.admin-hero) .admin-chart-labels {
+        gap: 4px;
+
+        padding-left: 2px;
+        padding-right: 2px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-vertical-bar {
+        width: min(100%, 26px);
+    }
+
+    body.role-admin:has(.admin-hero) .admin-chart-category {
+        font-size: 11px;
+        line-height: 1.3;
+    }
+
+    /* Komposisi pengguna */
+
+    body.role-admin:has(.admin-hero) .admin-composition,
+    body.role-admin:has(.admin-hero) .admin-composition-penanganan {
+        flex-wrap: wrap;
+
+        min-height: 185px;
+        gap: 15px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-donut {
+        width: 136px;
+        height: 136px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-donut-center {
+        width: 96px;
+        height: 96px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-donut-center strong {
+        font-size: 26px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-donut-legend {
+        flex: 0 1 150px;
+    }
+
+    /* Tabel pengguna */
+
+    body.role-admin:has(.admin-hero) .admin-recent-panel
+    .panel-heading h2 {
+        font-size: 16px;
+    }
+}
+
+
+/* ============================================================
+   34. RESPONSIVE MOBILE KECIL
+   MAX WIDTH 420PX
+   ============================================================ */
+
+@media (max-width: 420px) {
+
+    body.role-admin:has(.admin-hero) .admin-chart-panel
+    .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-chart-filter-form {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-chart-period-select {
+        width: 100%;
+        max-width: 190px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-vertical-bars,
+    body.role-admin:has(.admin-hero) .admin-chart-labels {
+        gap: 2px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-chart-category {
+        font-size: 11px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-composition,
+    body.role-admin:has(.admin-hero) .admin-composition-penanganan {
+        gap: 12px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-donut {
+        width: 130px;
+        height: 130px;
+    }
+
+    body.role-admin:has(.admin-hero) .admin-donut-center {
+        width: 92px;
+        height: 92px;
+    }
+}
+
+
+/* ============================================================
+   35. AKSESIBILITAS KEYBOARD
+   ============================================================ */
+
+body.role-admin:has(.admin-hero) .sidebar-link:focus-visible,
+body.role-admin:has(.admin-hero) .admin-chart-period-select:focus-visible {
+    outline: 2px solid var(--admin-primary);
+    outline-offset: 2px;
+}
+
+body.role-admin:has(.admin-hero)
+.btn-primary:focus-visible,
+body.role-admin:has(.admin-hero)
+.button-primary:focus-visible,
+body.role-admin:has(.admin-hero)
+.admin-btn-primary:focus-visible {
+    outline: 2px solid var(--admin-primary-dark);
+    outline-offset: 2px;
+}
+
+
+/* ============================================================
+   36. REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body.role-admin:has(.admin-hero) .sidebar-link,
+    body.role-admin:has(.admin-hero) .admin-chart-period-select,
+    body.role-admin:has(.admin-hero) .admin-vertical-bar,
+    body.role-admin:has(.admin-hero) .btn-primary,
+    body.role-admin:has(.admin-hero) .button-primary,
+    body.role-admin:has(.admin-hero) .admin-btn-primary {
+        transition: none;
+    }
+}
+
+@media (min-width: 1025px) and (max-width: 1366px) {
+body.role-admin:has(.admin-hero) { --ad-ui-sidebar-width: max(220px, 16%);--ad-ui-main-padding: 0 20px 22px;--ad-ui-sidebar-padding: 26px 12px 28px;--ad-ui-sidebar-label-padding: 0 10px;--ad-ui-menu-padding: 10px;--ad-ui-menu-font: 13px;--ad-ui-menu-icon-gap: 9px; }
+}
+
+@media (max-width: 1024px) {
+body.role-admin:has(.admin-hero) { --ad-ui-main-padding: 0 16px 20px;--ad-ui-navbar-padding: 10px 18px;--ad-ui-navbar-gap: 12px; }
+}
+
+@media (max-width: 768px) {
+body.role-admin:has(.admin-hero) { --ad-ui-navbar-height: 64px;--ad-ui-main-padding: 0 14px 22px;--ad-ui-navbar-padding: 10px 12px;--ad-ui-logo-size: 32px;--ad-ui-brand-font: 19px;--ad-ui-avatar-size: 34px;--ad-ui-avatar-font: 14px;--ad-ui-navbar-gap: 8px;--ad-ui-logout-width: 0px;--ad-ui-logout-height: 34px;--ad-ui-logout-padding: 7px 10px;--ad-ui-sidebar-radius: 0; }
+body.role-admin:has(.admin-hero)
+    .dashboard-brand {
+        gap: 7px;
+    }
+body.role-admin:has(.admin-hero)
+    .navbar-role > div:not(.role-avatar) {
+        display: none;
+    }
+body.role-admin:has(.admin-hero)
+    .dashboard-navbar {
+        gap: 9px;
+    }
+body.role-admin:has(.admin-hero)
+    .sidebar-toggle {
+        color: var(--ad-ui-primary);
+        background: var(--ad-ui-soft);
+        border-color: var(--ad-ui-border);
+    }
+}
+
+@media (max-width: 480px) {
+body.role-admin:has(.admin-hero) { --ad-ui-main-padding: 0 12px 20px;--ad-ui-navbar-padding: 9px 10px;--ad-ui-logo-size: 28px;--ad-ui-brand-font: 16px; }
+body.role-admin:has(.admin-hero)
+    .navbar-brand-area {
+        gap: 6px;
+    }
+body.role-admin:has(.admin-hero)
+    .role-avatar {
+        display: none;
+    }
+}
+
+
+/* Filter periode global Dashboard Administrator */
+body.role-admin:has(.admin-hero) .admin-global-period {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    margin: 0 0 12px;
+}
+body.role-admin:has(.admin-hero) .admin-global-period label {
+    color: #193654;
+    font-size: 13px;
+    font-weight: 600;
+}
+body.role-admin:has(.admin-hero) .admin-global-period .admin-chart-period-select {
+    width: 185px;
+    max-width: 100%;
+    height: 40px;
+    font-size: 13px;
+    font-weight: 600;
+}
+body.role-admin:has(.admin-hero) .admin-vertical-bars,
+body.role-admin:has(.admin-hero) .admin-chart-labels {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+body.role-admin:has(.admin-hero) .admin-donut.is-empty {
+    background: #E3EDF8;
+}
+@media (max-width: 420px) {
+    body.role-admin:has(.admin-hero) .admin-global-period .admin-chart-period-select {
+        width: 155px;
+    }
+}
+
+
+/* Nilai grafik: ruang label di atas plot, tanpa mengubah skala data. */
+body.role-admin:has(.admin-hero) .admin-vertical-chart {
+    padding-top: 24px;
+}
+body.role-admin:has(.admin-hero) .admin-bar-value {
+    display: block;
+    flex-shrink: 0;
+    margin: 0 0 5px;
+    color: #193654;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}

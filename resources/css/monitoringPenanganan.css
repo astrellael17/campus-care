@@ -1,0 +1,3599 @@
+/* CAMPUSCARE - Monitoring Penanganan | Divisi Penanganan */
+
+#monitoringPenangananPage {
+    --mp-transition: .2s ease;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0 0 24px;
+
+    background: transparent;
+    color: var(--mp-text);
+
+    border: none;
+    box-shadow: none;
+
+    font-family: "DM Sans", Arial, sans-serif;
+
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   2. DESIGN TOKENS DIVISI PENANGANAN
+   BLUE PROFESSIONAL THEME
+   ============================================================ */
+
+body.role-divisi-penanganan
+#monitoringPenangananPage[data-role="divisi_penanganan"] {
+
+    /* Identitas Visual */
+
+    --mp-dominant: #EAF4FF;
+    --mp-secondary: #C7E7FF;
+
+    --mp-accent: #0067C1;
+    --mp-accent-hover: #003F7E;
+    --mp-primary-dark: #00315B;
+
+    --mp-white: #FFFFFF;
+    --mp-surface: #FFFFFF;
+
+    --mp-border: #D4E6FA;
+    --mp-input-border: #A9CFFF;
+
+    --mp-text: #08183F;
+    --mp-text-secondary: #193654;
+    --mp-muted: #536B83;
+
+    /* Banner */
+
+    --mp-hero-bg: linear-gradient(
+        90deg,
+        #0067C1 0%,
+        #00315B 100%
+    );
+
+    --mp-hero-title: #FFFFFF;
+    --mp-hero-description: #FFFFFF;
+
+    --mp-hero-height: 112px;
+    --mp-hero-padding: 20px 26px;
+    --mp-hero-radius: 17px;
+
+    --mp-hero-font: 27px;
+    --mp-hero-description-font: 13px;
+    --mp-hero-description-line: 1.6;
+
+    /* Statistik */
+
+    --mp-stat-height: 106px;
+    --mp-stat-padding: 13px 17px;
+    --mp-stat-radius: 14px;
+
+    --mp-stat-label-font: 13px;
+    --mp-stat-value-font: 29px;
+    --mp-stat-description-font: 12px;
+
+    --mp-stat-label-color: #08183F;
+
+    /* Informasi Pemantauan */
+
+    --mp-guidance-padding: 11px 16px;
+    --mp-guidance-icon-bg: #C7E7FF;
+    --mp-guidance-icon-color: #0067C1;
+
+    --mp-guidance-title-font: 14px;
+    --mp-guidance-description-font: 13px;
+
+    --mp-guidance-highlight: #76521B;
+
+    /* Card Monitoring */
+
+    --mp-panel-padding: 17px 19px;
+    --mp-panel-title-font: 19px;
+    --mp-panel-description-font: 13px;
+    --mp-panel-header-margin: 14px;
+
+    --mp-card-shadow:
+        0 3px 12px rgba(0, 103, 193, .045);
+
+    /* Filter */
+
+    --mp-filter-padding: 13px 15px;
+    --mp-filter-gap: 12px;
+
+    --mp-control-height: 42px;
+    --mp-control-font: 13px;
+
+    --mp-focus-shadow: rgba(0, 103, 193, .12);
+
+    --mp-button-text: #FFFFFF;
+    --mp-button-hover-text: #FFFFFF;
+
+    --mp-reset-text: #0067C1;
+    --mp-reset-border: #A9CFFF;
+    --mp-reset-hover: #003F7E;
+    --mp-reset-hover-text: #FFFFFF;
+    --mp-reset-hover-border: #003F7E;
+
+    /* Tabel */
+
+    --mp-table-header: linear-gradient(
+        180deg,
+        #C1EBFF 0%,
+        #9DDEFA 100%
+    );
+
+    --mp-table-header-cell: transparent;
+
+    --mp-table-border: #BBD9F8;
+    --mp-row-border: #E3EDF8;
+    --mp-row-even: #F7FAFE;
+    --mp-row-hover: #EDF6FF;
+
+    --mp-table-min-width: 1160px;
+
+    --mp-table-header-padding: 11px 12px;
+    --mp-table-cell-padding: 11px 12px;
+    --mp-table-cell-font: 13px;
+
+    --mp-scrollbar: #A9CFFF;
+
+    /* ========================================================
+       WARNA OPERASIONAL - SUDAH DIUBAH JADI BIRU MUDA
+       ======================================================== */
+
+    /* Progress laporan */
+
+    --mp-progress-color: #59B7F9;
+    --mp-track: #DDEFFD;
+
+    /* Badge Dalam Pemantauan */
+
+    --mp-normal-bg: #EAF4FF;
+    --mp-normal-text: #0067C1;
+    --mp-normal-border: #B8D9F8;
+
+    /* Badge Selesai */
+
+    --mp-success: #9DDBA5;
+    --mp-success-bg: #E3F5E8;
+    --mp-success-text: #295A36;
+    --mp-success-border: #C6E5CD;
+
+    /* Badge Perlu Ditinjau */
+
+    --mp-warning: #FFDF85;
+    --mp-warning-bg: #FFF0CD;
+    --mp-warning-text: #76521B;
+    --mp-warning-border: #F1DDA0;
+
+    /* Validasi */
+
+    --mp-danger: #B42341;
+    --mp-danger-bg: #FFF0F3;
+
+    /* Pagination */
+
+    --mp-pagination-hover: #EAF4FF;
+    --mp-pagination-disabled-bg: #F5F8FC;
+    --mp-pagination-disabled-text: #8799AE;
+
+    /* General */
+
+    --mp-radius: 15px;
+
+    padding-bottom: 0;
+}
+
+/* ============================================================
+   3. RESET KHUSUS HALAMAN MONITORING
+   ============================================================ */
+
+#monitoringPenangananPage *,
+#monitoringPenangananPage *::before,
+#monitoringPenangananPage *::after {
+
+    box-sizing: border-box;
+}
+
+#monitoringPenangananPage [hidden] {
+
+    display: none !important;
+}
+
+#monitoringPenangananPage :is(button, input, select) {
+
+    font-family: inherit;
+}
+
+#monitoringPenangananPage a {
+
+    text-decoration: none;
+}
+
+/* ============================================================
+   4. DESIGN TOKENS LAYOUT DASHBOARD
+   KHUSUS MONITORING DIVISI PENANGANAN
+   ============================================================ */
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage) {
+
+    --mp-layout-primary: #0067C1;
+    --mp-layout-navy: #00315B;
+    --mp-layout-text: #08183F;
+    --mp-layout-soft: #EAF4FF;
+    --mp-layout-border: #D4E6FA;
+
+    --mp-navbar-height: 70px;
+    --mp-navbar-padding: 10px 28px;
+
+    --mp-sidebar-width: 16%;
+    --mp-main-padding: 0 27px 22px;
+
+    --mp-sidebar-gradient: linear-gradient(
+        110deg,
+        #0067C1 25%,
+        #00315B 100%
+    );
+
+    --mp-brand-gradient: linear-gradient(
+        90deg,
+        #0067C1 0%,
+        #00315B 100%
+    );
+
+    --mp-logo-size: 36px;
+    --mp-brand-font: 22px;
+
+    --mp-avatar-size: 38px;
+    --mp-avatar-font: 16px;
+
+    --mp-navbar-gap: 20px;
+
+    --mp-logout-height: 40px;
+    --mp-logout-width: 88px;
+    --mp-logout-padding: 8px 15px;
+
+    --mp-sidebar-padding: 26px 15px 28px;
+    --mp-sidebar-radius: 0 18px 0 0;
+
+    --mp-sidebar-label-padding: 0 14px;
+
+    --mp-menu-height: 48px;
+    --mp-menu-padding: 10px 14px;
+    --mp-menu-gap: 7px;
+    --mp-menu-icon-gap: 10px;
+    --mp-menu-icon-size: 19px;
+    --mp-menu-font: 14px;
+
+    --mp-arrow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6'/%3E%3C/svg%3E");
+
+    background: #FFFFFF;
+}
+
+/* ============================================================
+   5. POSISI UTAMA HALAMAN
+   ============================================================ */
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.dashboard-container {
+
+    width: 100%;
+    min-width: 0;
+
+    background: #FFFFFF;
+}
+
+body.role-divisi-penanganan
+.dashboard-main:has(#monitoringPenangananPage) {
+
+    flex: 1;
+    width: 100%;
+    border: none;
+    box-shadow: none;
+    min-width: 0;
+
+    margin-top: 0;
+
+    padding: var(--mp-main-padding);
+
+    background: #FFFFFF;
+
+    box-sizing: border-box;
+}
+
+/* Layout Desktop */
+
+@media (min-width: 1025px) {
+
+    body.role-divisi-penanganan:has(#monitoringPenangananPage)
+    .dashboard-container {
+
+        display: flex;
+
+        align-items: stretch;
+
+        min-height: calc(
+            100dvh - var(--mp-navbar-height)
+        );
+    }
+
+    body.role-divisi-penanganan:has(#monitoringPenangananPage)
+    .dashboard-sidebar {
+
+        flex: 0 0 var(--mp-sidebar-width);
+
+        width: var(--mp-sidebar-width);
+        min-width: 0;
+
+        min-height: calc(
+            100dvh - var(--mp-navbar-height)
+        );
+
+        box-sizing: border-box;
+    }
+
+    body.role-divisi-penanganan
+    .dashboard-main:has(#monitoringPenangananPage) {
+
+        flex: 1 1 0;
+
+        width: auto;
+        min-width: 0;
+
+        max-width: calc(
+            100% - var(--mp-sidebar-width)
+        );
+    }
+}
+
+/* ============================================================
+   6. NAVBAR DIVISI PENANGANAN
+   UKURAN SAMA DENGAN DASHBOARD
+   ============================================================ */
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.dashboard-navbar {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    width: 100%;
+
+    height: var(--mp-navbar-height);
+    min-height: var(--mp-navbar-height);
+
+    padding: var(--mp-navbar-padding);
+
+    box-sizing: border-box;
+
+    background: #FFFFFF;
+
+    border-bottom: 1px solid #DCEAF9;
+
+    box-shadow: none;
+}
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.navbar-brand-area {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 0;
+}
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.dashboard-brand {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    white-space: nowrap;
+
+    text-decoration: none;
+}
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.dashboard-logo {
+
+    width: var(--mp-logo-size);
+    height: var(--mp-logo-size);
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+}
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.dashboard-brand > span {
+
+    background: var(--mp-brand-gradient);
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    color: var(--mp-layout-navy);
+
+    font-size: var(--mp-brand-font);
+    font-weight: 800;
+
+    letter-spacing: -.6px;
+
+    line-height: 1.2;
+}
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.dashboard-brand .brand-dot {
+
+    display: none;
+}
+
+/* ============================================================
+   7. PROFIL PENGGUNA NAVBAR
+   ============================================================ */
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.navbar-right {
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: var(--mp-navbar-gap);
+
+    min-width: 0;
+}
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.navbar-role {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 0;
+}
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.role-avatar {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--mp-avatar-size);
+    height: var(--mp-avatar-size);
+
+    flex-shrink: 0;
+
+    background: var(--mp-layout-primary);
+
+    border: none;
+    border-radius: 50%;
+
+    color: #FFFFFF;
+
+    font-size: var(--mp-avatar-font);
+    font-weight: 700;
+}
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.navbar-role strong {
+
+    display: block;
+
+    margin: 0;
+
+    color: var(--mp-layout-text);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    line-height: 1.4;
+}
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.navbar-role small {
+
+    display: block;
+
+    margin-top: 2px;
+
+    color: #66758D;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    line-height: 1.4;
+}
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.navbar-right form {
+
+    margin: 0;
+
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   8. TOMBOL KELUAR
+   ============================================================ */
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.logout-button {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-width: var(--mp-logout-width);
+    min-height: var(--mp-logout-height);
+
+    padding: var(--mp-logout-padding);
+
+    box-sizing: border-box;
+
+    background: var(--mp-layout-primary);
+
+    border: 1px solid var(--mp-layout-primary);
+    border-radius: 11px;
+
+    color: #FFFFFF;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    box-shadow: none;
+
+    transition:
+        background-color .2s ease,
+        border-color .2s ease;
+}
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.logout-button:not(:has(svg))::after {
+
+    content: "";
+
+    display: inline-block;
+
+    position: static;
+
+    width: 15px;
+    height: 15px;
+
+    flex-shrink: 0;
+
+    background-color: currentColor;
+
+    -webkit-mask:
+        var(--mp-arrow-icon) center / contain no-repeat;
+
+    mask:
+        var(--mp-arrow-icon) center / contain no-repeat;
+
+    pointer-events: none;
+}
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.logout-button svg {
+
+    width: 15px;
+    height: 15px;
+
+    flex-shrink: 0;
+}
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.logout-button:hover {
+
+    background: #003F7E;
+
+    border-color: #003F7E;
+
+    color: #FFFFFF;
+}
+
+/* ============================================================
+   9. SIDEBAR DIVISI PENANGANAN
+   ============================================================ */
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.dashboard-sidebar {
+
+    display: flex;
+    flex-direction: column;
+
+    padding: var(--mp-sidebar-padding);
+
+    box-sizing: border-box;
+
+    background: var(--mp-sidebar-gradient);
+
+    border: none;
+    border-radius: var(--mp-sidebar-radius);
+
+    color: #FFFFFF;
+}
+
+/* Judul Sidebar */
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.sidebar-label {
+
+    margin: 0 0 18px;
+
+    padding: var(--mp-sidebar-label-padding);
+
+    color: #FFFFFF;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: .5px;
+
+    text-transform: uppercase;
+
+    line-height: 1.5;
+}
+
+/* Konfigurasi Jarak Menu */
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.sidebar-menu {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--mp-menu-gap);
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* Menu Sidebar */
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.sidebar-link {
+
+    --mp-menu-icon: none;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: var(--mp-menu-icon-gap);
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: var(--mp-menu-height);
+
+    padding: var(--mp-menu-padding);
+
+    box-sizing: border-box;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 10px;
+
+    color: #FFFFFF;
+
+    font-size: var(--mp-menu-font);
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    text-decoration: none;
+
+    transition:
+        background-color .2s ease,
+        color .2s ease;
+}
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.sidebar-link > span:last-child {
+
+    min-width: 0;
+
+    color: inherit;
+
+    white-space: normal;
+}
+
+/* ============================================================
+   10. ACTIVE DAN HOVER MENU
+
+   - Active : #EAF4FF
+   - Hover  : #EAF4FF
+   - Text   : #0067C1
+   - Icon   : #0067C1
+
+   Status aktif tetap mengikuti class dari Blade.
+   ============================================================ */
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.sidebar-link:is(:hover, :active, :focus-visible) {
+
+    background: #EAF4FF;
+
+    color: #0067C1;
+}
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.sidebar-link.active {
+
+    background: #EAF4FF;
+
+    color: #0067C1;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 2px 8px rgba(0, 49, 91, .08);
+}
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.sidebar-link.active:hover {
+
+    background: #EAF4FF;
+
+    color: #0067C1;
+}
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.sidebar-link.active::before {
+
+    content: none;
+
+    display: none;
+}
+
+/* ============================================================
+   11. IKON OUTLINE SIDEBAR
+   ============================================================ */
+
+/* Dashboard */
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.sidebar-link[href$="/dashboard"] {
+
+    --mp-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 11 10-9 10 9M5 10v11h5v-7h4v7h5V10'/%3E%3C/svg%3E");
+}
+
+/* Data Pengaduan */
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.sidebar-link[href$="/data-pengaduan"] {
+
+    --mp-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h8'/%3E%3C/svg%3E");
+}
+
+/* Monitoring Penanganan */
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.sidebar-link[href*="/monitoring-penanganan"] {
+
+    --mp-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 18 9 11l4 4 8-10M15 5h6v6M3 22h18'/%3E%3C/svg%3E");
+}
+
+/* Manajemen Konsultasi */
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.sidebar-link[href*="/dashboard/konsultasi"] {
+
+    --mp-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M2 21v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3zM17 3a4 4 0 0 1 0 8M19 14a5 5 0 0 1 3 4v3h-3'/%3E%3C/svg%3E");
+}
+
+/* Statistik Laporan */
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.sidebar-link[href*="statistik"] {
+
+    --mp-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v18h18M8 17v-5m5 5V8m5 9V4'/%3E%3C/svg%3E");
+}
+
+/* Hindari Ikon Ganda */
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.sidebar-link:is(
+    [href$="/dashboard"],
+    [href$="/data-pengaduan"],
+    [href*="/monitoring-penanganan"],
+    [href*="/dashboard/konsultasi"],
+    [href*="statistik"]
+)
+.sidebar-icon {
+
+    display: none;
+}
+
+/* Render Ikon Sidebar */
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.sidebar-link:is(
+    [href$="/dashboard"],
+    [href$="/data-pengaduan"],
+    [href*="/monitoring-penanganan"],
+    [href*="/dashboard/konsultasi"],
+    [href*="statistik"]
+)::after {
+
+    content: "";
+
+    display: block;
+
+    position: static;
+
+    order: -1;
+
+    width: var(--mp-menu-icon-size);
+    height: var(--mp-menu-icon-size);
+
+    flex-shrink: 0;
+
+    background-color: currentColor;
+
+    -webkit-mask:
+        var(--mp-menu-icon) center / contain no-repeat;
+
+    mask:
+        var(--mp-menu-icon) center / contain no-repeat;
+
+    transform: none;
+
+    pointer-events: none;
+}
+
+/* ============================================================
+   12. FOOTER SIDEBAR
+   ============================================================ */
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.sidebar-bottom {
+
+    margin-top: auto;
+
+    padding: 24px 13px 0;
+
+    color: #FFFFFF;
+}
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.sidebar-bottom p {
+
+    max-width: 100%;
+
+    margin: 0 0 15px;
+
+    color: #FFFFFF;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    line-height: 1.75;
+}
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.sidebar-small-line {
+
+    width: 35px;
+    height: 3px;
+
+    background: #FFFFFF;
+
+    border-radius: 99px;
+}
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.sidebar-heart,
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.dashboard-sidebar::before,
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+.dashboard-sidebar::after {
+
+    display: none;
+
+    content: none;
+}
+
+/* ============================================================
+   13. BANNER MONITORING PENANGANAN
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-hero {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: var(--mp-hero-height);
+
+    margin: 0;
+
+    padding: var(--mp-hero-padding);
+
+    overflow: hidden;
+
+    background: var(--mp-hero-bg);
+
+    color: var(--mp-hero-title);
+
+    border: none;
+    border-radius: var(--mp-hero-radius);
+
+    box-shadow: none;
+}
+
+#monitoringPenangananPage .monitoring-hero::before,
+#monitoringPenangananPage .monitoring-hero::after {
+
+    display: none;
+
+    content: none;
+}
+
+#monitoringPenangananPage .monitoring-hero .hero-content {
+
+    position: relative;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    z-index: 1;
+}
+
+#monitoringPenangananPage .monitoring-hero .hero-eyebrow,
+#monitoringPenangananPage .monitoring-hero-decoration,
+#monitoringPenangananPage .hero-decoration {
+
+    display: none;
+}
+
+#monitoringPenangananPage .monitoring-hero h1 {
+
+    margin: 0 0 7px;
+
+    color: var(--mp-hero-title);
+
+    font-size: var(--mp-hero-font);
+    font-weight: 800;
+
+    line-height: 1.25;
+
+    letter-spacing: -.6px;
+}
+
+#monitoringPenangananPage .monitoring-hero p {
+
+    max-width: 950px;
+
+    margin: 0;
+
+    color: var(--mp-hero-description);
+
+    font-size: var(--mp-hero-description-font);
+
+    line-height: var(--mp-hero-description-line);
+}
+
+/* ============================================================
+   14. GRID EMPAT KARTU STATISTIK
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-stats-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 12px;
+
+    width: 100%;
+
+    margin: 0;
+}
+
+#monitoringPenangananPage .monitoring-stat-card {
+
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+
+    min-height: var(--mp-stat-height);
+
+    margin: 0;
+
+    padding: var(--mp-stat-padding);
+
+    background: var(--mp-surface);
+
+    border: 1px solid var(--mp-border);
+    border-radius: var(--mp-stat-radius);
+
+    box-shadow: var(--mp-card-shadow);
+}
+
+#monitoringPenangananPage .monitoring-stat-card::before,
+#monitoringPenangananPage .monitoring-stat-card::after {
+
+    display: none;
+
+    content: none;
+}
+
+#monitoringPenangananPage .monitoring-stat-icon {
+
+    display: none;
+}
+
+#monitoringPenangananPage .monitoring-stat-content {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+/* Label Statistik */
+
+#monitoringPenangananPage .monitoring-stat-content > span {
+
+    color: var(--mp-stat-label-color);
+
+    font-size: var(--mp-stat-label-font);
+    font-weight: 700;
+
+    line-height: 1.5;
+}
+
+/* Angka Statistik */
+
+#monitoringPenangananPage .monitoring-stat-content > strong {
+
+    display: block;
+
+    margin: 6px 0 4px;
+
+    color: var(--mp-text);
+
+    font-size: var(--mp-stat-value-font);
+    font-weight: 800;
+
+    line-height: 1.15;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* Deskripsi Statistik */
+
+#monitoringPenangananPage .monitoring-stat-content > small {
+
+    color: var(--mp-muted);
+
+    font-size: var(--mp-stat-description-font);
+
+    line-height: 1.5;
+}
+
+/* ============================================================
+   16. INFORMASI PEMANTAUAN
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-guidance {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+
+    padding: var(--mp-guidance-padding);
+
+    background: var(--mp-dominant);
+
+    border: 1px solid var(--mp-border);
+    border-radius: 12px;
+}
+
+/* Ikon Informasi */
+
+#monitoringPenangananPage .monitoring-guidance-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+
+    background: var(--mp-guidance-icon-bg);
+
+    color: var(--mp-guidance-icon-color);
+
+    border-radius: 50%;
+}
+
+#monitoringPenangananPage .monitoring-guidance-icon svg {
+
+    display: block;
+
+    width: 20px;
+    height: 20px;
+}
+
+/* Konten Informasi */
+
+#monitoringPenangananPage .monitoring-guidance-content {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+#monitoringPenangananPage .monitoring-guidance-content strong {
+
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--mp-text);
+
+    font-size: var(--mp-guidance-title-font);
+    font-weight: 800;
+
+    line-height: 1.5;
+}
+
+#monitoringPenangananPage .monitoring-guidance-content p {
+
+    margin: 0;
+
+    color: var(--mp-text-secondary);
+
+    font-size: var(--mp-guidance-description-font);
+
+    line-height: 1.75;
+}
+
+#monitoringPenangananPage .monitoring-guidance-content b {
+
+    color: var(--mp-guidance-highlight);
+
+    font-weight: 800;
+}
+
+/* ============================================================
+   17. PANEL DAFTAR MONITORING
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-panel {
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    margin: 0;
+
+    padding: var(--mp-panel-padding);
+
+    background: var(--mp-surface);
+
+    border: 1px solid var(--mp-border);
+    border-radius: var(--mp-radius);
+
+    box-shadow: var(--mp-card-shadow);
+}
+
+/* ============================================================
+   18. HEADER PANEL
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-panel-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px 20px;
+
+    margin: 0 0 var(--mp-panel-header-margin);
+}
+
+#monitoringPenangananPage
+.monitoring-panel-header > div:first-child {
+
+    flex: 1 1 210px;
+
+    min-width: 0;
+}
+
+#monitoringPenangananPage .monitoring-panel-header h2 {
+
+    margin: 0;
+
+    color: var(--mp-text);
+
+    font-size: var(--mp-panel-title-font);
+    font-weight: 800;
+
+    line-height: 1.4;
+}
+
+#monitoringPenangananPage .monitoring-panel-header p {
+
+    margin: 5px 0 0;
+
+    color: var(--mp-muted);
+
+    font-size: var(--mp-panel-description-font);
+
+    line-height: 1.6;
+}
+
+/* ============================================================
+   19. HEADER ACTIONS
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-header-actions {
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin: 0;
+}
+
+/* Badge Jumlah Laporan */
+
+#monitoringPenangananPage .monitoring-result-badge {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 40px;
+
+    margin: 0;
+
+    padding: 8px 12px;
+
+    background: var(--mp-dominant);
+
+    color: var(--mp-primary-dark);
+
+    border: 1px solid var(--mp-border);
+    border-radius: 20px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+}
+
+body.role-divisi-penanganan
+#monitoringPenangananPage .monitoring-result-badge {
+
+    color: var(--mp-accent);
+
+    border-radius: 9px;
+
+    font-size: 12px;
+}
+
+/* ============================================================
+   20. TOMBOL TERAPKAN FILTER
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-filter-button {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+
+    min-width: 125px;
+    min-height: 42px;
+
+    margin: 0;
+
+    padding: 9px 15px;
+
+    background: var(--mp-accent);
+
+    color: var(--mp-button-text);
+
+    border: 1px solid var(--mp-accent);
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background var(--mp-transition),
+        border-color var(--mp-transition),
+        color var(--mp-transition);
+}
+
+#monitoringPenangananPage .monitoring-filter-button:hover {
+
+    background: var(--mp-accent-hover);
+
+    border-color: var(--mp-accent-hover);
+
+    color: var(--mp-button-hover-text);
+
+    transform: none;
+}
+
+/* ============================================================
+   21. TOMBOL RESET
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-reset-button {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+
+    min-width: 65px;
+    min-height: 42px;
+
+    margin: 0;
+
+    padding: 9px 13px;
+
+    background: var(--mp-white);
+
+    color: var(--mp-reset-text);
+
+    border: 1px solid var(--mp-reset-border);
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+        background var(--mp-transition),
+        border-color var(--mp-transition),
+        color var(--mp-transition);
+}
+
+#monitoringPenangananPage .monitoring-reset-button:hover {
+
+    background: var(--mp-reset-hover);
+
+    border-color: var(--mp-reset-hover-border);
+
+    color: var(--mp-reset-hover-text);
+}
+
+/* ============================================================
+   22. PESAN VALIDASI FILTER
+   ============================================================ */
+
+#monitoringPenangananPage .mp-filter-errors {
+
+    margin: 0 0 14px;
+
+    padding: 13px 15px;
+
+    background: var(--mp-danger-bg);
+
+    color: var(--mp-danger);
+
+    border: 1px solid #F0CAD4;
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+#monitoringPenangananPage .mp-filter-errors strong {
+
+    font-weight: 800;
+}
+
+#monitoringPenangananPage .mp-filter-errors ul {
+
+    margin: 6px 0 0;
+
+    padding-left: 20px;
+
+    list-style: disc;
+}
+
+/* ============================================================
+   23. FORM PENCARIAN DAN FILTER
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-filter-form {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.35fr)
+        repeat(3, minmax(0, 1fr));
+
+    align-items: end;
+
+    gap: var(--mp-filter-gap);
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 0 14px;
+
+    padding: var(--mp-filter-padding);
+
+    background: var(--mp-dominant);
+
+    border: 1px solid var(--mp-border);
+    border-radius: 11px;
+}
+
+/* Divisi Penanganan - Empat Kolom */
+
+#monitoringPenangananPage
+.monitoring-filter-form[data-filter-columns="4"] {
+
+    grid-template-columns:
+        minmax(0, 1.35fr)
+        repeat(3, minmax(0, 1fr));
+}
+
+#monitoringPenangananPage
+.monitoring-filter-form[data-filter-columns="3"] {
+
+    grid-template-columns:
+        minmax(0, 1.35fr)
+        repeat(2, minmax(0, 1fr));
+}
+
+/* Filter Group */
+
+#monitoringPenangananPage .monitoring-filter-group {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 0;
+
+    min-width: 0;
+
+    margin: 0;
+}
+
+#monitoringPenangananPage .monitoring-filter-group label {
+
+    display: block;
+
+    margin: 0 0 7px;
+
+    color: var(--mp-text);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.5;
+}
+
+/* ============================================================
+   24. INPUT PENCARIAN
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-input-wrapper {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: var(--mp-control-height);
+
+    margin: 0;
+}
+
+/* Ikon Pencarian */
+
+#monitoringPenangananPage .monitoring-search-icon {
+
+    position: absolute;
+
+    top: 50%;
+    left: 11px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform: translateY(-50%);
+
+    color: var(--mp-primary-dark);
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+body.role-divisi-penanganan
+#monitoringPenangananPage .monitoring-search-icon {
+
+    color: var(--mp-accent);
+}
+
+#monitoringPenangananPage .monitoring-search-icon svg {
+
+    display: block;
+
+    width: 17px;
+    height: 17px;
+}
+
+/* Input dan Dropdown */
+
+#monitoringPenangananPage .monitoring-filter-form input,
+#monitoringPenangananPage .monitoring-filter-form select {
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    height: var(--mp-control-height);
+    min-height: var(--mp-control-height);
+
+    margin: 0;
+
+    background: var(--mp-white);
+
+    color: var(--mp-text);
+
+    border: 1px solid var(--mp-input-border);
+    border-radius: 9px;
+
+    font-size: var(--mp-control-font);
+    font-weight: 500;
+
+    line-height: normal;
+
+    outline: none;
+
+    transition:
+        border-color var(--mp-transition),
+        box-shadow var(--mp-transition);
+}
+
+#monitoringPenangananPage .monitoring-filter-form input {
+
+    padding: 9px 12px 9px 36px;
+}
+
+#monitoringPenangananPage .monitoring-filter-form select {
+
+    padding: 8px 12px;
+
+    cursor: pointer;
+}
+
+/* Input Divisi Penanganan */
+
+body.role-divisi-penanganan
+#monitoringPenangananPage .monitoring-filter-form input {
+
+    padding: 0 12px 0 36px;
+}
+
+/* Dropdown Divisi Penanganan */
+
+body.role-divisi-penanganan
+#monitoringPenangananPage .monitoring-filter-form select {
+
+    padding: 0 30px 0 12px;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230067C1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+
+    background-position: right 10px center;
+
+    background-size: 13px 13px;
+
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Placeholder */
+
+#monitoringPenangananPage
+.monitoring-filter-form input::placeholder {
+
+    color: var(--mp-muted);
+
+    opacity: .85;
+
+    line-height: normal;
+}
+
+/* Hover Input */
+
+body.role-divisi-penanganan
+#monitoringPenangananPage
+.monitoring-filter-form :is(input, select):hover {
+
+    border-color: #78B7F5;
+}
+
+/* Focus State */
+
+#monitoringPenangananPage
+.monitoring-filter-form :is(input, select):focus {
+
+    border-color: var(--mp-accent);
+
+    box-shadow:
+        0 0 0 3px var(--mp-focus-shadow);
+}
+
+/* ============================================================
+   25. INFORMASI FILTER AKTIF
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-active-filters {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin: 0 0 12px;
+
+    padding: 10px 12px;
+
+    background: var(--mp-dominant);
+
+    border: 1px solid var(--mp-border);
+    border-radius: 8px;
+
+    color: var(--mp-text-secondary);
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+#monitoringPenangananPage .monitoring-active-filters > span {
+
+    font-weight: 700;
+}
+
+#monitoringPenangananPage .monitoring-active-filters a {
+
+    color: var(--mp-primary-dark);
+
+    font-weight: 700;
+}
+
+#monitoringPenangananPage .monitoring-active-filters a:hover {
+
+    text-decoration: underline;
+}
+
+/* ============================================================
+   26. KONTAINER TABEL MONITORING
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-table-wrapper {
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+
+    background: var(--mp-white);
+
+    border: 1px solid var(--mp-table-border);
+    border-radius: 11px;
+
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        var(--mp-scrollbar) var(--mp-surface);
+}
+
+/* ============================================================
+   27. STRUKTUR TABEL
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-table {
+
+    width: 100%;
+
+    min-width: var(--mp-table-min-width);
+
+    margin: 0;
+
+    border-collapse: collapse;
+    border-spacing: 0;
+
+    background: var(--mp-white);
+
+    font-size: 14px;
+
+    text-align: left;
+
+    table-layout: auto;
+}
+
+/* ============================================================
+   28. HEADER TABEL
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-table thead {
+
+    background: var(--mp-table-header);
+}
+
+#monitoringPenangananPage .monitoring-table thead th {
+
+    padding: var(--mp-table-header-padding);
+
+    background: var(--mp-table-header-cell);
+
+    color: var(--mp-text);
+
+    border-bottom: 1px solid var(--mp-table-border);
+
+    font-size: 13px;
+    font-weight: 800;
+
+    line-height: 1.5;
+
+    text-align: left;
+
+    white-space: normal;
+}
+
+/* ============================================================
+   29. ISI TABEL
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-table tbody td {
+
+    padding: var(--mp-table-cell-padding);
+
+    color: var(--mp-text-secondary);
+
+    border-bottom: 1px solid var(--mp-row-border);
+
+    font-size: var(--mp-table-cell-font);
+
+    line-height: 1.6;
+
+    vertical-align: middle;
+}
+
+#monitoringPenangananPage .monitoring-table tbody tr {
+
+    background: var(--mp-white);
+
+    transition:
+        background var(--mp-transition);
+}
+
+#monitoringPenangananPage
+.monitoring-table tbody tr:nth-child(even) {
+
+    background: var(--mp-row-even);
+}
+
+#monitoringPenangananPage .monitoring-table tbody tr:hover {
+
+    background: var(--mp-row-hover);
+}
+
+#monitoringPenangananPage
+.monitoring-table tbody tr:last-child td {
+
+    border-bottom: none;
+}
+
+/* Hindari Background Cell Menutupi Warna Baris */
+
+body.role-divisi-penanganan
+#monitoringPenangananPage .monitoring-table tbody td {
+
+    background: transparent;
+}
+
+/* ============================================================
+   30. NOMOR LAPORAN DAN TANGGAL
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-table .report-number {
+
+    display: block;
+
+    margin: 0 0 4px;
+
+    color: var(--mp-text);
+
+    font-size: 13px;
+    font-weight: 800;
+
+    line-height: 1.6;
+
+    white-space: nowrap;
+}
+
+#monitoringPenangananPage .monitoring-report-date {
+
+    display: block;
+
+    color: var(--mp-muted);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    white-space: nowrap;
+}
+
+/* Kategori */
+
+#monitoringPenangananPage .monitoring-category {
+
+    display: inline-block;
+
+    max-width: 195px;
+
+    color: var(--mp-text-secondary);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* Tahapan Saat Ini */
+
+#monitoringPenangananPage .monitoring-current-stage {
+
+    display: inline-block;
+
+    max-width: 200px;
+
+    color: var(--mp-text);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* ============================================================
+   31. INFORMASI PROGRES TAHAPAN
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-progress {
+
+    width: 155px;
+    max-width: 100%;
+    min-width: 125px;
+}
+
+#monitoringPenangananPage .monitoring-progress-info {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    margin-bottom: 7px;
+}
+
+#monitoringPenangananPage .monitoring-progress-info > span {
+
+    color: var(--mp-muted);
+
+    font-size: 12px;
+
+    line-height: 1.4;
+}
+
+#monitoringPenangananPage .monitoring-progress-info > strong {
+
+    color: var(--mp-text);
+
+    font-size: 13px;
+    font-weight: 800;
+
+    line-height: 1.4;
+
+    font-variant-numeric: tabular-nums;
+}
+
+#monitoringPenangananPage .monitoring-progress-track {
+
+    display: block;
+
+    width: 100%;
+    height: 8px;
+
+    margin: 0;
+
+    overflow: hidden;
+
+    background: var(--mp-track);
+
+    border: none;
+    border-radius: 20px;
+}
+
+#monitoringPenangananPage .monitoring-native-progress {
+
+    appearance: none;
+
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    display: block;
+
+    width: 100%;
+    height: 8px;
+
+    margin: 0;
+    padding: 0;
+
+    background: var(--mp-track);
+
+    color: var(--mp-progress-color);
+
+    border: none;
+    border-radius: 20px;
+
+    accent-color: var(--mp-progress-color);
+
+    overflow: hidden;
+}
+
+/* Chrome, Edge, Safari */
+
+#monitoringPenangananPage
+.monitoring-native-progress::-webkit-progress-bar {
+
+    background: var(--mp-track);
+
+    border-radius: 20px;
+}
+
+#monitoringPenangananPage
+.monitoring-native-progress::-webkit-progress-value {
+
+    background: var(--mp-progress-color);
+
+    border-radius: 20px;
+}
+
+/* Firefox */
+
+#monitoringPenangananPage
+.monitoring-native-progress::-moz-progress-bar {
+
+    background: var(--mp-progress-color);
+
+    border-radius: 20px;
+}
+
+/* Progress Laporan Selesai */
+
+#monitoringPenangananPage
+.monitoring-native-progress.is-complete {
+
+    color: var(--mp-success);
+
+    accent-color: var(--mp-success);
+}
+
+#monitoringPenangananPage
+.monitoring-native-progress.is-complete::-webkit-progress-value {
+
+    background: var(--mp-success);
+}
+
+#monitoringPenangananPage
+.monitoring-native-progress.is-complete::-moz-progress-bar {
+
+    background: var(--mp-success);
+}
+
+/* Kompatibilitas Progress Bar Lama */
+
+#monitoringPenangananPage .monitoring-progress-fill {
+
+    height: 100%;
+
+    background: var(--mp-progress-color);
+
+    border-radius: inherit;
+
+    transition:
+        width .3s ease;
+}
+
+#monitoringPenangananPage
+.monitoring-progress-fill.is-complete {
+
+    background: var(--mp-success);
+}
+
+/* Progress Belum Tersedia */
+
+#monitoringPenangananPage .monitoring-progress-unknown {
+
+    color: var(--mp-muted);
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+/* ============================================================
+   33. PEMBARUAN TERAKHIR
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-update-date {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    min-width: 110px;
+}
+
+#monitoringPenangananPage .monitoring-update-date > strong {
+
+    color: var(--mp-text);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.5;
+}
+
+#monitoringPenangananPage .monitoring-update-date > span {
+
+    color: var(--mp-muted);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+/* ============================================================
+   34. BADGE KONDISI PEMANTAUAN
+
+   Seluruh warna operasional asli dipertahankan.
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-condition {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    min-height: 32px;
+
+    padding: 6px 9px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+}
+
+#monitoringPenangananPage .monitoring-condition > span {
+
+    font-weight: 800;
+}
+
+/* Perlu Ditinjau dan Perlu Verifikasi */
+
+#monitoringPenangananPage .monitoring-condition-warning {
+
+    background: var(--mp-warning-bg);
+
+    color: var(--mp-warning-text);
+
+    border: 1px solid var(--mp-warning-border);
+}
+
+/* Dalam Pemantauan */
+
+#monitoringPenangananPage .monitoring-condition-normal {
+
+    background: var(--mp-normal-bg);
+
+    color: var(--mp-normal-text);
+
+    border: 1px solid var(--mp-normal-border);
+}
+
+/* Penanganan Selesai */
+
+#monitoringPenangananPage .monitoring-condition-done {
+
+    background: var(--mp-success-bg);
+
+    color: var(--mp-success-text);
+
+    border: 1px solid var(--mp-success-border);
+}
+
+/* ============================================================
+   35. TOMBOL KELOLA TRACKING DAN DETAIL
+   ============================================================ */
+
+#monitoringPenangananPage .mp-action-cell {
+
+    min-width: 100px;
+}
+
+#monitoringPenangananPage .monitoring-manage-button {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    min-height: 40px;
+
+    margin: 0;
+
+    padding: 8px 12px;
+
+    background: var(--mp-accent);
+
+    color: var(--mp-button-text);
+
+    border: 1px solid var(--mp-accent);
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    line-height: 1.4;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+        background var(--mp-transition),
+        border-color var(--mp-transition),
+        color var(--mp-transition);
+}
+
+#monitoringPenangananPage .monitoring-manage-button:hover {
+
+    background: var(--mp-accent-hover);
+
+    border-color: var(--mp-accent-hover);
+
+    color: var(--mp-button-hover-text);
+
+    text-decoration: none;
+
+    transform: none;
+}
+
+/* Tombol Divisi Penanganan */
+
+body.role-divisi-penanganan
+#monitoringPenangananPage .monitoring-manage-button {
+
+    border-radius: 9px;
+
+    font-weight: 700;
+}
+
+/* Panah Asli dari Blade */
+
+#monitoringPenangananPage
+.monitoring-manage-button > span[aria-hidden="true"] {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: inherit;
+
+    line-height: 1;
+
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   36. KONDISI DATA KOSONG
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-empty-state {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 200px;
+
+    padding: 25px 16px;
+
+    text-align: center;
+}
+
+#monitoringPenangananPage .monitoring-empty-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 53px;
+    height: 53px;
+
+    margin-bottom: 13px;
+
+    background: var(--mp-dominant);
+
+    color: var(--mp-primary-dark);
+
+    border-radius: 50%;
+}
+
+#monitoringPenangananPage .monitoring-empty-icon svg {
+
+    display: block;
+
+    width: 27px;
+    height: 27px;
+}
+
+#monitoringPenangananPage .monitoring-empty-state > strong {
+
+    color: var(--mp-text);
+
+    font-size: 16px;
+    font-weight: 800;
+
+    line-height: 1.5;
+}
+
+#monitoringPenangananPage .monitoring-empty-state > p {
+
+    max-width: 380px;
+
+    margin: 8px 0 0;
+
+    color: var(--mp-muted);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+/* Tombol Tampilkan Semua Laporan */
+
+#monitoringPenangananPage .monitoring-empty-reset {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 40px;
+
+    margin-top: 15px;
+
+    padding: 8px 13px;
+
+    background: var(--mp-accent);
+
+    color: var(--mp-button-text);
+
+    border: 1px solid var(--mp-accent);
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition:
+        background var(--mp-transition),
+        border-color var(--mp-transition),
+        color var(--mp-transition);
+}
+
+#monitoringPenangananPage .monitoring-empty-reset:hover {
+
+    background: var(--mp-accent-hover);
+
+    color: var(--mp-button-hover-text);
+}
+
+/* ============================================================
+   37. KETERANGAN PROGRES TAHAPAN
+   ============================================================ */
+
+#monitoringPenangananPage .mp-progress-note {
+
+    margin: 12px 0 0;
+
+    padding: 10px 12px;
+
+    background: var(--mp-dominant);
+
+    color: var(--mp-muted);
+
+    border: 1px solid var(--mp-border);
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+/* ============================================================
+   38. PAGINATION MONITORING
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-pagination {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 15px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid var(--mp-border);
+}
+
+#monitoringPenangananPage .monitoring-pagination-info {
+
+    color: var(--mp-muted);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+#monitoringPenangananPage .monitoring-pagination-info strong {
+
+    color: var(--mp-text);
+
+    font-weight: 800;
+}
+
+#monitoringPenangananPage .monitoring-pagination-links {
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+}
+
+#monitoringPenangananPage .monitoring-pagination-links nav {
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    max-width: 100%;
+
+    margin: 0;
+}
+
+/* ============================================================
+   39. PAGINATION TAILWIND LARAVEL
+
+   Struktur pagination bawaan Laravel dipertahankan.
+   Important digunakan untuk menghindari pagination ganda.
+   ============================================================ */
+
+#monitoringPenangananPage
+.monitoring-pagination-links nav > div:first-child {
+
+    display: none !important;
+}
+
+#monitoringPenangananPage
+.monitoring-pagination-links nav > div:last-child {
+
+    display: flex !important;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* Informasi Jumlah Laporan Sudah Tersedia pada Blade */
+
+#monitoringPenangananPage
+.monitoring-pagination-links nav
+> div:last-child > div:first-child {
+
+    display: none;
+}
+
+#monitoringPenangananPage
+.monitoring-pagination-links nav
+> div:last-child > div:last-child {
+
+    display: flex;
+    align-items: center;
+
+    max-width: 100%;
+}
+
+#monitoringPenangananPage
+.monitoring-pagination-links nav
+> div:last-child > div:last-child > span {
+
+    display: inline-flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+    margin: 0;
+
+    box-shadow: none;
+}
+
+/* ============================================================
+   40. TOMBOL PAGINATION
+   ============================================================ */
+
+#monitoringPenangananPage .monitoring-pagination-links a,
+
+#monitoringPenangananPage
+.monitoring-pagination-links span[aria-current="page"] > span,
+
+#monitoringPenangananPage
+.monitoring-pagination-links span[aria-disabled="true"] > span {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 35px;
+    height: 35px;
+
+    margin: 0 !important;
+
+    padding: 0 10px;
+
+    background: var(--mp-white);
+
+    color: var(--mp-text);
+
+    border: 1px solid var(--mp-border);
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1;
+
+    text-decoration: none;
+
+    box-shadow: none;
+
+    transition:
+        background var(--mp-transition),
+        border-color var(--mp-transition),
+        color var(--mp-transition);
+}
+
+/* Hover Pagination */
+
+#monitoringPenangananPage .monitoring-pagination-links a:hover {
+
+    background: var(--mp-pagination-hover);
+
+    border-color: var(--mp-input-border);
+
+    color: var(--mp-primary-dark);
+}
+
+/* Halaman Aktif */
+
+#monitoringPenangananPage
+.monitoring-pagination-links span[aria-current="page"] > span {
+
+    background: var(--mp-accent);
+
+    border-color: var(--mp-accent);
+
+    color: var(--mp-button-text);
+
+    font-weight: 800;
+}
+
+/* Pagination Nonaktif */
+
+#monitoringPenangananPage
+.monitoring-pagination-links span[aria-disabled="true"] > span {
+
+    background: var(--mp-pagination-disabled-bg);
+
+    border-color: var(--mp-border);
+
+    color: var(--mp-pagination-disabled-text);
+
+    cursor: not-allowed;
+}
+
+/* Ukuran Ikon Pagination */
+
+#monitoringPenangananPage .monitoring-pagination-links svg {
+
+    display: block !important;
+
+    width: 16px !important;
+    height: 16px !important;
+
+    min-width: 16px !important;
+    min-height: 16px !important;
+
+    max-width: 16px !important;
+    max-height: 16px !important;
+
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   41. KEYBOARD ACCESSIBILITY
+   ============================================================ */
+
+#monitoringPenangananPage
+:is(a, button, input, select):focus-visible {
+
+    outline: 2px solid var(--mp-accent);
+
+    outline-offset: 3px;
+}
+
+body.role-divisi-penanganan:has(#monitoringPenangananPage)
+:is(
+    .logout-button,
+    .sidebar-link,
+    .sidebar-toggle
+):focus-visible {
+
+    outline: 3px solid #80BFFF;
+
+    outline-offset: 3px;
+}
+
+/* ============================================================
+   43. RESPONSIVE LAPTOP
+   MAX WIDTH 1366PX
+   ============================================================ */
+
+@media (min-width: 1025px) and (max-width: 1366px) {
+
+    body.role-divisi-penanganan:has(#monitoringPenangananPage) {
+
+        --mp-sidebar-width: max(220px, 16%);
+
+        --mp-main-padding: 0 20px 22px;
+
+        --mp-sidebar-padding: 26px 15px 28px;
+
+        --mp-sidebar-label-padding: 0 14px;
+
+        --mp-menu-padding: 10px 14px;
+
+        --mp-menu-font: 14px;
+
+        --mp-menu-icon-gap: 10px;
+    }
+}
+
+/* ============================================================
+   44. RESPONSIVE LAPTOP MENENGAH
+   MAX WIDTH 1350PX
+   ============================================================ */
+
+@media (max-width: 1350px) {
+
+    #monitoringPenangananPage {
+
+        --mp-stat-padding: 13px 15px;
+
+        --mp-panel-padding: 16px;
+
+        --mp-table-header-padding: 11px 10px;
+
+        --mp-table-cell-padding: 11px 10px;
+    }
+
+    body.role-divisi-penanganan
+    #monitoringPenangananPage[data-role="divisi_penanganan"] {
+
+        --mp-stat-padding: 13px 15px;
+
+        --mp-panel-padding: 16px;
+
+        --mp-table-header-padding: 10px;
+
+        --mp-table-cell-padding: 10px;
+
+        --mp-hero-padding: 18px 23px;
+
+        --mp-hero-font: 26px;
+    }
+
+    #monitoringPenangananPage .monitoring-progress {
+
+        width: 140px;
+    }
+}
+
+/* ============================================================
+   45. RESPONSIVE RUANG KONTEN TERBATAS
+   MAX WIDTH 1200PX
+   ============================================================ */
+
+@media (max-width: 1200px) {
+
+    #monitoringPenangananPage
+    .monitoring-filter-form[data-filter-columns="4"] {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    #monitoringPenangananPage
+    .monitoring-filter-form[data-filter-columns="3"] {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    #monitoringPenangananPage .monitoring-panel-header {
+
+        align-items: flex-start;
+    }
+
+    #monitoringPenangananPage .monitoring-header-actions {
+
+        justify-content: flex-start;
+    }
+}
+
+/* ============================================================
+   46. RESPONSIVE TABLET DAN NAVBAR
+   MAX WIDTH 1024PX
+   ============================================================ */
+
+@media (max-width: 1024px) {
+
+    body.role-divisi-penanganan:has(#monitoringPenangananPage) {
+
+        --mp-main-padding: 0 16px 20px;
+
+        --mp-navbar-padding: 10px 18px;
+
+        --mp-navbar-gap: 12px;
+    }
+
+    body.role-divisi-penanganan
+    #monitoringPenangananPage[data-role="divisi_penanganan"] {
+
+        --mp-hero-font: 25px;
+
+        --mp-hero-padding: 18px 22px;
+
+        --mp-panel-padding: 15px;
+    }
+}
+
+/* ============================================================
+   47. RESPONSIVE TABLET
+   MAX WIDTH 900PX
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+
+
+    #monitoringPenangananPage {
+
+        --mp-stat-height: 101px;
+
+        --mp-hero-height: 105px;
+
+        --mp-hero-padding: 19px;
+    }
+
+    body.role-divisi-penanganan
+    #monitoringPenangananPage[data-role="divisi_penanganan"] {
+
+        --mp-stat-height: 101px;
+
+        --mp-hero-height: 105px;
+
+        --mp-hero-padding: 18px 20px;
+    }
+
+    #monitoringPenangananPage .monitoring-stats-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+
+
+    #monitoringPenangananPage
+    .monitoring-filter-form[data-filter-columns="3"] {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    #monitoringPenangananPage
+    .monitoring-filter-form[data-filter-columns="3"]
+    .monitoring-search-group {
+
+        grid-column: 1 / -1;
+    }
+
+    #monitoringPenangananPage .monitoring-header-actions {
+
+        justify-content: flex-start;
+    }
+}
+
+/* ============================================================
+   48. RESPONSIVE MOBILE NAVBAR
+   MAX WIDTH 768PX
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+    body.role-divisi-penanganan:has(#monitoringPenangananPage) {
+
+        --mp-navbar-height: 64px;
+
+        --mp-navbar-padding: 10px 12px;
+
+        --mp-main-padding: 0 14px 22px;
+
+        --mp-logo-size: 32px;
+
+        --mp-brand-font: 19px;
+
+        --mp-avatar-size: 34px;
+
+        --mp-avatar-font: 14px;
+
+        --mp-navbar-gap: 8px;
+
+        --mp-logout-width: 0px;
+
+        --mp-logout-height: 34px;
+
+        --mp-logout-padding: 7px 10px;
+
+        --mp-sidebar-radius: 0;
+    }
+
+    body.role-divisi-penanganan:has(#monitoringPenangananPage)
+    .dashboard-navbar {
+
+        gap: 9px;
+    }
+
+    body.role-divisi-penanganan:has(#monitoringPenangananPage)
+    .dashboard-brand {
+
+        gap: 7px;
+    }
+
+    body.role-divisi-penanganan:has(#monitoringPenangananPage)
+    .navbar-role > div:not(.role-avatar) {
+
+        display: none;
+    }
+
+    body.role-divisi-penanganan:has(#monitoringPenangananPage)
+    .sidebar-toggle {
+
+        color: var(--mp-layout-primary);
+
+        background: var(--mp-layout-soft);
+
+        border-color: var(--mp-layout-border);
+    }
+
+    body.role-divisi-penanganan
+    #monitoringPenangananPage[data-role="divisi_penanganan"] {
+
+        --mp-hero-font: 23px;
+
+        --mp-hero-padding: 17px 18px;
+
+        --mp-hero-radius: 14px;
+
+        --mp-panel-padding: 14px;
+    }
+}
+
+/* ============================================================
+   49. RESPONSIVE HANDPHONE
+   MAX WIDTH 600PX
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+
+
+    #monitoringPenangananPage {
+
+        --mp-hero-height: 100px;
+
+        --mp-hero-padding: 17px 15px;
+
+        --mp-hero-radius: 12px;
+
+        --mp-hero-font: 24px;
+
+        --mp-hero-description-font: 13px;
+
+        --mp-hero-description-line: 1.7;
+
+        --mp-stat-height: 95px;
+
+        --mp-stat-padding: 12px;
+
+        --mp-stat-radius: 11px;
+
+        --mp-stat-label-font: 13px;
+
+        --mp-stat-value-font: 25px;
+
+        --mp-stat-description-font: 12px;
+
+        --mp-panel-padding: 14px 12px;
+
+        --mp-panel-title-font: 18px;
+
+        --mp-panel-description-font: 13px;
+
+        --mp-panel-header-margin: 13px;
+
+        --mp-filter-padding: 12px;
+
+        --mp-filter-gap: 11px;
+
+        --mp-control-height: 42px;
+
+        --mp-control-font: 14px;
+
+        --mp-table-min-width: 1160px;
+
+        --mp-radius: 12px;
+
+        gap: 11px;
+
+        padding-bottom: 20px;
+    }
+
+    body.role-divisi-penanganan
+    #monitoringPenangananPage[data-role="divisi_penanganan"] {
+
+        --mp-hero-height: 105px;
+
+        --mp-hero-padding: 17px 18px;
+
+        --mp-hero-radius: 13px;
+
+        --mp-hero-font: 22px;
+
+        --mp-hero-description-font: 13px;
+
+        --mp-stat-height: 95px;
+
+        --mp-stat-padding: 12px;
+
+        --mp-stat-radius: 11px;
+
+        --mp-stat-label-font: 13px;
+
+        --mp-stat-value-font: 24px;
+
+        --mp-stat-description-font: 12px;
+
+        --mp-panel-padding: 13px;
+
+        --mp-panel-title-font: 18px;
+
+        --mp-panel-description-font: 13px;
+
+        --mp-panel-header-margin: 13px;
+
+        --mp-filter-padding: 12px;
+
+        --mp-filter-gap: 11px;
+
+        --mp-control-height: 42px;
+
+        --mp-control-font: 14px;
+
+        --mp-table-min-width: 1160px;
+
+        --mp-radius: 13px;
+
+        padding-bottom: 0;
+    }
+
+    #monitoringPenangananPage .monitoring-stats-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 9px;
+    }
+
+
+
+
+
+
+
+
+
+
+
+    #monitoringPenangananPage .monitoring-guidance {
+
+        gap: 10px;
+
+        padding: 12px;
+    }
+
+    #monitoringPenangananPage .monitoring-guidance-icon {
+
+        width: 29px;
+        height: 29px;
+    }
+
+    #monitoringPenangananPage .monitoring-guidance-content p {
+
+        font-size: 13px;
+    }
+
+    #monitoringPenangananPage .monitoring-panel-header {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 12px;
+    }
+
+    #monitoringPenangananPage
+    .monitoring-panel-header > div:first-child {
+
+        flex: 0 1 auto;
+
+        width: 100%;
+    }
+
+    #monitoringPenangananPage .monitoring-header-actions {
+
+        justify-content: flex-start;
+
+        width: 100%;
+
+        gap: 7px;
+    }
+
+    #monitoringPenangananPage .monitoring-result-badge {
+
+        min-height: 34px;
+
+        padding: 8px 10px;
+
+        font-size: 12px;
+    }
+
+    #monitoringPenangananPage
+    :is(.monitoring-filter-button, .monitoring-reset-button) {
+
+        min-height: 39px;
+
+        padding: 8px 11px;
+
+        font-size: 13px;
+    }
+
+    #monitoringPenangananPage .monitoring-filter-button {
+
+        min-width: 105px;
+    }
+
+    #monitoringPenangananPage .monitoring-filter-form,
+
+    #monitoringPenangananPage
+    .monitoring-filter-form[data-filter-columns="3"],
+
+    #monitoringPenangananPage
+    .monitoring-filter-form[data-filter-columns="4"] {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        margin-bottom: 12px;
+    }
+
+    #monitoringPenangananPage
+    .monitoring-filter-form[data-filter-columns="3"]
+    .monitoring-search-group {
+
+        grid-column: auto;
+    }
+
+
+
+
+
+    #monitoringPenangananPage .monitoring-pagination {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    #monitoringPenangananPage .monitoring-pagination-links,
+
+    #monitoringPenangananPage .monitoring-pagination-links nav {
+
+        justify-content: center;
+
+        width: 100%;
+    }
+
+    #monitoringPenangananPage .monitoring-pagination-links a,
+
+    #monitoringPenangananPage
+    .monitoring-pagination-links span[aria-current="page"] > span,
+
+    #monitoringPenangananPage
+    .monitoring-pagination-links span[aria-disabled="true"] > span {
+
+        min-width: 33px;
+
+        height: 35px;
+
+        font-size: 13px;
+    }
+}
+
+/* ============================================================
+   50. RESPONSIVE MOBILE KECIL
+   MAX WIDTH 480PX
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+    body.role-divisi-penanganan:has(#monitoringPenangananPage) {
+
+        --mp-main-padding: 0 12px 20px;
+
+        --mp-navbar-padding: 9px 10px;
+
+        --mp-logo-size: 28px;
+
+        --mp-brand-font: 16px;
+    }
+
+    body.role-divisi-penanganan:has(#monitoringPenangananPage)
+    .navbar-brand-area {
+
+        gap: 6px;
+    }
+
+    body.role-divisi-penanganan:has(#monitoringPenangananPage)
+    .role-avatar {
+
+        display: none;
+    }
+
+    body.role-divisi-penanganan
+    #monitoringPenangananPage[data-role="divisi_penanganan"] {
+
+        --mp-hero-font: 21px;
+
+        --mp-stat-value-font: 23px;
+
+        --mp-stat-padding: 12px;
+
+        --mp-panel-padding: 12px;
+    }
+}
+
+/* ============================================================
+   51. RESPONSIVE HANDPHONE SANGAT KECIL
+   MAX WIDTH 380PX
+   ============================================================ */
+
+@media (max-width: 380px) {
+
+
+
+    #monitoringPenangananPage {
+
+        --mp-hero-padding: 15px 13px;
+
+        --mp-hero-font: 22px;
+
+        --mp-stat-height: 88px;
+
+        --mp-stat-padding: 12px 14px;
+
+        --mp-panel-padding: 12px 10px;
+    }
+
+    body.role-divisi-penanganan
+    #monitoringPenangananPage[data-role="divisi_penanganan"] {
+
+        --mp-hero-font: 20px;
+
+        --mp-hero-padding: 15px;
+
+        --mp-stat-height: 88px;
+
+        --mp-stat-padding: 12px 14px;
+
+        --mp-panel-padding: 12px 10px;
+    }
+
+    #monitoringPenangananPage .monitoring-stats-grid {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    #monitoringPenangananPage .monitoring-result-badge {
+
+        flex-basis: 100%;
+    }
+
+    #monitoringPenangananPage
+    :is(.monitoring-filter-button, .monitoring-reset-button) {
+
+        flex: 1;
+    }
+}
+
+/* ============================================================
+   52. RESPONSIVE SHORT VIEWPORT
+
+   Membantu tampilan laptop dengan tinggi layar terbatas.
+   ============================================================ */
+
+@media (min-width: 1025px) and (max-height: 800px) {
+
+    body.role-divisi-penanganan
+    #monitoringPenangananPage[data-role="divisi_penanganan"] {
+
+        --mp-hero-height: 104px;
+
+        --mp-hero-padding: 17px 26px;
+
+        --mp-stat-height: 100px;
+
+        --mp-stat-padding: 12px 17px;
+
+        --mp-guidance-padding: 10px 16px;
+
+        --mp-panel-padding: 15px 19px;
+
+        --mp-panel-header-margin: 12px;
+
+        --mp-filter-padding: 11px 15px;
+
+        --mp-control-height: 42px;
+
+        --mp-table-header-padding: 10px 12px;
+
+        --mp-table-cell-padding: 10px 12px;
+    }
+}
+
+/* ============================================================
+   53. REDUCED MOTION ACCESSIBILITY
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #monitoringPenangananPage *,
+
+    #monitoringPenangananPage *::before,
+
+    #monitoringPenangananPage *::after {
+
+        animation-duration: .01ms !important;
+
+        transition-duration: .01ms !important;
+
+        scroll-behavior: auto !important;
+    }
+
+    body.role-divisi-penanganan:has(#monitoringPenangananPage)
+    :is(.sidebar-link, .logout-button) {
+
+        transition: none;
+
+        animation: none;
+    }
+}
+
+
+/* ============================================================
+   54. PAGINATION SEBELUMNYA / SELANJUTNYA
+   Mengikuti pola navigasi pada halaman Data Pengaduan.
+   Hanya berlaku untuk halaman Monitoring Penanganan.
+   ============================================================ */
+
+#monitoringPenangananPage .mp-pagination-navigation {
+
+    display: grid !important;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Tombol Sebelumnya dan Selanjutnya */
+
+#monitoringPenangananPage
+.monitoring-pagination-links .mp-pagination-control {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    width: max-content;
+    min-width: 104px;
+    min-height: 40px;
+
+    margin: 0 !important;
+    padding: 8px 12px;
+
+    background: #FFFFFF;
+
+    color: var(--mp-accent);
+
+    border: 1px solid var(--mp-border);
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+
+    box-shadow: none;
+
+    transition:
+        background var(--mp-transition),
+        border-color var(--mp-transition),
+        color var(--mp-transition);
+}
+
+/* Posisi tombol kiri dan kanan */
+
+#monitoringPenangananPage
+.mp-pagination-navigation > .mp-pagination-control:first-child {
+
+    justify-self: start;
+}
+
+#monitoringPenangananPage
+.mp-pagination-navigation > .mp-pagination-control:last-child {
+
+    justify-self: end;
+}
+
+/* Hover tombol navigasi */
+
+#monitoringPenangananPage
+.monitoring-pagination-links a.mp-pagination-control:hover {
+
+    background: var(--mp-pagination-hover);
+
+    border-color: var(--mp-input-border);
+
+    color: var(--mp-primary-dark);
+
+    text-decoration: none;
+}
+
+/* Tombol nonaktif pada halaman pertama/terakhir */
+
+#monitoringPenangananPage
+.monitoring-pagination-links .mp-pagination-control.is-disabled {
+
+    background: var(--mp-pagination-disabled-bg);
+
+    border-color: var(--mp-border);
+
+    color: var(--mp-pagination-disabled-text);
+
+    cursor: not-allowed;
+}
+
+/* Indikator halaman di tengah */
+
+#monitoringPenangananPage .mp-pagination-current {
+
+    justify-self: center;
+
+    color: var(--mp-muted);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    line-height: 1.5;
+    white-space: nowrap;
+
+    text-align: center;
+}
+
+#monitoringPenangananPage .mp-pagination-current strong {
+
+    color: var(--mp-text);
+
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* Penyesuaian layar kecil */
+
+@media (max-width: 600px) {
+
+    #monitoringPenangananPage .mp-pagination-navigation {
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            auto
+            minmax(0, 1fr);
+
+        gap: 6px;
+    }
+
+    #monitoringPenangananPage
+    .monitoring-pagination-links .mp-pagination-control {
+
+        min-width: 0;
+        min-height: 40px;
+
+        padding: 7px 9px;
+
+        font-size: 12px;
+    }
+
+    #monitoringPenangananPage .mp-pagination-current {
+
+        font-size: 12px;
+    }
+}
+
+
+/* ============================================================
+   55. FIX TOMBOL SEBELUMNYA NONAKTIF
+   Menyatukan ikon panah dan teks dalam SATU kotak tombol.
+   Meng-override selector pagination lama yang sebelumnya
+   memberi border/background terpisah pada setiap span anak.
+   ============================================================ */
+
+#monitoringPenangananPage
+.monitoring-pagination-links
+.mp-pagination-control[aria-disabled="true"] > span {
+
+    display: inline !important;
+
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+
+    color: inherit !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    box-shadow: none !important;
+
+    font: inherit !important;
+    line-height: inherit !important;
+
+    flex: 0 0 auto;
+}
+
+/* Pastikan tombol nonaktif tetap menjadi satu komponen utuh. */
+
+#monitoringPenangananPage
+.monitoring-pagination-links
+.mp-pagination-control[aria-disabled="true"] {
+
+    display: inline-flex !important;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    min-width: 104px;
+    min-height: 40px;
+
+    padding: 8px 12px;
+
+    background: var(--mp-pagination-disabled-bg) !important;
+
+    border: 1px solid var(--mp-border) !important;
+    border-radius: 9px !important;
+
+    color: var(--mp-pagination-disabled-text) !important;
+
+    box-shadow: none !important;
+}
+
+/* Standar tipografi sidebar lintas halaman. */
+body.role-divisi-penanganan:has(#monitoringPenangananPage) .sidebar-link { box-sizing: border-box; }
+body.role-divisi-penanganan:has(#monitoringPenangananPage) .sidebar-link > span:last-child { font-size: inherit; line-height: inherit; font-weight: inherit; letter-spacing: normal; }
+
+/* Standar dimensi banner lintas halaman (acuan Dashboard Penanganan). */
+body.role-divisi-penanganan:has(#monitoringPenangananPage) { --cc-banner-height: 128px; --cc-banner-padding: 22px 26px; --cc-banner-radius: 17px; --cc-banner-title: 28px; --cc-content-gutter: 27px; --cc-sidebar-width: 16%; }
+body.role-divisi-penanganan:has(#monitoringPenangananPage) .dashboard-main { box-sizing: border-box; margin-top: 0 !important; padding: 0 var(--cc-content-gutter) 22px !important; min-width: 0; }
+body.role-divisi-penanganan:has(#monitoringPenangananPage) #monitoringPenangananPage .monitoring-hero { box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; height: auto; min-height: var(--cc-banner-height) !important; padding: var(--cc-banner-padding) !important; margin: 0 0 12px !important; border: none; border-radius: var(--cc-banner-radius) !important; }
+body.role-divisi-penanganan:has(#monitoringPenangananPage) #monitoringPenangananPage .monitoring-hero h1 { font-size: var(--cc-banner-title) !important; line-height: 1.25; margin: 0 0 7px; }
+body.role-divisi-penanganan:has(#monitoringPenangananPage) #monitoringPenangananPage .monitoring-hero p { font-size: 14px !important; line-height: 1.6; margin: 0; }
+body.role-divisi-penanganan:has(#monitoringPenangananPage) #monitoringPenangananPage .monitoring-hero .hero-eyebrow { font-size: 11px; line-height: 1.5; }
+@media (min-width: 1025px) {
+    body.role-divisi-penanganan:has(#monitoringPenangananPage) .dashboard-sidebar { box-sizing: border-box; flex: 0 0 var(--cc-sidebar-width) !important; width: var(--cc-sidebar-width) !important; min-width: 0; }
+    body.role-divisi-penanganan:has(#monitoringPenangananPage) .dashboard-main { flex: 1 1 0; width: auto; max-width: calc(100% - var(--cc-sidebar-width)) !important; }
+}
+@media (min-width: 1025px) and (max-width: 1366px) { body.role-divisi-penanganan:has(#monitoringPenangananPage) { --cc-sidebar-width: max(220px, 16%); --cc-content-gutter: 20px; } }
+@media (max-width: 1024px) { body.role-divisi-penanganan:has(#monitoringPenangananPage) { --cc-content-gutter: 16px; } }
+@media (max-width: 768px) { body.role-divisi-penanganan:has(#monitoringPenangananPage) { --cc-content-gutter: 14px; --cc-banner-height: 115px; --cc-banner-padding: 18px 20px; --cc-banner-title: 25px; --cc-banner-radius: 13px; } }
+@media (max-width: 480px) { body.role-divisi-penanganan:has(#monitoringPenangananPage) { --cc-content-gutter: 12px; --cc-banner-height: 110px; --cc-banner-padding: 17px 18px; --cc-banner-title: 22px; } }

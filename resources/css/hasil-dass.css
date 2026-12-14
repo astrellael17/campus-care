@@ -1,0 +1,1814 @@
+
+/* ============================================================
+   CAMPUSCARE - HASIL PEMERIKSAAN AWAL
+   ============================================================ */
+
+
+/* ============================================================
+   1. VARIABEL DAN PENGATURAN DASAR
+   ============================================================ */
+
+body.hasil-body-override {
+    --hasil-primary: #0067C1;
+    --hasil-primary-dark: #0054A2;
+    --hasil-navy: #00315B;
+
+    --hasil-dark: #102B50;
+    --hasil-text: #354F68;
+    --hasil-muted: #698098;
+
+    --hasil-border: #D8E6F4;
+    --hasil-border-strong: #BDD8F3;
+
+    --hasil-background: #FFFFFF;
+    --hasil-soft-blue: #EDF6FF;
+    --hasil-soft-blue-2: #E5F1FF;
+
+    --hasil-depresi: #A9D9B0;
+    --hasil-kecemasan: #F3D98C;
+    --hasil-stres: #0067C1;
+
+    --hasil-content-width: 1320px;
+
+    --hasil-shadow:
+        0 5px 20px rgba(0, 49, 91, 0.055);
+
+    margin: 0;
+    min-width: 0;
+    min-height: 100vh;
+
+    background: var(--hasil-background);
+    color: var(--hasil-dark);
+
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+body.hasil-body-override,
+body.hasil-body-override *,
+body.hasil-body-override *::before,
+body.hasil-body-override *::after {
+    box-sizing: border-box;
+}
+
+body.hasil-body-override button,
+body.hasil-body-override input {
+    font-family: inherit;
+}
+
+body.hasil-body-override [hidden] {
+    display: none !important;
+}
+
+body.hasil-body-override a {
+    text-decoration: none;
+}
+
+body.hasil-body-override svg {
+    flex-shrink: 0;
+}
+
+
+/* ============================================================
+   2. NAVBAR - CONTAINER DAN POSISI
+   ============================================================ */
+
+/*
+   Navbar tetap menggunakan partials.navbar.
+
+   Lebar navbar diselaraskan dengan halaman hasil,
+   sehingga logo dan tombol Keluar tidak terlalu
+   jauh ke tepi kiri maupun kanan layar.
+*/
+
+body.hasil-body-override .navbar-campuscare,
+body.hasil-body-override .cc-navbar {
+    width: 100%;
+    background: #FFFFFF;
+
+    border-bottom: 1px solid #E2EBF5;
+
+    box-shadow:
+        0 2px 9px rgba(0, 49, 91, 0.035);
+}
+
+/* Container navbar */
+
+body.hasil-body-override
+.navbar-campuscare .navbar-container,
+body.hasil-body-override
+.cc-navbar .cc-navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: min(
+        calc(100% - 48px),
+        var(--hasil-content-width)
+    );
+
+    max-width: var(--hasil-content-width);
+
+    min-width: 0;
+    min-height: 65px;
+
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* Area logo */
+
+body.hasil-body-override
+.navbar-campuscare .brand,
+body.hasil-body-override
+.cc-navbar-brand {
+    display: inline-flex;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    gap: 10px;
+
+    margin: 0;
+
+    color: var(--hasil-navy);
+
+    text-decoration: none;
+}
+
+body.hasil-body-override
+.navbar-campuscare .brand:hover,
+body.hasil-body-override
+.cc-navbar-brand:hover {
+    color: var(--hasil-primary);
+    text-decoration: none;
+}
+
+/* Jangan mengubah ukuran asli logo secara paksa */
+
+body.hasil-body-override
+.navbar-campuscare .brand-logo,
+body.hasil-body-override
+.cc-navbar-brand img {
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+body.hasil-body-override
+.cc-navbar-brand-name {
+    color: var(--hasil-navy);
+}
+
+
+/* ============================================================
+   3. MENU NAVIGASI
+   ============================================================ */
+
+body.hasil-body-override
+.navbar-campuscare .navbar-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 30px;
+
+    min-width: 0;
+    margin: 0;
+}
+
+body.hasil-body-override
+.navbar-campuscare .menu-link,
+body.hasil-body-override
+.cc-navbar-link {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 38px;
+
+    background: transparent;
+
+    color: #42566E;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+body.hasil-body-override
+.navbar-campuscare .menu-link:hover,
+body.hasil-body-override
+.cc-navbar-link:hover {
+    background: transparent;
+    color: var(--hasil-primary);
+}
+
+body.hasil-body-override
+.navbar-campuscare .menu-link.active,
+body.hasil-body-override
+.navbar-campuscare .menu-link[aria-current="page"],
+body.hasil-body-override
+.cc-navbar-link.active,
+body.hasil-body-override
+.cc-navbar-link[aria-current="page"] {
+    background: transparent;
+
+    color: var(--hasil-primary);
+
+    font-weight: 800;
+}
+
+/* Garis bawah menu aktif */
+
+body.hasil-body-override
+.navbar-campuscare .menu-link.active::after,
+body.hasil-body-override
+.navbar-campuscare .menu-link[aria-current="page"]::after,
+body.hasil-body-override
+.cc-navbar-link.active::after,
+body.hasil-body-override
+.cc-navbar-link[aria-current="page"]::after {
+    background: var(--hasil-primary);
+}
+
+
+/* ============================================================
+   4. AREA TOMBOL NAVBAR
+   ============================================================ */
+
+body.hasil-body-override
+.navbar-campuscare .navbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-shrink: 0;
+
+    gap: 10px;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ============================================================
+   5. TOMBOL KELUAR - FINAL
+   ============================================================ */
+
+/*
+   Bentuk:
+   Pill / kapsul penuh mengikuti tombol Keluar
+   pada halaman Konsultasi CampusCare.
+
+   Tinggi 42px dengan radius 999px.
+   Tetap proporsional terhadap tinggi navbar.
+*/
+
+body.hasil-body-override
+.navbar-campuscare .btn-auth,
+body.hasil-body-override
+.cc-navbar-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    gap: 9px;
+
+    width: auto;
+    min-width: 100px;
+
+    height: 42px;
+    min-height: 42px;
+    max-height: 42px;
+
+    margin: 0;
+    padding: 0 20px;
+
+    background: linear-gradient(
+        110deg,
+        #0067C1 0%,
+        #00549C 55%,
+        #00315B 100%
+    );
+
+    border: 1px solid #0067C1;
+    border-radius: 999px;
+
+    color: #FFFFFF;
+
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+
+    white-space: nowrap;
+    text-align: center;
+    text-decoration: none;
+
+    box-shadow: none;
+
+    cursor: pointer;
+    vertical-align: middle;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+body.hasil-body-override
+.navbar-campuscare .btn-auth:hover,
+body.hasil-body-override
+.cc-navbar-logout:hover {
+    background: linear-gradient(
+        110deg,
+        #0054A2 0%,
+        #003F78 100%
+    );
+
+    border-color: #0054A2;
+
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+body.hasil-body-override
+.navbar-campuscare .btn-auth svg,
+body.hasil-body-override
+.cc-navbar-logout svg {
+    width: 15px;
+    height: 15px;
+
+    stroke: currentColor;
+}
+
+
+/* ============================================================
+   6. KONTAINER HALAMAN
+   ============================================================ */
+
+body.hasil-body-override .hasil-page-container {
+    width: min(
+        calc(100% - 48px),
+        var(--hasil-content-width)
+    );
+
+    max-width: var(--hasil-content-width);
+
+    min-width: 0;
+
+    margin: 0 auto;
+    padding: 0 0 30px;
+}
+
+
+/* ============================================================
+   7. BANNER HASIL PEMERIKSAAN
+   ============================================================ */
+
+body.hasil-body-override .hasil-banner {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 125px;
+
+    margin: 14px 0;
+    padding: 21px 28px;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        110deg,
+        #0067C1 0%,
+        #00549C 48%,
+        #00315B 100%
+    );
+
+    border: none;
+    border-radius: 16px;
+
+    color: #FFFFFF;
+}
+
+body.hasil-body-override .hasil-banner::before,
+body.hasil-body-override .hasil-banner::after {
+    content: none;
+    display: none;
+}
+
+body.hasil-body-override
+.hasil-banner .hasil-eyebrow {
+    display: block;
+
+    margin: 0 0 6px;
+
+    color: #E1F0FF;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.35px;
+    line-height: 1.5;
+}
+
+body.hasil-body-override .hasil-banner h1 {
+    margin: 0 0 7px;
+
+    color: #FFFFFF;
+
+    font-size: clamp(24px, 2.35vw, 30px);
+    font-weight: 800;
+
+    letter-spacing: -0.65px;
+    line-height: 1.25;
+}
+
+body.hasil-body-override .hasil-banner p {
+    max-width: 840px;
+
+    margin: 0;
+
+    color: #EEF7FF;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   8. CARD UTAMA
+   ============================================================ */
+
+body.hasil-body-override .hasil-card-main {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 19px 23px 18px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--hasil-border);
+    border-radius: 16px;
+
+    box-shadow: var(--hasil-shadow);
+}
+
+
+/* ============================================================
+   9. HEADER RINGKASAN
+   ============================================================ */
+
+body.hasil-body-override .hasil-card-header {
+    margin: 0 0 16px;
+    padding: 0;
+}
+
+body.hasil-body-override .hasil-card-eyebrow {
+    display: block;
+
+    margin: 0 0 4px;
+
+    color: var(--hasil-primary);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+}
+
+body.hasil-body-override .hasil-card-header h2 {
+    margin: 0 0 5px;
+
+    color: var(--hasil-navy);
+
+    font-size: 20px;
+    font-weight: 800;
+
+    letter-spacing: -0.45px;
+    line-height: 1.3;
+}
+
+body.hasil-body-override
+.hasil-card-header > p {
+    margin: 0;
+
+    color: var(--hasil-muted);
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+body.hasil-body-override .hasil-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 5px 20px;
+
+    margin-top: 9px;
+}
+
+body.hasil-body-override .hasil-meta span {
+    color: var(--hasil-muted);
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+body.hasil-body-override .hasil-meta strong {
+    color: var(--hasil-dark);
+    font-weight: 800;
+}
+
+
+/* ============================================================
+   10. EMPAT CARD RINGKASAN - GRID 2x2
+   ============================================================ */
+
+body.hasil-body-override .hasil-stats-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 11px 14px;
+
+    width: 100%;
+    margin: 0 0 15px;
+}
+
+body.hasil-body-override .hasil-stat-box {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    min-width: 0;
+    min-height: 70px;
+
+    margin: 0;
+    padding: 12px 16px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--hasil-border);
+    border-radius: 12px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+body.hasil-body-override .hasil-stat-box:hover {
+    border-color: var(--hasil-border-strong);
+
+    box-shadow:
+        0 3px 12px rgba(0, 49, 91, 0.045);
+}
+
+
+/* ============================================================
+   11. IKON CARD
+   ============================================================ */
+
+body.hasil-body-override .hasil-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    background: #E6F2FF;
+
+    border-radius: 11px;
+
+    color: var(--hasil-primary);
+}
+
+body.hasil-body-override .hasil-stat-icon svg {
+    display: block;
+
+    width: 21px;
+    height: 21px;
+}
+
+
+/* ============================================================
+   12. NILAI SKOR
+   ============================================================ */
+
+body.hasil-body-override .hasil-stat-info {
+    flex: 1;
+    min-width: 0;
+}
+
+body.hasil-body-override
+.hasil-stat-info .label {
+    display: block;
+
+    margin: 0 0 4px;
+
+    color: #526B84;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+body.hasil-body-override .hasil-stat-value {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 5px 9px;
+
+    margin: 0;
+
+    color: var(--hasil-navy);
+
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+body.hasil-body-override .hasil-stat-max {
+    color: #778BA0;
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+
+/* ============================================================
+   13. BADGE KATEGORI
+   ============================================================ */
+
+body.hasil-body-override .hasil-category-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: fit-content;
+    min-height: 23px;
+
+    padding: 4px 10px;
+
+    border: 1px solid transparent;
+    border-radius: 999px;
+
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.3;
+
+    white-space: nowrap;
+}
+
+body.hasil-body-override .hasil-category-normal {
+    background: #E8F6ED;
+    border-color: #CCEBD6;
+    color: #247348;
+}
+
+body.hasil-body-override .hasil-category-ringan {
+    background: #FFF6DD;
+    border-color: #F2E4B3;
+    color: #8B6B1F;
+}
+
+body.hasil-body-override .hasil-category-sedang {
+    background: #FFF0DD;
+    border-color: #F1D7AE;
+    color: #A26225;
+}
+
+body.hasil-body-override .hasil-category-berat {
+    background: #FFF0EE;
+    border-color: #EFCBC5;
+    color: #AE423E;
+}
+
+body.hasil-body-override
+.hasil-category-sangat-berat {
+    background: #F7E9EF;
+    border-color: #E7CED9;
+    color: #8B3558;
+}
+
+
+/* ============================================================
+   14. PANEL SKOR SUBSKALA
+   ============================================================ */
+
+body.hasil-body-override .hasil-subscale-panel {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 0 14px;
+    padding: 16px 18px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--hasil-border);
+    border-radius: 12px;
+}
+
+body.hasil-body-override .hasil-subscale-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 14px;
+
+    margin: 0 0 14px;
+}
+
+body.hasil-body-override .hasil-subscale-header h3 {
+    margin: 0 0 4px;
+
+    color: var(--hasil-navy);
+
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+body.hasil-body-override .hasil-subscale-header p {
+    margin: 0;
+
+    color: var(--hasil-muted);
+
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+body.hasil-body-override .hasil-subscale-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    min-height: 26px;
+    padding: 5px 11px;
+
+    background: #EAF4FF;
+
+    border: 1px solid #D6E8F9;
+    border-radius: 999px;
+
+    color: var(--hasil-primary);
+
+    font-size: 10px;
+    font-weight: 800;
+}
+
+
+/* ============================================================
+   15. DAFTAR SUBSKALA
+   ============================================================ */
+
+body.hasil-body-override .hasil-subscale-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 13px;
+}
+
+body.hasil-body-override .hasil-subscale-item {
+    width: 100%;
+    min-width: 0;
+}
+
+body.hasil-body-override .hasil-subscale-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 7px;
+}
+
+body.hasil-body-override .hasil-subscale-name {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+    min-width: 0;
+}
+
+body.hasil-body-override
+.hasil-subscale-name strong {
+    color: var(--hasil-dark);
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+body.hasil-body-override .hasil-subscale-dot {
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+}
+
+body.hasil-body-override .hasil-subscale-result {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+}
+
+body.hasil-body-override .hasil-subscale-score {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: flex-end;
+
+    gap: 4px;
+    min-width: 56px;
+}
+
+body.hasil-body-override
+.hasil-subscale-score strong {
+    color: var(--hasil-navy);
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+body.hasil-body-override
+.hasil-subscale-score small {
+    color: var(--hasil-muted);
+
+    font-size: 11px;
+}
+
+
+/* ============================================================
+   16. WARNA GRAFIK BERDASARKAN SUBSKALA
+   ============================================================ */
+
+/* DEPRESI */
+
+body.hasil-body-override .hasil-subscale-depresi {
+    --subscale-color: #A9D9B0;
+}
+
+/* KECEMASAN */
+
+body.hasil-body-override .hasil-subscale-kecemasan {
+    --subscale-color: #F3D98C;
+}
+
+/* STRES */
+
+body.hasil-body-override .hasil-subscale-stres {
+    --subscale-color: #0067C1;
+}
+
+body.hasil-body-override .hasil-subscale-dot {
+    background: var(--subscale-color);
+}
+
+
+/* ============================================================
+   17. GRAFIK BATANG
+   ============================================================ */
+
+body.hasil-body-override .hasil-progress-track {
+    width: 100%;
+    height: 10px;
+
+    overflow: hidden;
+
+    background: #E7F0F9;
+
+    border-radius: 999px;
+}
+
+body.hasil-body-override .hasil-progress-fill {
+    width: 0;
+    height: 100%;
+
+    background: var(--subscale-color);
+
+    border-radius: inherit;
+
+    transition: width 0.45s ease;
+}
+
+/*
+   Lebar batang diisi oleh hasil-dass.js
+   berdasarkan atribut data-percent.
+*/
+
+
+/* ============================================================
+   18. KETERANGAN GRAFIK
+   ============================================================ */
+
+body.hasil-body-override .hasil-subscale-note {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 9px;
+
+    margin-top: 14px;
+    padding: 10px 12px;
+
+    background: #F2F8FF;
+
+    border: 1px solid #DFEAFA;
+    border-radius: 9px;
+}
+
+body.hasil-body-override .hasil-note-icon,
+body.hasil-body-override .hasil-disclaimer-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 19px;
+    height: 19px;
+
+    background: #DCEcff;
+
+    border-radius: 50%;
+
+    color: var(--hasil-primary);
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+body.hasil-body-override .hasil-subscale-note p {
+    margin: 0;
+
+    color: #55708A;
+
+    font-size: 10px;
+    line-height: 1.55;
+}
+
+
+/* ============================================================
+   19. REKOMENDASI TINDAK LANJUT
+   ============================================================ */
+
+body.hasil-body-override .hasil-recommendation {
+    width: 100%;
+
+    margin: 0 0 13px;
+    padding: 14px 16px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--hasil-border);
+    border-radius: 12px;
+}
+
+body.hasil-body-override .hasil-rec-title {
+    margin: 0 0 4px;
+
+    color: var(--hasil-navy);
+
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+body.hasil-body-override .hasil-rec-intro {
+    margin: 0;
+
+    color: var(--hasil-muted);
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+body.hasil-body-override .hasil-rec-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+    margin-top: 11px;
+}
+
+body.hasil-body-override .hasil-rec-item {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    min-width: 0;
+    min-height: 57px;
+
+    padding: 11px 12px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--hasil-border);
+    border-radius: 10px;
+
+    color: #526C84;
+
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+body.hasil-body-override .hasil-check-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 22px;
+    height: 22px;
+
+    background: #E7F3FF;
+
+    border-radius: 50%;
+
+    color: var(--hasil-primary);
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+/* ============================================================
+   20. INFORMASI PENTING
+   ============================================================ */
+
+body.hasil-body-override .hasil-disclaimer {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    margin: 0 0 12px;
+    padding: 11px 13px;
+
+    background: #EDF6FF;
+
+    border: 1px solid #D8E8F8;
+    border-radius: 10px;
+}
+
+body.hasil-body-override .hasil-disclaimer p {
+    margin: 0;
+
+    color: #526E88;
+
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+body.hasil-body-override .hasil-disclaimer strong {
+    color: var(--hasil-navy);
+    font-weight: 800;
+}
+
+
+/* ============================================================
+   21. AREA TOMBOL AKSI
+   ============================================================ */
+
+body.hasil-body-override .hasil-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin: 0;
+    padding-top: 14px;
+
+    border-top: 1px solid #E1EAF4;
+}
+
+body.hasil-body-override .hasil-actions-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* ============================================================
+   22. TOMBOL UNDUH HASIL
+   ============================================================ */
+
+body.hasil-body-override .hasil-download-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 39px;
+    padding: 9px 16px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--hasil-primary);
+    border-radius: 9px;
+
+    color: var(--hasil-primary);
+
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+body.hasil-body-override
+.hasil-download-button:hover:not(:disabled) {
+    background: #EDF6FF;
+
+    border-color: var(--hasil-primary-dark);
+
+    color: var(--hasil-primary-dark);
+}
+
+body.hasil-body-override
+.hasil-download-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+body.hasil-body-override .hasil-download-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ============================================================
+   23. TOMBOL PEMERIKSAAN BARU DAN TRACKING
+   ============================================================ */
+
+body.hasil-body-override .hasil-btn-custom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 39px;
+    padding: 9px 16px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    white-space: nowrap;
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+/* Outline */
+
+body.hasil-body-override .hasil-btn-outline {
+    background: #FFFFFF;
+
+    border-color: var(--hasil-primary);
+    color: var(--hasil-primary);
+}
+
+body.hasil-body-override .hasil-btn-outline:hover {
+    background: #EDF6FF;
+
+    border-color: var(--hasil-primary-dark);
+
+    color: var(--hasil-primary-dark);
+    text-decoration: none;
+}
+
+/* Primary */
+
+body.hasil-body-override .hasil-btn-primary {
+    background: var(--hasil-primary);
+
+    border-color: var(--hasil-primary);
+    color: #FFFFFF;
+}
+
+body.hasil-body-override .hasil-btn-primary:hover {
+    background: var(--hasil-primary-dark);
+
+    border-color: var(--hasil-primary-dark);
+
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+
+/* ============================================================
+   24. AKSESIBILITAS
+   ============================================================ */
+
+body.hasil-body-override
+.hasil-download-button:focus-visible,
+body.hasil-body-override
+.hasil-btn-custom:focus-visible,
+body.hasil-body-override
+.navbar-campuscare .btn-auth:focus-visible,
+body.hasil-body-override
+.cc-navbar-logout:focus-visible {
+    outline: 3px solid rgba(0, 103, 193, 0.3);
+    outline-offset: 3px;
+}
+
+body.hasil-body-override
+.hasil-download-button:active:not(:disabled),
+body.hasil-body-override
+.hasil-btn-custom:active {
+    transform: translateY(1px);
+}
+
+
+/* ============================================================
+   25. ERROR UNDUH PDF
+   ============================================================ */
+
+body.hasil-body-override .hasil-download-error {
+    margin: 10px 0 0;
+    padding: 9px 12px;
+
+    background: #FFF3F4;
+
+    border: 1px solid #F1D1D5;
+    border-radius: 8px;
+
+    color: #AC3442;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+body.hasil-body-override
+.hasil-download-error[hidden] {
+    display: none !important;
+}
+
+
+/* ============================================================
+   26. TOAST BERHASIL
+   ============================================================ */
+
+body.hasil-body-override .hasil-success-message,
+body.hasil-body-override .hasil-toast {
+    position: fixed;
+
+    top: 88px;
+    right: 24px;
+    z-index: 1200;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    width: max-content;
+
+    max-width:
+        min(390px, calc(100vw - 32px));
+
+    margin: 0;
+    padding: 12px 15px;
+
+    background: #FFFFFF;
+
+    border: 1px solid #CCE5D8;
+    border-left: 4px solid #279260;
+    border-radius: 11px;
+
+    color: #235B40;
+
+    box-shadow:
+        0 12px 35px rgba(0, 49, 91, 0.14);
+
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        visibility 0.3s ease;
+}
+
+body.hasil-body-override .hasil-toast-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 27px;
+    height: 27px;
+
+    background: #E4F5EB;
+
+    border-radius: 50%;
+
+    color: #238455;
+
+    font-size: 15px;
+    font-weight: 800;
+}
+
+body.hasil-body-override .hasil-success-message p,
+body.hasil-body-override .hasil-toast p {
+    margin: 0;
+
+    color: #235B40;
+
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+body.hasil-body-override .hasil-toast.is-hiding {
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(-12px);
+
+    pointer-events: none;
+}
+
+
+/* ============================================================
+   27. LAPTOP DENGAN TINGGI LAYAR TERBATAS
+   ============================================================ */
+
+@media (min-width: 1024px) and (max-height: 850px) {
+
+    body.hasil-body-override .hasil-banner {
+        min-height: 106px;
+
+        margin-top: 10px;
+        margin-bottom: 10px;
+
+        padding: 15px 24px;
+    }
+
+    body.hasil-body-override .hasil-banner h1 {
+        font-size: 25px;
+    }
+
+    body.hasil-body-override .hasil-card-main {
+        padding: 15px 20px;
+    }
+
+    body.hasil-body-override .hasil-card-header {
+        margin-bottom: 10px;
+    }
+
+    body.hasil-body-override .hasil-card-header h2 {
+        font-size: 18px;
+    }
+
+    body.hasil-body-override .hasil-meta {
+        margin-top: 6px;
+    }
+
+    body.hasil-body-override .hasil-stats-grid {
+        gap: 8px 12px;
+        margin-bottom: 10px;
+    }
+
+    body.hasil-body-override .hasil-stat-box {
+        min-height: 57px;
+        padding: 8px 12px;
+    }
+
+    body.hasil-body-override .hasil-stat-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    body.hasil-body-override .hasil-stat-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    body.hasil-body-override .hasil-stat-value {
+        font-size: 20px;
+    }
+
+    body.hasil-body-override .hasil-subscale-panel {
+        margin-bottom: 10px;
+        padding: 11px 14px;
+    }
+
+    body.hasil-body-override .hasil-subscale-header {
+        margin-bottom: 9px;
+    }
+
+    body.hasil-body-override .hasil-subscale-list {
+        gap: 8px;
+    }
+
+    body.hasil-body-override .hasil-subscale-top {
+        margin-bottom: 4px;
+    }
+
+    body.hasil-body-override .hasil-subscale-note {
+        margin-top: 9px;
+        padding: 7px 10px;
+    }
+
+    body.hasil-body-override .hasil-recommendation {
+        margin-bottom: 9px;
+        padding: 10px 12px;
+    }
+
+    body.hasil-body-override .hasil-rec-grid {
+        gap: 8px;
+        margin-top: 7px;
+    }
+
+    body.hasil-body-override .hasil-rec-item {
+        min-height: 48px;
+        padding: 8px 10px;
+    }
+
+    body.hasil-body-override .hasil-disclaimer {
+        margin-bottom: 9px;
+        padding: 8px 11px;
+    }
+
+    body.hasil-body-override .hasil-actions {
+        padding-top: 9px;
+    }
+
+}
+
+
+/* ============================================================
+   28. RESPONSIVE TABLET
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+    body.hasil-body-override
+    .navbar-campuscare .navbar-container,
+    body.hasil-body-override
+    .cc-navbar .cc-navbar-container {
+        width: calc(100% - 36px);
+    }
+
+    body.hasil-body-override .hasil-page-container {
+        width: calc(100% - 36px);
+    }
+
+    body.hasil-body-override .hasil-banner {
+        padding: 19px 23px;
+    }
+
+    body.hasil-body-override .hasil-card-main {
+        padding: 18px;
+    }
+
+    body.hasil-body-override .hasil-stats-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    body.hasil-body-override .hasil-rec-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    body.hasil-body-override
+    .hasil-rec-item:last-child {
+        grid-column: 1 / -1;
+    }
+
+    body.hasil-body-override
+    .navbar-campuscare .navbar-menu {
+        gap: 14px;
+    }
+
+}
+
+
+/* ============================================================
+   29. RESPONSIVE SMARTPHONE
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    /* Navbar */
+
+    body.hasil-body-override
+    .navbar-campuscare .navbar-container,
+    body.hasil-body-override
+    .cc-navbar .cc-navbar-container {
+        width: calc(100% - 24px);
+        min-height: 60px;
+    }
+
+    body.hasil-body-override
+    .navbar-campuscare .navbar-menu {
+        gap: 10px;
+    }
+
+    body.hasil-body-override
+    .navbar-campuscare .btn-auth,
+    body.hasil-body-override
+    .cc-navbar-logout {
+        min-width: 90px;
+
+        height: 38px;
+        min-height: 38px;
+        max-height: 38px;
+
+        padding: 0 15px;
+
+        gap: 7px;
+
+        border-radius: 999px;
+
+        font-size: 11px;
+    }
+
+    /* Container */
+
+    body.hasil-body-override .hasil-page-container {
+        width: calc(100% - 24px);
+        padding-bottom: 28px;
+    }
+
+    /* Banner */
+
+    body.hasil-body-override .hasil-banner {
+        min-height: 118px;
+
+        margin: 12px 0;
+        padding: 18px;
+
+        border-radius: 13px;
+    }
+
+    body.hasil-body-override
+    .hasil-banner .hasil-eyebrow {
+        font-size: 9px;
+    }
+
+    body.hasil-body-override .hasil-banner h1 {
+        font-size: 22px;
+    }
+
+    body.hasil-body-override .hasil-banner p {
+        font-size: 11px;
+    }
+
+    /* Card utama */
+
+    body.hasil-body-override .hasil-card-main {
+        padding: 16px 13px;
+        border-radius: 13px;
+    }
+
+    body.hasil-body-override .hasil-card-header {
+        margin-bottom: 14px;
+    }
+
+    body.hasil-body-override
+    .hasil-card-header h2 {
+        font-size: 18px;
+    }
+
+    body.hasil-body-override .hasil-meta {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 3px;
+    }
+
+    /* Card ringkasan */
+
+    body.hasil-body-override .hasil-stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 9px;
+        margin-bottom: 13px;
+    }
+
+    body.hasil-body-override .hasil-stat-box {
+        min-height: 61px;
+        padding: 10px 12px;
+    }
+
+    body.hasil-body-override .hasil-stat-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    body.hasil-body-override .hasil-stat-value {
+        font-size: 21px;
+    }
+
+    /* Subskala */
+
+    body.hasil-body-override .hasil-subscale-panel {
+        padding: 13px 12px;
+    }
+
+    body.hasil-body-override .hasil-subscale-header {
+        gap: 9px;
+        margin-bottom: 12px;
+    }
+
+    body.hasil-body-override
+    .hasil-subscale-header h3 {
+        font-size: 14px;
+    }
+
+    body.hasil-body-override
+    .hasil-subscale-header p {
+        font-size: 10px;
+    }
+
+    body.hasil-body-override .hasil-subscale-label {
+        display: none;
+    }
+
+    body.hasil-body-override .hasil-subscale-list {
+        gap: 14px;
+    }
+
+    body.hasil-body-override .hasil-subscale-result {
+        gap: 7px;
+
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    body.hasil-body-override
+    .hasil-subscale-name strong {
+        font-size: 11px;
+    }
+
+    /* Rekomendasi */
+
+    body.hasil-body-override .hasil-recommendation {
+        padding: 13px 12px;
+    }
+
+    body.hasil-body-override .hasil-rec-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 9px;
+    }
+
+    body.hasil-body-override
+    .hasil-rec-item:last-child {
+        grid-column: auto;
+    }
+
+    /* Informasi */
+
+    body.hasil-body-override .hasil-disclaimer {
+        padding: 11px;
+    }
+
+    /* Tombol bawah */
+
+    body.hasil-body-override .hasil-actions,
+    body.hasil-body-override .hasil-actions-right {
+        flex-direction: column;
+        align-items: stretch;
+
+        width: 100%;
+    }
+
+    body.hasil-body-override .hasil-download-button,
+    body.hasil-body-override .hasil-btn-custom {
+        width: 100%;
+        min-height: 42px;
+    }
+
+    /* Toast */
+
+    body.hasil-body-override .hasil-toast,
+    body.hasil-body-override .hasil-success-message {
+        top: 12px;
+        right: 12px;
+        left: 12px;
+
+        width: auto;
+        max-width: none;
+    }
+
+}
+
+
+/* ============================================================
+   30. RESPONSIVE SMARTPHONE KECIL
+   ============================================================ */
+
+@media (max-width: 380px) {
+
+    body.hasil-body-override .hasil-page-container {
+        width: calc(100% - 16px);
+    }
+
+    body.hasil-body-override .hasil-banner {
+        padding: 15px;
+    }
+
+    body.hasil-body-override .hasil-banner h1 {
+        font-size: 20px;
+    }
+
+    body.hasil-body-override .hasil-card-main {
+        padding: 14px 10px;
+    }
+
+    body.hasil-body-override .hasil-stat-box {
+        gap: 10px;
+        padding: 9px 10px;
+    }
+
+    body.hasil-body-override .hasil-category-badge {
+        padding: 4px 8px;
+        font-size: 9px;
+    }
+
+    body.hasil-body-override .hasil-subscale-result {
+        gap: 5px;
+    }
+
+}
+
+
+/* ============================================================
+   31. REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body.hasil-body-override .hasil-stat-box,
+    body.hasil-body-override .hasil-progress-fill,
+    body.hasil-body-override .hasil-download-button,
+    body.hasil-body-override .hasil-btn-custom,
+    body.hasil-body-override .hasil-toast {
+        transition: none;
+    }
+
+    body.hasil-body-override
+    .hasil-btn-custom:active,
+    body.hasil-body-override
+    .hasil-download-button:active {
+        transform: none;
+    }
+
+}

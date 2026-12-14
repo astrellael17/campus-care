@@ -1,0 +1,3333 @@
+/* =========================================================
+   CAMPUSCARE - DETAIL PENGADUAN
+   DIVISI PENANGANAN
+   ========================================================= */
+
+/* =========================================================
+   1. DESIGN TOKENS DAN CONTAINER
+   ========================================================= */
+
+.ccd-page {
+    --ccd-dominant: #E8F3FF;
+    --ccd-secondary: #CFE2F7;
+    --ccd-accent: #0067C1;
+    --ccd-accent-hover: #0055A3;
+    --ccd-primary: #0067C1;
+    --ccd-primary-dark: #00315B;
+    --ccd-text: #08183F;
+    --ccd-text-secondary: #334B6B;
+    --ccd-muted: #617894;
+    --ccd-white: #FFFFFF;
+    --ccd-surface: #FFFFFF;
+    --ccd-border: #CFE2F7;
+    --ccd-input-border: #C7DBF2;
+    --ccd-whatsapp: #4ADD82;
+    --ccd-whatsapp-hover: #38CC71;
+    --ccd-whatsapp-text: #173B28;
+    --ccd-success: #20643C;
+    --ccd-success-bg: #E3F5E8;
+    --ccd-danger: #B42341;
+    --ccd-danger-bg: #FFF0F3;
+    --ccd-disabled-bg: #E9EFF6;
+    --ccd-disabled-text: #8092A7;
+    --ccd-radius: 14px;
+    --ccd-transition: 0.2s ease;
+    container: ccd-detail / inline-size;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0 0 26px;
+    background: transparent;
+    color: var(--ccd-text);
+}
+
+.ccd-page,
+.ccd-page *,
+.ccd-page *::before,
+.ccd-page *::after {
+    box-sizing: border-box;
+}
+
+.ccd-page [hidden] {
+    display: none !important;
+}
+
+.ccd-page button,
+.ccd-page input,
+.ccd-page select,
+.ccd-page textarea {
+    font-family: inherit;
+}
+
+.ccd-page a {
+    text-decoration: none;
+}
+
+/* =========================================================
+   2. DASHBOARD MAIN
+   ========================================================= */
+
+body.role-divisi-penanganan
+.dashboard-main:has(#detailPengaduanPage) {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    margin-top: 0;
+    padding: 0 16px 24px;
+    background: #FFFFFF;
+    border: none;
+    box-shadow: none;
+}
+
+/* =========================================================
+   3. HEADER DAN BREADCRUMB
+   ========================================================= */
+
+.ccd-page .ccd-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 16px;
+    padding: 20px 23px;
+    border: none;
+    border-radius: var(--ccd-radius);
+    background: linear-gradient(90deg, #0067C1 0%, #00315B 100%);
+    color: #FFFFFF;
+    box-shadow: none;
+}
+
+.ccd-page .ccd-heading::before,
+.ccd-page .ccd-heading::after {
+    display: none;
+    content: none;
+}
+
+.ccd-heading > div {
+    min-width: 0;
+}
+
+.ccd-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: var(--ccd-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ccd-breadcrumb a {
+    color: var(--ccd-primary-dark);
+    font-weight: 700;
+}
+
+.ccd-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.ccd-heading h1 {
+    margin: 0 0 6px;
+    color: var(--ccd-text);
+    font-size: clamp(24px, 2.1vw, 28px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.6px;
+}
+
+.ccd-heading p {
+    margin: 0;
+    color: var(--ccd-text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.ccd-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 7px;
+    min-height: 38px;
+    padding: 10px 15px;
+    border: 1px solid var(--ccd-border);
+    border-radius: 9px;
+    background: var(--ccd-white);
+    color: var(--ccd-text);
+    font-size: 13px;
+    font-weight: 700;
+    transition:
+        background var(--ccd-transition),
+        border-color var(--ccd-transition);
+}
+
+.ccd-back:hover {
+    background: var(--ccd-accent);
+    border-color: var(--ccd-accent);
+    color: var(--ccd-text);
+}
+
+/* =========================================================
+   4. PAGINATION PAGE DAN LAYOUT HALAMAN PERTAMA
+   ========================================================= */
+
+.ccd-pagination-page {
+    width: 100%;
+    min-width: 0;
+}
+
+.ccd-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+}
+
+.ccd-grid-page-one {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.04fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+}
+
+.ccd-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.ccd-column > .ccd-card {
+    width: 100%;
+    height: auto;
+    flex: 0 0 auto;
+}
+
+.ccd-grid-page-one > .ccd-column-history {
+    align-self: stretch;
+}
+
+.ccd-grid-page-one .ccd-column-history > .ccd-card {
+    flex: 1 0 auto;
+    height: auto;
+}
+
+/* =========================================================
+   5. CARD DAN KOMPONEN UMUM
+   ========================================================= */
+
+.ccd-page .ccd-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 18px;
+    border: 1px solid var(--ccd-border);
+    border-radius: var(--ccd-radius);
+    background: var(--ccd-surface);
+    box-shadow: none;
+    overflow-wrap: anywhere;
+}
+
+.ccd-grid-page-one .ccd-card:not(.ccd-summary) {
+    padding: 12px 14px;
+}
+
+.ccd-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.ccd-card-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    margin: 0;
+    color: var(--ccd-text);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.ccd-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--ccd-secondary);
+    color: var(--ccd-primary-dark);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.ccd-icon svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+}
+
+.ccd-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: var(--ccd-dominant);
+    color: var(--ccd-primary-dark);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.ccd-page .ccd-pill-success {
+    background: var(--ccd-success-bg);
+    color: var(--ccd-success);
+}
+
+.ccd-small-label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--ccd-muted);
+    font-size: 13px;
+}
+
+.ccd-empty {
+    padding: 14px;
+    border: 1px dashed var(--ccd-border);
+    border-radius: 10px;
+    background: var(--ccd-surface);
+    color: var(--ccd-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.ccd-empty p {
+    margin: 8px 0 0;
+}
+
+.ccd-card-description {
+    margin: 0 0 12px;
+    color: var(--ccd-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   6. RINGKASAN NOMOR LAPORAN
+   ========================================================= */
+
+.ccd-page .ccd-summary {
+    padding: 0;
+    overflow: hidden;
+}
+
+.ccd-summary-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--ccd-secondary);
+}
+
+.ccd-summary-number {
+    flex: 1;
+    min-width: 0;
+}
+
+.ccd-summary-number strong {
+    display: block;
+    color: var(--ccd-text);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.ccd-summary-top .ccd-pill {
+    background: var(--ccd-white);
+    color: var(--ccd-primary-dark);
+}
+
+.ccd-summary-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px 16px;
+}
+
+.ccd-summary-meta > div {
+    min-width: 0;
+}
+
+.ccd-summary-meta strong {
+    display: block;
+    color: var(--ccd-text);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   7. IDENTITAS PELAPOR DAN TERLAPOR
+   ========================================================= */
+
+.ccd-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 15px;
+}
+
+.ccd-info-item {
+    min-width: 0;
+}
+
+.ccd-info-item span {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--ccd-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ccd-info-item strong {
+    display: block;
+    color: var(--ccd-text);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   8. KRONOLOGI DAN TEMPAT PELAPORAN
+   ========================================================= */
+
+.ccd-chronology {
+    padding: 8px 11px;
+    border: 1px solid var(--ccd-border);
+    border-radius: 10px;
+    background: var(--ccd-white);
+    color: var(--ccd-text-secondary);
+    font-size: 14px;
+    line-height: 1.75;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ccd-location {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.ccd-location span {
+    color: var(--ccd-muted);
+}
+
+.ccd-location strong {
+    color: var(--ccd-text);
+    font-weight: 700;
+}
+
+/* =========================================================
+   9. BUKTI PENGADUAN
+   ========================================================= */
+
+.ccd-evidence {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    margin-bottom: 6px;
+    padding: 8px;
+    border: 1px solid var(--ccd-border);
+    border-radius: 10px;
+    background: var(--ccd-white);
+}
+
+.ccd-file-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ccd-file-info strong {
+    display: block;
+    color: var(--ccd-text);
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.ccd-file-info small {
+    display: block;
+    margin-top: 5px;
+    color: var(--ccd-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ccd-file-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 6px;
+    max-width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--ccd-accent);
+    border-radius: 8px;
+    background: var(--ccd-accent);
+    color: var(--ccd-text);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background var(--ccd-transition);
+}
+
+.ccd-file-button:hover {
+    background: var(--ccd-accent-hover);
+    color: var(--ccd-text);
+}
+
+.ccd-evidence-note {
+    margin: 6px 0 0;
+    color: var(--ccd-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   10. FORM CONTROL
+   ========================================================= */
+
+.ccd-form-group {
+    min-width: 0;
+    margin-bottom: 12px;
+}
+
+.ccd-form-group label,
+.ccd-input-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--ccd-text);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.ccd-required {
+    color: var(--ccd-danger);
+}
+
+.ccd-page .ccd-control {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid var(--ccd-input-border);
+    border-radius: 9px;
+    background: var(--ccd-white);
+    color: var(--ccd-text);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.65;
+    outline: none;
+    transition:
+        border-color var(--ccd-transition),
+        box-shadow var(--ccd-transition);
+}
+
+.ccd-control::placeholder {
+    color: #8095AD;
+    opacity: 1;
+}
+
+.ccd-page select.ccd-control {
+    padding-right: 32px;
+    cursor: pointer;
+}
+
+.ccd-page textarea.ccd-control {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.ccd-page .ccd-control:focus {
+    border-color: var(--ccd-primary);
+    box-shadow: 0 0 0 3px var(--ccd-dominant);
+}
+
+.ccd-page .ccd-control:disabled {
+    opacity: 1;
+    background: var(--ccd-disabled-bg);
+    color: var(--ccd-disabled-text);
+    cursor: not-allowed;
+    -webkit-text-fill-color: var(--ccd-disabled-text);
+}
+
+.ccd-page .ccd-control[readonly] {
+    background: var(--ccd-surface);
+    color: var(--ccd-text-secondary);
+    cursor: default;
+}
+
+.ccd-page .ccd-control[readonly]:focus {
+    border-color: var(--ccd-primary);
+    box-shadow: 0 0 0 2px var(--ccd-dominant);
+}
+
+.ccd-help {
+    display: block;
+    margin: 8px 0 0;
+    color: var(--ccd-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.ccd-field-error {
+    display: block;
+    margin-top: 6px;
+    color: var(--ccd-danger);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.ccd-page .ccd-control.is-invalid,
+.ccd-page .ccd-control[aria-invalid="true"] {
+    border-color: var(--ccd-danger);
+    box-shadow: 0 0 0 2px rgba(180, 35, 65, 0.08);
+}
+
+/* =========================================================
+   11. KELOLA PENANGANAN DAN TRACKING
+   ========================================================= */
+
+.ccd-management .ccd-card-header,
+.ccd-management .ccd-form-group {
+    margin-bottom: 12px;
+}
+
+.ccd-grid-page-one .ccd-management textarea.ccd-control {
+    height: 80px;
+    min-height: 72px;
+}
+
+.ccd-stage-box {
+    margin-bottom: 12px;
+    padding: 10px 13px;
+    border: 1px solid var(--ccd-border);
+    border-radius: 11px;
+    background: var(--ccd-dominant);
+}
+
+.ccd-stage-box > strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--ccd-text);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.ccd-stage-list {
+    margin: 0;
+    padding-left: 23px;
+    list-style: decimal;
+}
+
+.ccd-stage-list li {
+    padding: 2px 0;
+    color: var(--ccd-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ccd-stage-list li.stage-complete {
+    color: var(--ccd-success);
+}
+
+.ccd-stage-list li.stage-active {
+    color: var(--ccd-primary-dark);
+    font-weight: 800;
+}
+
+.ccd-stage-list li span {
+    font-size: 12px;
+}
+
+/* =========================================================
+   12. TOMBOL UTAMA, EDIT, BATAL DAN SIMPAN
+   ========================================================= */
+
+.ccd-page .ccd-button-primary,
+.ccd-page .ccd-button-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 10px 13px;
+    border: 1px solid var(--ccd-accent);
+    border-radius: 9px;
+    background: var(--ccd-accent);
+    color: var(--ccd-text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    cursor: pointer;
+    transition:
+        background var(--ccd-transition),
+        border-color var(--ccd-transition),
+        transform var(--ccd-transition);
+}
+
+.ccd-page .ccd-management .ccd-button-primary:not(:disabled) {
+    color: #FFFFFF;
+}
+
+.ccd-page .ccd-button-primary:hover:not(:disabled) {
+    background: var(--ccd-accent-hover);
+    border-color: var(--ccd-accent-hover);
+}
+
+.ccd-page .ccd-button-outline {
+    flex-shrink: 0;
+    min-height: 36px;
+    padding: 8px 12px;
+    border-color: var(--ccd-border);
+    background: var(--ccd-secondary);
+    white-space: nowrap;
+}
+
+.ccd-page .ccd-button-outline:hover:not(:disabled) {
+    background: var(--ccd-dominant);
+    border-color: var(--ccd-accent);
+}
+
+.ccd-page .ccd-button-primary:disabled,
+.ccd-page .ccd-button-outline:disabled {
+    opacity: 1;
+    border-color: var(--ccd-disabled-bg);
+    background: var(--ccd-disabled-bg);
+    color: var(--ccd-disabled-text);
+    cursor: not-allowed;
+    transform: none;
+}
+
+.ccd-page .ccd-button-block {
+    display: flex;
+    width: 100%;
+}
+
+.ccd-button-primary:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.ccd-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    margin-top: auto;
+}
+
+.ccd-form-actions .ccd-note-save {
+    flex: 1;
+    min-width: 0;
+}
+
+.ccd-page .ccd-cancel-edit {
+    min-width: 76px;
+    min-height: 40px;
+    border-color: var(--ccd-input-border);
+    background: var(--ccd-white);
+    color: var(--ccd-muted);
+}
+
+.ccd-page .ccd-cancel-edit:hover:not(:disabled) {
+    background: var(--ccd-dominant);
+    color: var(--ccd-text);
+}
+
+.ccd-button-pdf {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.ccd-page button:focus-visible,
+.ccd-page a:focus-visible,
+.ccd-page input:focus-visible,
+.ccd-page textarea:focus-visible,
+.ccd-page select:focus-visible {
+    outline: 2px solid var(--ccd-primary);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   13. RIWAYAT PENANGANAN
+   ========================================================= */
+
+.ccd-timeline {
+    width: 100%;
+    min-width: 0;
+    padding: 1px 2px 0;
+}
+
+.ccd-timeline-item {
+    position: relative;
+    min-width: 0;
+    margin-left: 7px;
+    padding: 0 0 23px 23px;
+    border-left: 1px solid var(--ccd-border);
+}
+
+.ccd-timeline-item:last-child {
+    padding-bottom: 0;
+    border-left-color: transparent;
+}
+
+.ccd-timeline-dot {
+    position: absolute;
+    top: 3px;
+    left: -6px;
+    width: 11px;
+    height: 11px;
+    border: 1px solid var(--ccd-primary);
+    border-radius: 50%;
+    background: var(--ccd-accent);
+}
+
+.ccd-timeline-item strong {
+    display: block;
+    color: var(--ccd-text);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.ccd-timeline-date {
+    display: block;
+    margin-top: 5px;
+    color: var(--ccd-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ccd-timeline-item p {
+    margin: 7px 0 9px;
+    color: var(--ccd-text-secondary);
+    font-size: 13px;
+    line-height: 1.75;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.ccd-timeline-item small {
+    color: var(--ccd-muted);
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   14. HALAMAN KEDUA - LAYOUT
+   ========================================================= */
+
+.ccd-page-two-layout {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.ccd-page-two-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    gap: 14px;
+}
+
+/* Tiga card dengan warna border seragam */
+
+.ccd-page .ccd-page-two-grid > .ccd-note-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    padding: 16px;
+    border: 1px solid #CFE2F7;
+    border-radius: var(--ccd-radius);
+    background: #FFFFFF;
+    box-shadow: none;
+}
+
+/* =========================================================
+   15. PANEL WHATSAPP HORIZONTAL
+   ========================================================= */
+
+.ccd-page .ccd-coordination-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-bottom: 16px;
+    padding: 15px 20px;
+    border: 1px solid #B9E8CA;
+    border-radius: 14px;
+    background: #F5FCF8;
+    box-shadow: none;
+}
+
+.ccd-coordination-main {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 16px;
+    min-width: 0;
+}
+
+.ccd-coordination-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    border-radius: 13px;
+    background: #E4F8EB;
+    color: #079B43;
+}
+
+.ccd-coordination-logo svg {
+    display: block;
+    width: 37px;
+    height: 37px;
+}
+
+.ccd-coordination-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.ccd-coordination-text h2 {
+    margin: 0 0 5px;
+    color: var(--ccd-text);
+    font-size: clamp(15px, 1.3vw, 18px);
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.ccd-coordination-text p {
+    margin: 0;
+    color: var(--ccd-text-secondary);
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.ccd-coordination-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex: 0 0 224px;
+    width: 224px;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.ccd-page .ccd-whatsapp-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid var(--ccd-whatsapp);
+    border-radius: 10px;
+    background: var(--ccd-whatsapp);
+    color: var(--ccd-whatsapp-text);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.4;
+    text-align: center;
+    white-space: nowrap;
+    transition:
+        background var(--ccd-transition),
+        border-color var(--ccd-transition);
+}
+
+.ccd-page .ccd-whatsapp-button:hover:not(.is-disabled) {
+    background: var(--ccd-whatsapp-hover);
+    border-color: var(--ccd-whatsapp-hover);
+    color: var(--ccd-whatsapp-text);
+}
+
+.ccd-whatsapp-button svg {
+    flex-shrink: 0;
+    width: 19px;
+    height: 19px;
+}
+
+.ccd-page .ccd-whatsapp-button.is-disabled {
+    border-color: #E3E7E4;
+    background: #EDF0EE;
+    color: #68766D;
+    cursor: not-allowed;
+}
+
+.ccd-whatsapp-help {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+    margin-top: 6px;
+    color: var(--ccd-muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   16. HEADER TIGA CARD CATATAN
+   ========================================================= */
+
+.ccd-note-header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    min-width: 0;
+    margin-bottom: 12px;
+}
+
+.ccd-note-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+}
+
+.ccd-note-heading-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.ccd-note-header h2 {
+    margin: 0;
+    color: var(--ccd-text);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.ccd-note-status {
+    margin-top: 5px;
+}
+
+.ccd-note-status .ccd-pill {
+    padding: 4px 9px;
+    font-size: 10px;
+}
+
+.ccd-note-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.ccd-page .ccd-note-actions .ccd-button-primary,
+.ccd-page .ccd-note-actions .ccd-button-outline {
+    min-height: 32px;
+    padding: 6px 9px;
+    font-size: 10px;
+}
+
+.ccd-note-card .ccd-card-description {
+    margin: 0 0 12px;
+}
+
+/* =========================================================
+   17. FORM WAWANCARA DAN INVESTIGASI
+   ========================================================= */
+
+.ccd-note-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
+
+.ccd-note-card .ccd-form-group {
+    margin-bottom: 0;
+}
+
+.ccd-note-field {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    min-width: 0;
+}
+
+.ccd-page .ccd-note-textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 80px;
+    padding: 12px 13px;
+    border: 1px solid var(--ccd-input-border);
+    border-radius: 9px;
+    background: var(--ccd-white);
+    color: var(--ccd-text);
+    font: inherit;
+    font-size: 11px;
+    line-height: 1.65;
+    resize: vertical;
+    outline: none;
+    transition:
+        border-color var(--ccd-transition),
+        box-shadow var(--ccd-transition);
+}
+
+.ccd-page-two-grid .ccd-note-field > textarea.ccd-note-textarea {
+    flex: 0 0 auto;
+    height: 140px;
+    min-height: 130px;
+}
+
+.ccd-note-textarea::placeholder {
+    color: #8095AD;
+    opacity: 1;
+}
+
+.ccd-page .ccd-note-textarea:focus {
+    border-color: var(--ccd-primary);
+    box-shadow: 0 0 0 3px var(--ccd-dominant);
+}
+
+.ccd-page .ccd-note-textarea[readonly] {
+    background: var(--ccd-white);
+    color: var(--ccd-text-secondary);
+    border-color: var(--ccd-border);
+    cursor: default;
+}
+
+.ccd-page .ccd-note-save {
+    width: 100%;
+    min-height: 40px;
+    padding: 10px 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.ccd-page .ccd-note-save:disabled {
+    background: var(--ccd-disabled-bg);
+    border-color: var(--ccd-disabled-bg);
+    color: var(--ccd-disabled-text);
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   18. METADATA PENCATATAN
+   ========================================================= */
+
+.ccd-note-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    gap: 5px 9px;
+    min-width: 0;
+    min-height: 32px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #CFE2F7;
+    color: var(--ccd-muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.ccd-note-meta > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ccd-meta-time {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-width: 0;
+}
+
+.ccd-meta-time > span {
+    color: var(--ccd-primary);
+    font-size: 13px;
+}
+
+.ccd-meta-time strong {
+    color: var(--ccd-text-secondary);
+    font-weight: 700;
+}
+
+.ccd-meta-divider {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1px;
+    height: 12px;
+    background: var(--ccd-border);
+}
+
+/* =========================================================
+   19. FORM REKOMENDASI AKHIR
+   ========================================================= */
+
+.ccd-recommendation-card {
+    min-width: 0;
+}
+
+.ccd-recommendation-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 10px;
+}
+
+.ccd-recommendation-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.ccd-recommendation-field {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+}
+
+.ccd-recommendation-text-field,
+.ccd-document-field {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+}
+
+.ccd-recommendation-field > .ccd-input-label {
+    margin: 0;
+    padding: 0;
+    color: var(--ccd-text);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.ccd-field-content {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.ccd-page .ccd-recommendation-field .ccd-control {
+    width: 100%;
+    min-width: 0;
+    min-height: 32px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+.ccd-page .ccd-recommendation-field select.ccd-control {
+    padding-right: 30px;
+}
+
+.ccd-recommendation-field .ccd-help {
+    margin-top: 5px;
+    font-size: 10px;
+}
+
+.ccd-page .ccd-recommendation-text-field .ccd-note-textarea {
+    min-height: 60px;
+    padding: 8px 10px;
+    height: 68px;
+}
+
+.ccd-optional-label {
+    display: inline;
+    margin-left: 4px;
+    color: var(--ccd-muted);
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.ccd-recommendation-card .ccd-form-actions {
+    padding-top: 2px;
+}
+
+/* =========================================================
+   20. UPLOAD DOKUMEN PENDUKUNG
+   ========================================================= */
+
+.ccd-upload-wrapper {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.ccd-upload-zone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    padding: 8px 10px;
+    border: 1px dashed var(--ccd-primary);
+    border-radius: 9px;
+    background: var(--ccd-dominant);
+    color: var(--ccd-primary-dark);
+    text-align: left;
+    cursor: pointer;
+    transition:
+        background var(--ccd-transition),
+        border-color var(--ccd-transition);
+}
+
+.ccd-upload-zone > svg {
+    display: block;
+    flex-shrink: 0;
+    width: 23px;
+    height: 27px;
+}
+
+.ccd-upload-zone > span {
+    min-width: 0;
+}
+
+.ccd-upload-zone strong {
+    display: block;
+    color: var(--ccd-primary-dark);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.ccd-upload-zone small {
+    display: block;
+    margin-top: 3px;
+    color: var(--ccd-muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.ccd-upload-zone:hover,
+.ccd-upload-zone.is-dragover {
+    background: var(--ccd-secondary);
+    border-color: var(--ccd-primary-dark);
+}
+
+.ccd-upload-wrapper:focus-within .ccd-upload-zone {
+    outline: 2px solid var(--ccd-primary);
+    outline-offset: 2px;
+}
+
+/* File input tetap dapat digunakan keyboard */
+
+.ccd-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* =========================================================
+   21. DOKUMEN TERSIMPAN DAN PREVIEW
+   ========================================================= */
+
+.ccd-document-existing,
+.ccd-document-preview {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 9px 10px;
+    border: 1px solid var(--ccd-border);
+    border-radius: 8px;
+    background: var(--ccd-white);
+}
+
+.ccd-document-existing {
+    margin-bottom: 8px;
+}
+
+.ccd-document-preview {
+    margin-top: 8px;
+    border-color: #C8E7D1;
+    background: #F3FCF6;
+}
+
+.ccd-document-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 29px;
+    height: 32px;
+    border-radius: 6px;
+    background: var(--ccd-secondary);
+    color: var(--ccd-primary-dark);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.ccd-document-preview .ccd-document-icon {
+    background: var(--ccd-success-bg);
+    color: var(--ccd-success);
+}
+
+.ccd-document-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ccd-document-info strong {
+    display: block;
+    color: var(--ccd-text);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.ccd-document-info small {
+    display: block;
+    margin-top: 4px;
+    color: var(--ccd-muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   22. TOMBOL DOKUMEN
+   ========================================================= */
+
+.ccd-document-download,
+.ccd-document-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid var(--ccd-border);
+    border-radius: 6px;
+    background: var(--ccd-white);
+    color: var(--ccd-primary-dark);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        background var(--ccd-transition),
+        border-color var(--ccd-transition);
+}
+
+.ccd-document-download {
+    background: var(--ccd-accent);
+    border-color: var(--ccd-accent);
+    color: var(--ccd-text);
+}
+
+.ccd-document-download:hover {
+    background: var(--ccd-accent-hover);
+    border-color: var(--ccd-accent-hover);
+    color: var(--ccd-text);
+}
+
+.ccd-document-remove {
+    color: var(--ccd-danger);
+}
+
+.ccd-document-remove:hover:not(:disabled) {
+    background: var(--ccd-danger-bg);
+    border-color: var(--ccd-danger);
+}
+
+.ccd-document-remove:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.ccd-document-remove svg {
+    display: block;
+    width: 15px;
+    height: 15px;
+}
+
+.ccd-document-empty {
+    padding: 11px 12px;
+    border: 1px dashed var(--ccd-border);
+    border-radius: 8px;
+    background: var(--ccd-white);
+    color: var(--ccd-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.ccd-document-removal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 10px 11px;
+    border: 1px solid #F0CAD4;
+    border-radius: 8px;
+    background: var(--ccd-danger-bg);
+    color: var(--ccd-danger);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.ccd-document-removal > span {
+    flex: 1;
+    min-width: 0;
+}
+
+.ccd-page .ccd-document-removal .ccd-button-outline {
+    min-height: 28px;
+    padding: 5px 9px;
+    background: var(--ccd-white);
+    font-size: 10px;
+}
+
+/* =========================================================
+   23. STATUS LOADING
+   ========================================================= */
+
+.ccd-page form[aria-busy="true"] {
+    cursor: progress;
+}
+
+.ccd-page form[aria-busy="true"] button[type="submit"] {
+    opacity: 0.7;
+    cursor: progress;
+}
+
+.ccd-button-primary.is-loading {
+    cursor: progress;
+}
+
+.ccd-button-primary.is-loading::before {
+    content: "";
+    display: inline-block;
+    flex-shrink: 0;
+    width: 13px;
+    height: 13px;
+    border: 2px solid rgba(33, 24, 32, 0.25);
+    border-top-color: var(--ccd-text);
+    border-radius: 50%;
+    animation: ccd-spin 0.7s linear infinite;
+}
+
+@keyframes ccd-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   24. NOTIFIKASI
+   ========================================================= */
+
+.ccd-alert {
+    margin-bottom: 16px;
+    padding: 14px 17px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.ccd-alert-success {
+    border: 1px solid #C8E7D1;
+    background: var(--ccd-success-bg);
+    color: var(--ccd-success);
+}
+
+.ccd-alert-error {
+    border: 1px solid #F0CAD4;
+    background: var(--ccd-danger-bg);
+    color: var(--ccd-danger);
+}
+
+.ccd-alert-error ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    list-style: disc;
+}
+
+/* =========================================================
+   25. TOAST NOTIFIKASI
+   ========================================================= */
+
+.ccd-toast-container {
+    position: fixed;
+    top: var(--ccd-toast-top, 92px);
+    right: var(--ccd-toast-right, 22px);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(390px, calc(100vw - 32px));
+    max-width: calc(100vw - var(--ccd-toast-right, 22px) - 12px);
+    max-height: calc(100vh - var(--ccd-toast-top, 92px) - 12px);
+    max-height: calc(100dvh - var(--ccd-toast-top, 92px) - 12px);
+    pointer-events: none;
+}
+
+.ccd-toast-container,
+.ccd-toast-container * {
+    box-sizing: border-box;
+}
+
+.ccd-toast {
+    --ccd-toast-color: #26794E;
+    --ccd-toast-border: #C6E5CD;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    flex-shrink: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--ccd-toast-border);
+    border-left: 4px solid var(--ccd-toast-color);
+    border-radius: 13px;
+    background: #FFFFFF;
+    color: #08183F;
+    box-shadow: 0 20px 60px rgba(0, 49, 91, .18);
+    font-size: 13px;
+    font-weight: 600;
+    pointer-events: auto;
+    animation: ccd-toast-enter .20s ease both;
+    transition: opacity .25s ease, transform .25s ease;
+}
+
+.ccd-toast-info {
+    --ccd-toast-color: #2563A5;
+    --ccd-toast-border: #C6DFF5;
+}
+
+.ccd-toast-error {
+    --ccd-toast-color: #B42318;
+    --ccd-toast-border: #EBC2BE;
+}
+
+.ccd-toast-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background: var(--ccd-toast-color);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.ccd-toast-content {
+    flex: 1;
+    min-width: 0;
+    max-height: min(180px, 22vh, max(38px, calc((100dvh - var(--ccd-toast-top, 92px) - 90px) / 2)));
+    overflow-y: auto;
+    color: #08183F;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.ccd-toast-content strong {
+    display: block;
+    font-weight: 700;
+}
+
+.ccd-toast-content p {
+    margin: 0;
+}
+
+.ccd-toast-content strong + p {
+    margin-top: 3px;
+}
+
+.ccd-toast-content ul {
+    margin: 4px 0 0;
+    padding-left: 18px;
+    list-style: disc;
+}
+
+.ccd-toast-close {
+    flex-shrink: 0;
+    padding: 4px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #647D99;
+    font: inherit;
+    font-size: 21px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.ccd-toast-close:hover {
+    background: #EAF4FF;
+}
+
+.ccd-toast.is-hiding,
+.ccd-toast.is-leaving,
+.ccd-toast.is-closing {
+    animation: none;
+    opacity: 0;
+    transform: translateX(8px);
+    pointer-events: none;
+}
+
+@media (max-height: 480px) {
+    .ccd-toast-container {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ccd-toast {
+        animation: none;
+        transition: none;
+    }
+}
+
+@keyframes ccd-toast-enter {
+    from {
+        opacity: 0;
+        transform: translateX(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* =========================================================
+   26. PAGINATION
+   ========================================================= */
+
+.ccd-pagination {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    margin: 20px 0 4px;
+    padding: 8px 0;
+}
+
+.ccd-page-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--ccd-border);
+    border-radius: 50%;
+    background: var(--ccd-white);
+    color: var(--ccd-text);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background var(--ccd-transition),
+        border-color var(--ccd-transition);
+}
+
+.ccd-page-button:hover:not(:disabled) {
+    background: var(--ccd-secondary);
+    border-color: var(--ccd-accent);
+}
+
+.ccd-page .ccd-page-button.is-current {
+    background: var(--ccd-accent);
+    border-color: var(--ccd-accent);
+    color: #ffffff;
+}
+
+.ccd-page-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.ccd-page-arrow {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.ccd-page-caption {
+    position: absolute;
+    right: 4px;
+    color: var(--ccd-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   27. DATA INTERNAL JS
+   ========================================================= */
+
+#ccdPdfData[hidden],
+#ccdSanctionData[hidden],
+#ccdSavedRecommendation[hidden] {
+    display: none !important;
+}
+
+/* =========================================================
+   28. PENCEGAHAN HORIZONTAL OVERFLOW
+   ========================================================= */
+
+.ccd-page .ccd-pagination-page,
+.ccd-page .ccd-grid,
+.ccd-page .ccd-grid-page-one,
+.ccd-page .ccd-page-two-layout,
+.ccd-page .ccd-page-two-grid,
+.ccd-page .ccd-column,
+.ccd-page .ccd-card,
+.ccd-page .ccd-form-group,
+.ccd-page .ccd-note-form,
+.ccd-page .ccd-recommendation-form,
+.ccd-page .ccd-recommendation-fields,
+.ccd-page .ccd-recommendation-field,
+.ccd-page .ccd-field-content {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.ccd-page .ccd-info-item strong,
+.ccd-page .ccd-summary-number strong,
+.ccd-page .ccd-summary-meta strong,
+.ccd-page .ccd-note-meta,
+.ccd-page .ccd-document-info strong {
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   29. RESPONSIVE - LEBAR KONTEN DESKTOP
+   ========================================================= */
+
+/* Sidebar diperhitungkan lewat container query */
+
+@container ccd-detail (min-width: 1450px) {
+    .ccd-grid-page-one {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.04fr) minmax(0, 1fr);
+        gap: 16px;
+    }
+    .ccd-page-two-grid {
+        gap: 18px;
+    }
+    .ccd-column {
+        gap: 16px;
+    }
+    .ccd-page .ccd-page-two-grid > .ccd-note-card {
+        padding: 20px;
+    }
+}
+
+/* Desktop dengan ruang konten sedang:
+   tiga card tetap sejajar selama cukup lebar */
+
+@container ccd-detail (min-width: 1050px) and (max-width: 1449px) {
+    .ccd-grid-page-one {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.04fr) minmax(0, 1fr);
+        gap: 12px;
+    }
+    .ccd-page-two-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .ccd-page .ccd-page-two-grid > .ccd-note-card {
+        padding: 14px;
+    }
+}
+
+/* =========================================================
+   30. RESPONSIVE - AREA KONTEN TABLET
+   ========================================================= */
+
+@container ccd-detail (max-width: 1049px) {
+    .ccd-grid-page-one {
+        grid-template-columns:
+            minmax(0, 1.15fr)
+            minmax(0, 1fr);
+        gap: 12px;
+    }
+    .ccd-grid-page-one > .ccd-column-history {
+        grid-column: 1 / -1;
+        align-self: start;
+    }
+    .ccd-grid-page-one .ccd-column-history > .ccd-card {
+        flex: 0 0 auto;
+    }
+    .ccd-page-two-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .ccd-page .ccd-page-two-grid > .ccd-recommendation-card {
+        grid-column: 1 / -1;
+    }
+}
+
+/* =========================================================
+   31. RESPONSIVE - AREA KONTEN KECIL
+   ========================================================= */
+
+@container ccd-detail (max-width: 700px) {
+    .ccd-recommendation-field {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+    }
+    .ccd-grid,
+    .ccd-grid-page-one,
+    .ccd-page-two-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .ccd-grid-page-one > .ccd-column-history {
+        grid-column: auto;
+    }
+    .ccd-page .ccd-page-two-grid > .ccd-recommendation-card {
+        grid-column: auto;
+    }
+    .ccd-page .ccd-page-two-grid > .ccd-note-card {
+        height: auto;
+    }
+    .ccd-page .ccd-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .ccd-page .ccd-coordination-banner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .ccd-coordination-action {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+    .ccd-page .ccd-whatsapp-button {
+        display: flex;
+        width: 100%;
+        white-space: normal;
+    }
+    .ccd-form-actions {
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================================================
+   32. RESPONSIVE - VIEWPORT TABLET DAN MOBILE
+   ========================================================= */
+
+@media (max-width: 900px) {
+    body.role-divisi-penanganan
+    .dashboard-main:has(#detailPengaduanPage) {
+        padding: 0 14px 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    body.role-divisi-penanganan
+    .dashboard-main:has(#detailPengaduanPage) {
+        padding: 0 12px 20px;
+    }
+    .ccd-page {
+        padding-bottom: 20px;
+    }
+    .ccd-page .ccd-heading {
+        padding: 17px 15px;
+        border-radius: 12px;
+    }
+    .ccd-heading h1 {
+        font-size: 24px;
+    }
+    .ccd-page .ccd-card,
+    .ccd-page .ccd-page-two-grid > .ccd-note-card {
+        padding: 15px;
+        border-radius: 12px;
+    }
+    .ccd-page .ccd-summary {
+        padding: 0;
+    }
+    .ccd-summary-top,
+    .ccd-summary-meta {
+        padding: 15px;
+    }
+    .ccd-coordination-logo {
+        width: 46px;
+        height: 46px;
+    }
+    .ccd-coordination-logo svg {
+        width: 30px;
+        height: 30px;
+    }
+    .ccd-page .ccd-coordination-banner {
+        padding: 14px;
+    }
+    .ccd-card-header h2,
+    .ccd-note-header h2 {
+        font-size: 16px;
+    }
+    .ccd-note-actions {
+        gap: 5px;
+    }
+    .ccd-note-meta {
+        font-size: 10px;
+    }
+    .ccd-meta-divider {
+        display: none;
+    }
+    .ccd-meta-time {
+        flex-basis: 100%;
+    }
+    .ccd-toast-container {
+        top: var(--ccd-toast-top, 82px);
+        right: var(--ccd-toast-right, 12px);
+        width: calc(100vw - 24px);
+        max-width: calc(100vw - var(--ccd-toast-right, 12px) - 12px);
+        max-height: calc(100vh - var(--ccd-toast-top, 82px) - 12px);
+        max-height: calc(100dvh - var(--ccd-toast-top, 82px) - 12px);
+    }
+    .ccd-pagination {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+    .ccd-page-button {
+        width: 36px;
+        height: 36px;
+    }
+    .ccd-page-caption {
+        position: static;
+        margin-left: auto;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 440px) {
+    .ccd-info-grid,
+    .ccd-summary-meta {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .ccd-summary-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .ccd-evidence {
+        flex-wrap: wrap;
+    }
+    .ccd-note-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    .ccd-upload-zone {
+        justify-content: flex-start;
+    }
+    .ccd-document-existing,
+    .ccd-document-preview {
+        gap: 7px;
+        padding: 8px;
+    }
+    .ccd-page-caption {
+        flex-basis: 100%;
+        margin-left: 0;
+        text-align: center;
+    }
+}
+
+/* =========================================================
+   33. ACCESSIBILITY - REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .ccd-page *,
+    .ccd-page *::before,
+    .ccd-page *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .ccd-button-primary.is-loading::before {
+        animation: none !important;
+    }
+}
+
+/* =========================================================
+   34. SINKRONISASI LAYOUT DASHBOARD - DETAIL PENGADUAN
+   Scope hanya halaman detail; tidak mengubah halaman lain.
+   Referensi: dashboard Divisi Penanganan CampusCare.
+   ========================================================= */
+
+body.role-divisi-penanganan:has(#detailPengaduanPage) {
+    --p-primary: #0067C1;
+    --p-primary-dark: #00315B;
+    --p-title: #08183F;
+    --p-background: #FFFFFF;
+    --p-hero-gradient: linear-gradient(90deg, #0067C1 0%, #00315B 100%);
+    --p-sidebar-gradient: linear-gradient(110deg, #0067C1 25%, #00315B 100%);
+    --p-navbar-height: 70px;
+    --p-sidebar-width: 16%;
+    --p-main-padding: 0 27px 22px;
+    --p-navbar-padding: 10px 28px;
+    --p-logo-size: 36px;
+    --p-brand-font: 22px;
+    --p-avatar-size: 38px;
+    --p-avatar-font: 16px;
+    --p-profile-font: 14px;
+    --p-role-font: 12px;
+    --p-navbar-gap: 20px;
+    --p-logout-height: 36px;
+    --p-logout-width: 88px;
+    --p-logout-padding: 8px 15px;
+    --p-sidebar-padding: 26px 15px 28px;
+    --p-sidebar-radius: 0 18px 0 0;
+    --p-sidebar-label-font: 12px;
+    --p-sidebar-label-padding: 0 14px;
+    --p-menu-font: 14px;
+    --p-menu-height: 48px;
+    --p-menu-gap: 7px;
+    --p-menu-icon-gap: 10px;
+    --p-menu-padding: 10px 14px;
+    --p-menu-radius: 10px;
+    --p-menu-icon-size: 19px;
+    --p-arrow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6'/%3E%3C/svg%3E");
+    background: #FFFFFF;
+}
+
+/* Banner wajib sama dengan dashboard utama */
+body.role-divisi-penanganan .ccd-page .ccd-heading {
+    background: linear-gradient(90deg, #0067C1 0%, #00315B 100%);
+    border-radius: 17px;
+    padding: 22px 26px;
+    color: #FFFFFF;
+}
+body.role-divisi-penanganan .ccd-page .ccd-heading :is(h1,p,.ccd-breadcrumb,.ccd-breadcrumb a,.ccd-breadcrumb span) {
+    color: #FFFFFF;
+}
+body.role-divisi-penanganan .ccd-page .ccd-breadcrumb {opacity:.91;}
+body.role-divisi-penanganan .ccd-page .ccd-back {color:#0067C1; background:#FFFFFF; border-color:#FFFFFF;}
+
+/* Mobile memastikan profil dan sidebar tidak melampaui viewport */
+@media (max-width: 1024px) {
+  body.role-divisi-penanganan:has(#detailPengaduanPage) .dashboard-container {display:block;}
+  body.role-divisi-penanganan:has(#detailPengaduanPage) .dashboard-sidebar {width:100%; min-height:auto; border-radius:0 0 18px 18px;}
+  body.role-divisi-penanganan:has(#detailPengaduanPage) .dashboard-main {width:100%;max-width:100%;}
+}
+
+/* NAVBAR, PROFIL, TOMBOL KELUAR, SIDEBAR DAN IKON: IDENTIK DASHBOARD */
+/* ============================================================
+   4. NAVBAR DASHBOARD
+   ============================================================ */
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.dashboard-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    height: var(--p-navbar-height);
+    min-height: var(--p-navbar-height);
+    padding: var(--p-navbar-padding);
+    box-sizing: border-box;
+    background: #FFFFFF;
+    border-bottom: 1px solid #DCEAF9;
+    box-shadow: none;
+}
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.navbar-brand-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.dashboard-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.dashboard-logo {
+    width: var(--p-logo-size);
+    height: var(--p-logo-size);
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.dashboard-brand > span {
+    background: var(--p-hero-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--p-primary-dark);
+    font-size: var(--p-brand-font);
+    font-weight: 800;
+    letter-spacing: -.6px;
+    line-height: 1.2;
+}
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.dashboard-brand .brand-dot {
+    display: none;
+}
+
+/* ============================================================
+   5. PROFIL PENGGUNA NAVBAR
+   ============================================================ */
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.navbar-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--p-navbar-gap);
+    min-width: 0;
+}
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.navbar-role {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.role-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--p-avatar-size);
+    height: var(--p-avatar-size);
+    flex-shrink: 0;
+    background: var(--p-primary);
+    border: none;
+    border-radius: 50%;
+    color: #FFFFFF;
+    font-size: var(--p-avatar-font);
+    font-weight: 700;
+}
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.navbar-role strong {
+    display: block;
+    margin: 0;
+    color: var(--p-title);
+    font-size: var(--p-profile-font);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.navbar-role small {
+    display: block;
+    margin-top: 2px;
+    color: #66758D;
+    font-size: var(--p-role-font);
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.navbar-right form {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   6. TOMBOL KELUAR
+   ============================================================ */
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: var(--p-logout-width);
+    min-height: var(--p-logout-height);
+    padding: var(--p-logout-padding);
+    box-sizing: border-box;
+    background: var(--p-primary);
+    border: 1px solid var(--p-primary);
+    border-radius: 11px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: none;
+    transition:
+        background-color .2s ease,
+        border-color .2s ease;
+}
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.logout-button::after {
+    content: "";
+    display: inline-block;
+    position: static;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask:
+        var(--p-arrow-icon) center / contain no-repeat;
+    mask:
+        var(--p-arrow-icon) center / contain no-repeat;
+    pointer-events: none;
+}
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.logout-button:hover {
+    background: #003F7E;
+    border-color: #003F7E;
+    color: #FFFFFF;
+}
+
+/* ============================================================
+   7. SIDEBAR DIVISI PENANGANAN
+   UKURAN SAMA DENGAN DATA PENGADUAN
+   ============================================================ */
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.dashboard-sidebar {
+    display: flex;
+    flex-direction: column;
+    padding: var(--p-sidebar-padding);
+    box-sizing: border-box;
+    background: var(--p-sidebar-gradient);
+    border: none;
+    border-radius: var(--p-sidebar-radius);
+    color: #FFFFFF;
+}
+
+/* Judul Menu Sidebar */
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.sidebar-label {
+    margin: 0 0 18px;
+    padding: var(--p-sidebar-label-padding);
+    color: #FFFFFF;
+    font-size: var(--p-sidebar-label-font);
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    line-height: 1.5;
+}
+
+/* Konfigurasi Jarak Menu */
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--p-menu-gap);
+    width: 100%;
+    min-width: 0;
+}
+
+/* Menu Sidebar */
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.sidebar-link {
+    --p-menu-icon: none;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--p-menu-icon-gap);
+    width: 100%;
+    min-width: 0;
+    min-height: var(--p-menu-height);
+    padding: var(--p-menu-padding);
+    box-sizing: border-box;
+    background: transparent;
+    border: none;
+    border-radius: var(--p-menu-radius);
+    color: #FFFFFF;
+    font-size: var(--p-menu-font);
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    transition:
+        background-color .2s ease,
+        color .2s ease;
+}
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.sidebar-link > span:last-child {
+    min-width: 0;
+    color: inherit;
+    white-space: normal;
+}
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.sidebar-link:hover {
+    background: rgba(255, 255, 255, .13);
+    color: #FFFFFF;
+}
+
+/* Menu Aktif Dashboard */
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+:is(.sidebar-link.active, .sidebar-link.active:hover) {
+    background: #FFFFFF;
+    color: var(--p-primary);
+    font-weight: 700;
+    box-shadow:
+        0 2px 8px rgba(0, 49, 91, .08);
+}
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.sidebar-link.active::before {
+    content: none;
+    display: none;
+}
+
+/* ============================================================
+   8. IKON OUTLINE SIDEBAR
+   ============================================================ */
+
+/* Dashboard */
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.sidebar-link[href$="/dashboard"] {
+    --p-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 11 10-9 10 9M5 10v11h5v-7h4v7h5V10'/%3E%3C/svg%3E");
+}
+
+/* Data Pengaduan */
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.sidebar-link[href$="/data-pengaduan"] {
+    --p-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h8'/%3E%3C/svg%3E");
+}
+
+/* Monitoring Penanganan */
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.sidebar-link[href*="/monitoring-penanganan"] {
+    --p-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 18 9 11l4 4 8-10M15 5h6v6M3 22h18'/%3E%3C/svg%3E");
+}
+
+/* Manajemen Konsultasi */
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.sidebar-link[href*="/dashboard/konsultasi"] {
+    --p-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M2 21v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3zM17 3a4 4 0 0 1 0 8M19 14a5 5 0 0 1 3 4v3h-3'/%3E%3C/svg%3E");
+}
+
+/* Statistik Laporan */
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.sidebar-link[href*="statistik"] {
+    --p-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v18h18M8 17v-5m5 5V8m5 9V4'/%3E%3C/svg%3E");
+}
+
+/* Sembunyikan Ikon Lama pada Menu yang Memiliki
+   Ikon Pengganti agar Tidak Tampil Dua Kali */
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.sidebar-link:is(
+    [href$="/dashboard"],
+    [href$="/data-pengaduan"],
+    [href*="/monitoring-penanganan"],
+    [href*="/dashboard/konsultasi"],
+    [href*="statistik"]
+)
+.sidebar-icon {
+    display: none;
+}
+
+/* Render Ikon Outline */
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.sidebar-link:is(
+    [href$="/dashboard"],
+    [href$="/data-pengaduan"],
+    [href*="/monitoring-penanganan"],
+    [href*="/dashboard/konsultasi"],
+    [href*="statistik"]
+)::after {
+    content: "";
+    display: block;
+    position: static;
+    order: -1;
+    width: var(--p-menu-icon-size);
+    height: var(--p-menu-icon-size);
+    flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask:
+        var(--p-menu-icon) center / contain no-repeat;
+    mask:
+        var(--p-menu-icon) center / contain no-repeat;
+    transform: none;
+    pointer-events: none;
+}
+
+/* ============================================================
+   9. FOOTER SIDEBAR
+   ============================================================ */
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 24px 13px 0;
+    color: #FFFFFF;
+}
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.sidebar-bottom p {
+    max-width: 100%;
+    margin: 0 0 15px;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.75;
+}
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.sidebar-small-line {
+    width: 35px;
+    height: 3px;
+    background: #FFFFFF;
+    border-radius: 99px;
+}
+
+/* Hapus Ornamen yang Tidak Diperlukan */
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.sidebar-heart,
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.dashboard-sidebar::before,
+
+body.role-divisi-penanganan:has(#detailPengaduanPage)
+.dashboard-sidebar::after {
+    content: none;
+    display: none;
+}
+
+@media (min-width: 1025px) {
+  body.role-divisi-penanganan:has(#detailPengaduanPage) .dashboard-container {
+    display:flex; align-items:stretch; width:100%;
+    min-height:calc(100dvh - var(--p-navbar-height));
+    background:#FFFFFF;
+  }
+  body.role-divisi-penanganan:has(#detailPengaduanPage) .dashboard-sidebar {
+    flex:0 0 var(--p-sidebar-width); width:var(--p-sidebar-width);
+    min-height:calc(100dvh - var(--p-navbar-height));
+  }
+  body.role-divisi-penanganan .dashboard-main:has(#detailPengaduanPage) {
+    flex:1 1 0; width:auto; min-width:0;
+    max-width:calc(100% - var(--p-sidebar-width));
+    padding:var(--p-main-padding);
+  }
+}
+
+
+/* =========================================================
+   35. HALAMAN 2 - COMPACT DESKTOP (VIEWPORT PENDEK)
+   Tidak mengubah halaman 1. Konten tetap boleh bertambah
+   apabila sanksi, dokumen atau pesan validasi ditampilkan.
+   ========================================================= */
+@media (min-width: 1025px) and (max-height: 850px) {
+    .ccd-page:has(> [data-ccd-page="2"]:not([hidden])) {
+        padding-bottom: 4px;
+    }
+    body.role-divisi-penanganan .ccd-page:has(> [data-ccd-page="2"]:not([hidden])) .ccd-heading {
+        padding-block: 12px;
+        margin-bottom: 10px;
+    }
+    .ccd-page:has(> [data-ccd-page="2"]:not([hidden])) .ccd-breadcrumb {
+        margin-bottom: 4px;
+    }
+    .ccd-page:has(> [data-ccd-page="2"]:not([hidden])) .ccd-heading h1 {
+        margin-bottom: 3px;
+    }
+    .ccd-page [data-ccd-page="2"] .ccd-coordination-banner {
+        padding-block: 8px;
+        margin-bottom: 10px;
+    }
+    [data-ccd-page="2"] .ccd-coordination-logo {
+        width: 42px;
+        height: 42px;
+    }
+    [data-ccd-page="2"] .ccd-coordination-logo svg {
+        width: 30px;
+        height: 30px;
+    }
+    .ccd-page [data-ccd-page="2"] .ccd-whatsapp-button {
+        min-height: 38px;
+        padding-block: 7px;
+    }
+    .ccd-page [data-ccd-page="2"] .ccd-page-two-grid > .ccd-note-card {
+        padding: 12px 14px;
+    }
+    [data-ccd-page="2"] .ccd-note-header {
+        gap: 4px;
+        margin-bottom: 7px;
+    }
+    [data-ccd-page="2"] .ccd-note-status { margin-top: 3px; }
+    .ccd-page [data-ccd-page="2"] .ccd-note-actions :is(.ccd-button-primary, .ccd-button-outline) {
+        min-height: 28px;
+        padding-block: 4px;
+    }
+    [data-ccd-page="2"] .ccd-note-form { gap: 8px; }
+    [data-ccd-page="2"] .ccd-note-field > .ccd-input-label { margin-bottom: 5px; }
+    .ccd-page [data-ccd-page="2"] .ccd-note-field > textarea.ccd-note-textarea {
+        height: clamp(90px, 16vh, 130px);
+        min-height: 90px;
+        padding-block: 8px;
+    }
+    [data-ccd-page="2"] .ccd-note-card .ccd-card-description {
+        margin-bottom: 7px;
+        line-height: 1.45;
+    }
+    [data-ccd-page="2"] .ccd-recommendation-fields { gap: 5px; }
+    [data-ccd-page="2"] .ccd-recommendation-field { gap: 4px; }
+    .ccd-page [data-ccd-page="2"] .ccd-recommendation-field .ccd-control {
+        min-height: 30px;
+        padding-block: 5px;
+    }
+    .ccd-page [data-ccd-page="2"] .ccd-recommendation-text-field textarea.ccd-note-textarea {
+        height: 56px;
+        min-height: 56px;
+    }
+    [data-ccd-page="2"] .ccd-upload-zone {
+        min-height: 44px;
+        padding-block: 5px;
+    }
+    .ccd-page [data-ccd-page="2"] .ccd-form-actions :is(.ccd-note-save, .ccd-cancel-edit) {
+        min-height: 34px;
+        padding-block: 6px;
+    }
+    [data-ccd-page="2"] .ccd-note-meta {
+        min-height: 0;
+        margin-top: 7px;
+        padding-top: 6px;
+        line-height: 1.5;
+    }
+    [data-ccd-page="2"] .ccd-pagination {
+        margin: 10px 0 0;
+        padding: 3px 0;
+    }
+    [data-ccd-page="2"] .ccd-page-button {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+
+/* =========================================================
+   36. KATEGORI HASIL INVESTIGASI
+   Scope: komponen kategori pada card Hasil Investigasi.
+   ========================================================= */
+
+.ccd-page .ccd-investigation-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.ccd-page .ccd-category-original {
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--ccd-border);
+    border-radius: 9px;
+    background: var(--ccd-dominant);
+}
+
+.ccd-page .ccd-category-original .ccd-input-label {
+    margin-bottom: 5px;
+    color: var(--ccd-primary-dark);
+}
+
+.ccd-page .ccd-category-original-list {
+    margin: 0;
+    padding-left: 17px;
+    list-style: disc;
+    color: var(--ccd-primary-dark);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.ccd-page .ccd-category-original .ccd-help {
+    margin-top: 5px;
+    font-size: 10px;
+}
+
+.ccd-page .ccd-category-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.ccd-page .ccd-category-fieldset > legend {
+    max-width: 100%;
+    margin: 0 0 4px;
+    padding: 0;
+    overflow-wrap: anywhere;
+}
+
+.ccd-page .ccd-category-fieldset > .ccd-help {
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.ccd-page .ccd-category-options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+}
+
+.ccd-page .ccd-category-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 34px;
+    margin: 0;
+    padding: 7px 9px;
+    border: 1px solid var(--ccd-input-border);
+    border-radius: 8px;
+    background: var(--ccd-white);
+    color: var(--ccd-text);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: background var(--ccd-transition),
+        border-color var(--ccd-transition);
+}
+
+.ccd-page .ccd-category-option > input[type="checkbox"] {
+    appearance: auto;
+    flex: 0 0 15px;
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: var(--ccd-primary);
+    cursor: inherit;
+}
+
+.ccd-page .ccd-category-option > span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ccd-page .ccd-category-option:has(input:checked) {
+    border-color: var(--ccd-primary);
+    background: var(--ccd-dominant);
+    color: var(--ccd-primary-dark);
+}
+
+.ccd-page .ccd-category-option:hover:not(:has(input:disabled)) {
+    border-color: var(--ccd-primary);
+    background: var(--ccd-dominant);
+}
+
+.ccd-page .ccd-category-option:focus-within {
+    outline: 2px solid var(--ccd-primary);
+    outline-offset: 2px;
+}
+
+.ccd-page .ccd-category-option:has(input:disabled) {
+    cursor: default;
+}
+
+.ccd-page .ccd-category-option:has(input:disabled:not(:checked)) {
+    background: var(--ccd-disabled-bg);
+    color: var(--ccd-muted);
+    border-color: var(--ccd-border);
+}
+
+.ccd-page .ccd-category-extra {
+    min-width: 0;
+    margin: 2px 0 0;
+}
+
+.ccd-page .ccd-category-extra > .ccd-input-label {
+    margin-bottom: 5px;
+}
+
+.ccd-page .ccd-category-extra > textarea.ccd-control {
+    min-height: 58px;
+    padding: 8px 10px;
+    font-size: 11px;
+    resize: vertical;
+}
+
+.ccd-page .ccd-category-extra > textarea[data-category-reason] {
+    min-height: 76px;
+}
+
+.ccd-page .ccd-category-fieldset .ccd-field-error {
+    margin-top: 0;
+}
+
+@media (min-width: 1025px) and (max-height: 850px) {
+    .ccd-page .ccd-investigation-categories {
+        gap: 8px;
+    }
+
+    .ccd-page .ccd-category-original {
+        padding: 8px 10px;
+    }
+
+    .ccd-page .ccd-category-option {
+        min-height: 30px;
+        padding: 5px 8px;
+    }
+}
+
+
+/* =========================================================
+   37. WORKSPACE TAHAPAN PENANGANAN (VERTICAL STEPPER)
+   ========================================================= */
+.ccd-page .ccd-page-two-grid.ccd-stage-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+    align-items: start;
+    gap: 18px;
+}
+.ccd-page .ccd-handling-navigation {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--ccd-border);
+    border-radius: 10px;
+    background: #fff;
+}
+.ccd-page .ccd-handling-title {
+    margin: 0 0 12px;
+    color: var(--ccd-primary-dark);
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+.ccd-page .ccd-handling-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.ccd-page .ccd-handling-step {
+    position: relative;
+    margin: 0;
+    padding: 0 0 8px;
+}
+.ccd-page .ccd-handling-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 40px;
+    bottom: 0;
+    left: 24px;
+    width: 2px;
+    background: var(--ccd-border);
+    pointer-events: none;
+}
+.ccd-page .ccd-handling-step-button {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 58px;
+    padding: 8px 9px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--ccd-primary-dark);
+    text-align: left;
+    cursor: pointer;
+}
+.ccd-page .ccd-handling-step-button:hover,
+.ccd-page .ccd-handling-step-button.is-active,
+.ccd-page .ccd-handling-step-button[aria-expanded="true"] {
+    background: var(--ccd-dominant);
+    border-color: var(--ccd-border);
+}
+.ccd-page .ccd-handling-step-button:hover:not(.is-active):not([aria-expanded="true"]) {
+    background: #f5f9fd;
+    border-color: transparent;
+}
+.ccd-page .ccd-handling-step-button:focus-visible {
+    outline: 2px solid var(--ccd-primary);
+    outline-offset: 2px;
+}
+.ccd-page .ccd-handling-step-number {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    flex: 0 0 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--ccd-secondary);
+    font-size: 13px;
+    font-weight: 700;
+}
+.ccd-page .ccd-handling-step-button:is(.is-active, [aria-expanded="true"]) .ccd-handling-step-number {
+    background: var(--ccd-primary);
+    color: #fff;
+}
+.ccd-page .ccd-handling-step-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    padding-top: 3px;
+}
+.ccd-page .ccd-handling-step-content strong {
+    font-size: 14px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.ccd-page .ccd-handling-step-content small {
+    font-size: 12px;
+    color: var(--ccd-text-secondary);
+    line-height: 1.5;
+}
+.ccd-page .ccd-handling-panels { min-width: 0; width: 100%; }
+.ccd-page [data-ccd-page="2"] .ccd-handling-panel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    padding: 18px;
+    border: 1px solid var(--ccd-border);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: none;
+}
+.ccd-page [data-ccd-page="2"] .ccd-handling-panel .ccd-note-header {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--ccd-border);
+}
+.ccd-page .ccd-handling-panel .ccd-note-heading { flex: 1 1 220px; width: auto; }
+.ccd-page .ccd-handling-panel .ccd-note-header h2 { font-size: 17px; color: var(--ccd-primary-dark); }
+.ccd-page .ccd-handling-stage-caption { margin: 3px 0; font-size: 12px; color: var(--ccd-text-secondary); }
+.ccd-page .ccd-handling-panel .ccd-note-status .ccd-pill { font-size: 11px; padding: 3px 8px; }
+.ccd-page .ccd-handling-panel .ccd-note-actions { width: auto; gap: 8px; }
+.ccd-page [data-ccd-page="2"] .ccd-handling-panel .ccd-note-actions :is(.ccd-button-primary,.ccd-button-outline) { min-height: 36px; padding: 6px 10px; font-size: 12px; }
+.ccd-page [data-ccd-page="2"] .ccd-handling-panel :is(.ccd-note-form,.ccd-recommendation-form,.ccd-recommendation-fields) { flex: 0 1 auto; gap: 12px; }
+.ccd-page .ccd-handling-panel .ccd-input-label { font-size: 13px; line-height: 1.45; margin-bottom: 4px; }
+.ccd-page [data-ccd-page="2"] .ccd-handling-panel :is(.ccd-control,.ccd-note-textarea) { font-size: 13px; line-height: 1.6; padding: 8px 10px; min-height: 40px; }
+.ccd-page [data-ccd-page="2"] .ccd-handling-panel .ccd-note-field > textarea.ccd-note-textarea { height: 100px; min-height: 90px; }
+.ccd-page [data-ccd-page="2"] .ccd-handling-panel .ccd-recommendation-text-field textarea.ccd-note-textarea { height: 100px; min-height: 90px; }
+.ccd-page .ccd-handling-panel :is(.ccd-help,.ccd-field-error,.ccd-optional-label,.ccd-note-meta,.ccd-card-description) { font-size: 12px; line-height: 1.6; }
+.ccd-page .ccd-handling-panel .ccd-investigation-categories { gap: 10px; }
+.ccd-page .ccd-handling-panel .ccd-category-original { padding: 10px 12px; }
+.ccd-page .ccd-handling-panel .ccd-category-original-list { font-size: 13px; }
+.ccd-page .ccd-handling-panel .ccd-category-options { gap: 4px; }
+.ccd-page .ccd-handling-panel .ccd-category-option { min-height: 40px; padding: 7px 10px; font-size: 13px; font-weight: 500; gap: 12px; }
+.ccd-page .ccd-handling-panel .ccd-category-option > input[type="checkbox"] { flex-basis: 17px; width: 17px; height: 17px; }
+.ccd-page .ccd-handling-panel .ccd-category-extra > textarea.ccd-control { min-height: 70px; }
+.ccd-page .ccd-handling-panel .ccd-recommendation-field { grid-template-columns: minmax(0,1fr); gap: 4px; }
+.ccd-page [data-ccd-page="2"] .ccd-handling-panel .ccd-upload-zone { min-height: 64px; padding: 8px; font-size: 13px; }
+.ccd-page .ccd-handling-panel .ccd-upload-zone :is(strong,span) { font-size: 13px; }
+.ccd-page .ccd-handling-panel .ccd-upload-zone small { font-size: 12px; }
+.ccd-page .ccd-handling-panel .ccd-form-actions { margin-top: 2px; padding-top: 10px; border-top: 1px solid var(--ccd-border); }
+.ccd-page [data-ccd-page="2"] .ccd-handling-panel .ccd-form-actions :is(.ccd-note-save,.ccd-cancel-edit) { min-height: 42px; font-size: 13px; padding: 8px 14px; }
+.ccd-page .ccd-handling-panel .ccd-note-save:not(:disabled) { color: #fff; }
+.ccd-page [data-ccd-page="2"] .ccd-coordination-banner { padding: 10px 16px; margin-bottom: 12px; }
+.ccd-page .ccd-coordination-text h2 { font-size: 17px; }
+.ccd-page .ccd-coordination-text p { font-size: 13px; }
+.ccd-page [data-ccd-page="2"] .ccd-whatsapp-button { min-height: 42px; font-size: 13px; padding: 8px 14px; }
+@container ccd-detail (max-width: 760px) {
+    .ccd-page .ccd-page-two-grid.ccd-stage-workspace { grid-template-columns: minmax(0,1fr); gap: 12px; }
+    .ccd-page .ccd-handling-navigation { padding: 16px; }
+    .ccd-page .ccd-handling-step { padding-bottom: 6px; }
+    .ccd-page .ccd-handling-step::after { display: none; }
+    .ccd-page [data-ccd-page="2"] .ccd-handling-panel { padding: 16px; }
+}
+@media (max-width: 480px) {
+    .ccd-page .ccd-handling-panel .ccd-note-actions { width: 100%; justify-content: flex-start; }
+    .ccd-page .ccd-handling-panel .ccd-note-header h2 { font-size: 17px; }
+    .ccd-page .ccd-handling-panel .ccd-form-actions { flex-wrap: wrap; }
+    .ccd-page .ccd-handling-panel .ccd-note-save { flex-basis: 100%; }
+}
+
+/* Layout kategori investigasi mengikuti formulir pengaduan pengguna. */
+.ccd-page .ccd-handling-panel .ccd-category-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 10px;
+}
+.ccd-page .ccd-handling-panel .ccd-category-extra {
+    width: 100%;
+}
+.ccd-page .ccd-handling-panel .ccd-category-option:has(input:checked) {
+    border-color: var(--ccd-primary);
+    background: var(--ccd-dominant);
+}
+.ccd-page .ccd-handling-panel[hidden] { display: none !important; }
+@container ccd-detail (max-width: 850px) {
+    .ccd-page .ccd-handling-panel .ccd-category-options {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Compact workspace: keep labels and controls aligned without changing form order. */
+.ccd-page .ccd-handling-step:last-child { padding-bottom: 0; }
+.ccd-page .ccd-handling-panel .ccd-note-status { margin-top: 3px; }
+.ccd-page .ccd-handling-panel .ccd-card-description { margin: 0 0 8px; }
+.ccd-page .ccd-handling-panel .ccd-recommendation-field > .ccd-input-label { margin: 0; }
+.ccd-page .ccd-handling-panel .ccd-note-meta { min-height: 0; margin-top: 6px; padding-top: 6px; }
+.ccd-page .ccd-handling-panel .ccd-note-heading > .ccd-icon { width: 32px; height: 32px; flex: 0 0 32px; }
+.ccd-page .ccd-handling-panel .ccd-recommendation-field select.ccd-control { padding-right: 30px; }
+@container ccd-detail (min-width: 900px) {
+    .ccd-page .ccd-handling-panel .ccd-recommendation-fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 12px 16px;
+    }
+    .ccd-page .ccd-handling-panel :is(.ccd-recommendation-text-field, .ccd-document-field) { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+    .ccd-page .ccd-handling-panel .ccd-category-options { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* =========================================================
+   38. MULTIPLE UPLOAD DOKUMEN PENDUKUNG REKOMENDASI
+   Scope: dokumen rekomendasi dan dialog konfirmasi hapus.
+   ========================================================= */
+
+.ccd-page [data-recommendation-documents] .ccd-document-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    min-width: 0;
+}
+
+.ccd-page [data-recommendation-documents] #ccdDocumentCount {
+    margin: 0;
+    color: var(--ccd-primary-dark);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.ccd-page [data-recommendation-documents] .ccd-document-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+.ccd-page [data-recommendation-documents] .ccd-document-list:has(> :not([hidden])) {
+    margin-bottom: 8px;
+}
+
+.ccd-page [data-recommendation-documents] :is(.ccd-document-existing, .ccd-document-preview) {
+    margin: 0;
+    gap: 8px;
+    padding: 9px 10px;
+    border-radius: 9px;
+}
+
+.ccd-page [data-recommendation-documents] .ccd-document-info strong {
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.ccd-page [data-recommendation-documents] .ccd-document-info small {
+    margin-top: 2px;
+    font-size: 12px;
+}
+
+.ccd-page [data-recommendation-documents] .ccd-document-icon {
+    width: 32px;
+    height: 36px;
+}
+
+.ccd-page [data-recommendation-documents] :is(.ccd-document-download, .ccd-document-remove) {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+}
+
+.ccd-page [data-recommendation-documents] .ccd-document-download {
+    color: var(--ccd-white);
+}
+
+.ccd-page [data-recommendation-documents] .ccd-document-remove svg {
+    width: 18px;
+    height: 18px;
+}
+
+.ccd-page [data-recommendation-documents] .ccd-document-preview {
+    border-color: var(--ccd-border);
+    background: #F5F9FD;
+}
+
+.ccd-page [data-recommendation-documents] .ccd-document-preview .ccd-document-icon {
+    background: var(--ccd-secondary);
+    color: var(--ccd-primary-dark);
+}
+
+.ccd-page [data-recommendation-documents] .ccd-upload-zone {
+    justify-content: flex-start;
+    padding-inline: 12px;
+    overflow-wrap: anywhere;
+}
+
+.ccd-page [data-recommendation-documents] .ccd-upload-wrapper:has(input:disabled) .ccd-upload-zone,
+.ccd-page [data-recommendation-documents] .ccd-upload-zone[aria-disabled="true"] {
+    background: var(--ccd-disabled-bg);
+    border-color: var(--ccd-border);
+    cursor: not-allowed;
+    opacity: .75;
+}
+
+.ccd-page [data-recommendation-documents] #ccdDocumentLimits {
+    margin: 6px 0 0;
+}
+
+.ccd-page [data-recommendation-documents] #ccdDocumentTotal {
+    margin: 2px 0 0;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.ccd-page [data-recommendation-documents] .ccd-document-empty {
+    font-size: 13px;
+}
+
+.ccd-page [data-recommendation-documents] .ccd-document-removal {
+    font-size: 12px;
+    background: var(--ccd-dominant);
+    border-color: var(--ccd-border);
+    color: var(--ccd-primary-dark);
+}
+
+.ccd-page [data-recommendation-documents] .ccd-document-removal .ccd-button-outline {
+    min-height: 32px;
+    font-size: 12px;
+}
+
+.ccd-page [data-recommendation-documents] .ccd-upload-wrapper:has(input[aria-invalid="true"]) .ccd-upload-zone {
+    border-color: var(--ccd-danger);
+}
+
+/* Dialog native: dibuka dan ditutup melalui JavaScript. */
+.ccd-page .ccd-document-delete-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(420px, calc(100% - 32px));
+    max-width: calc(100% - 32px);
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 22px;
+    overflow: auto;
+    border: 1px solid var(--ccd-border);
+    border-radius: 14px;
+    background: var(--ccd-white);
+    color: var(--ccd-text);
+    box-shadow: 0 18px 60px rgba(0, 49, 91, .22);
+}
+
+.ccd-page .ccd-document-delete-dialog:not([open]) {
+    display: none;
+}
+
+.ccd-page .ccd-document-delete-dialog::backdrop {
+    background: rgba(0, 31, 59, .45);
+}
+
+.ccd-page .ccd-document-delete-dialog h2 {
+    margin: 0 0 10px;
+    color: var(--ccd-primary-dark);
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.ccd-page .ccd-document-delete-dialog p {
+    margin: 0 0 10px;
+    color: var(--ccd-text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.ccd-page .ccd-document-delete-dialog #ccdDocumentDeleteName:not(:empty) {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--ccd-dominant);
+    color: var(--ccd-primary-dark);
+    font-weight: 600;
+}
+
+.ccd-page .ccd-document-delete-dialog #ccdDocumentDeleteName:empty {
+    display: none;
+}
+
+.ccd-page .ccd-document-delete-dialog .ccd-form-actions {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.ccd-page .ccd-document-delete-dialog .ccd-form-actions button {
+    min-height: 40px;
+    font-size: 13px;
+}
+
+.ccd-page .ccd-document-delete-dialog [data-confirm-document-delete] {
+    background: var(--ccd-primary);
+    color: var(--ccd-white);
+}
+
+@media (max-width: 480px) {
+    .ccd-page [data-recommendation-documents] :is(.ccd-document-existing, .ccd-document-preview) {
+        gap: 6px;
+        padding: 8px;
+    }
+    .ccd-page [data-recommendation-documents] .ccd-document-icon {
+        width: 26px;
+        height: 32px;
+    }
+    .ccd-page .ccd-document-delete-dialog {
+        padding: 16px;
+    }
+}
+
+/* Lebar tombol Edit pada seluruh tahapan penanganan. */
+.ccd-page [data-ccd-page="2"] .ccd-handling-panel .ccd-note-actions button[data-edit] {
+    min-width: 96px;
+    padding-inline: 18px;
+}
+
+/* Standar tipografi sidebar lintas halaman. */
+body.role-divisi-penanganan:has(#detailPengaduanPage) .sidebar-link { box-sizing: border-box; }
+body.role-divisi-penanganan:has(#detailPengaduanPage) .sidebar-link > span:last-child { font-size: inherit; line-height: inherit; font-weight: inherit; letter-spacing: normal; }
+
+/* Standar dimensi banner lintas halaman (acuan Dashboard Penanganan). */
+body.role-divisi-penanganan:has(#detailPengaduanPage) { --cc-banner-height: 128px; --cc-banner-padding: 22px 26px; --cc-banner-radius: 17px; --cc-banner-title: 28px; --cc-content-gutter: 27px; --cc-sidebar-width: 16%; }
+body.role-divisi-penanganan:has(#detailPengaduanPage) .dashboard-main { box-sizing: border-box; margin-top: 0 !important; padding: 0 var(--cc-content-gutter) 22px !important; min-width: 0; }
+body.role-divisi-penanganan:has(#detailPengaduanPage) #detailPengaduanPage .ccd-heading { box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; height: auto; min-height: var(--cc-banner-height) !important; padding: var(--cc-banner-padding) !important; margin: 0 0 12px !important; border: none; border-radius: var(--cc-banner-radius) !important; }
+body.role-divisi-penanganan:has(#detailPengaduanPage) #detailPengaduanPage .ccd-heading h1 { font-size: var(--cc-banner-title) !important; line-height: 1.25; margin: 0 0 7px; }
+body.role-divisi-penanganan:has(#detailPengaduanPage) #detailPengaduanPage .ccd-heading p { font-size: 14px !important; line-height: 1.6; margin: 0; }
+body.role-divisi-penanganan:has(#detailPengaduanPage) #detailPengaduanPage .ccd-heading .ccd-breadcrumb { font-size: 11px; line-height: 1.5; }
+@media (min-width: 1025px) {
+    body.role-divisi-penanganan:has(#detailPengaduanPage) .dashboard-sidebar { box-sizing: border-box; flex: 0 0 var(--cc-sidebar-width) !important; width: var(--cc-sidebar-width) !important; min-width: 0; }
+    body.role-divisi-penanganan:has(#detailPengaduanPage) .dashboard-main { flex: 1 1 0; width: auto; max-width: calc(100% - var(--cc-sidebar-width)) !important; }
+}
+@media (min-width: 1025px) and (max-width: 1366px) { body.role-divisi-penanganan:has(#detailPengaduanPage) { --cc-sidebar-width: max(220px, 16%); --cc-content-gutter: 20px; } }
+@media (max-width: 1024px) { body.role-divisi-penanganan:has(#detailPengaduanPage) { --cc-content-gutter: 16px; } }
+@media (max-width: 768px) { body.role-divisi-penanganan:has(#detailPengaduanPage) { --cc-content-gutter: 14px; --cc-banner-height: 115px; --cc-banner-padding: 18px 20px; --cc-banner-title: 25px; --cc-banner-radius: 13px; } }
+@media (max-width: 480px) { body.role-divisi-penanganan:has(#detailPengaduanPage) { --cc-content-gutter: 12px; --cc-banner-height: 110px; --cc-banner-padding: 17px 18px; --cc-banner-title: 22px; } }

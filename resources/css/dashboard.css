@@ -1,0 +1,28 @@
+/* =========================================
+   CAMPUSCARE - CSS UTAMA DASHBOARD
+   ========================================= */
+
+/* Komponen dasar dashboard */
+@import "./dashboard-base.css";
+
+/* Dashboard Administrator */
+@import "./dashboard-admin.css";
+
+/* Dashboard Divisi Penanganan */
+@import "./dashboard-penanganan.css";
+
+/* Dashboard Divisi Riset */
+@import "./divisiRiset/divisiRiset.css";
+
+/* Data dan Detail Pengaduan */
+@import "./dataPengaduan.css";
+@import "./detailPengaduan.css";
+
+/* Monitoring Penanganan */
+@import "./monitoringPenanganan.css";
+
+/* Manajemen Konsultasi */
+@import "./manajemenKonsultasi.css";
+
+/* Manajemen Akun */
+@import "./manajemenAkun.css";

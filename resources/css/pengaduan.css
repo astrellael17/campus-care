@@ -1,0 +1,2807 @@
+/* ============================================================
+   CAMPUSCARE - FORMULIR PENGADUAN
+   ============================================================ */
+
+/* ============================================================
+   1. VARIABEL DAN PENGATURAN DASAR
+   ============================================================ */
+
+body.campuscare-pengaduan {
+    --primary: #0067c1;
+    --primary-dark: #00315b;
+    --primary-hover: #0055a5;
+    --primary-light: #eaf4ff;
+
+    --dark: #102c50;
+    --text: #34465f;
+    --muted: #687a91;
+
+    --border: #dce7f3;
+    --background: #ffffff;
+    --white: #ffffff;
+
+    --success: #27835b;
+    --warning: #b47920;
+    --danger: #c43b4b;
+
+    /* Lebar navbar dan banner mengikuti halaman Konsultasi. */
+    --wide-shell-width: 1370px;
+
+    /* Konten formulir sedikit lebih sempit agar tetap proporsional. */
+    --content-width: 1370px;
+
+    --shadow:
+        0 8px 28px rgba(0, 49, 91, 0.055);
+
+    /* Warna navbar khusus halaman Pengaduan */
+
+    --cc-primary: #0067c1;
+    --cc-primary-dark: #0055a5;
+    --cc-heading: #102c50;
+    --cc-muted: #687a91;
+
+    margin: 0;
+    min-height: 100vh;
+    min-width: 0;
+
+    background: var(--background);
+    color: var(--dark);
+
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+.campuscare-pengaduan,
+.campuscare-pengaduan *,
+.campuscare-pengaduan *::before,
+.campuscare-pengaduan *::after {
+    box-sizing: border-box;
+}
+
+.campuscare-pengaduan button,
+.campuscare-pengaduan input,
+.campuscare-pengaduan select,
+.campuscare-pengaduan textarea {
+    font-family: inherit;
+}
+
+.campuscare-pengaduan button {
+    cursor: pointer;
+}
+
+.campuscare-pengaduan button:disabled {
+    cursor: not-allowed;
+}
+
+.campuscare-pengaduan [hidden] {
+    display: none !important;
+}
+
+.campuscare-pengaduan a {
+    text-decoration: none;
+}
+
+.campuscare-pengaduan svg {
+    flex-shrink: 0;
+}
+
+
+/* ============================================================
+   2. NAVBAR KHUSUS PENGADUAN
+   ============================================================ */
+
+.campuscare-pengaduan .cc-navbar {
+    background: #ffffff;
+
+    border-bottom: 1px solid #e4ebf3;
+
+    box-shadow:
+        0 2px 10px rgba(0, 49, 91, 0.035);
+}
+
+.campuscare-pengaduan .cc-navbar-brand {
+    color: var(--dark);
+}
+
+.campuscare-pengaduan .cc-navbar-brand-name {
+    color: var(--dark);
+}
+
+.campuscare-pengaduan .cc-navbar-link {
+    color: var(--dark);
+}
+
+.campuscare-pengaduan .cc-navbar-link:hover,
+.campuscare-pengaduan .cc-navbar-link:focus,
+.campuscare-pengaduan .cc-navbar-link.active {
+    color: var(--primary);
+}
+
+.campuscare-pengaduan .cc-navbar-link.active {
+    font-weight: 800;
+}
+
+.campuscare-pengaduan .cc-navbar-link.active::after {
+    background: var(--primary);
+}
+
+.campuscare-pengaduan .cc-navbar-register,
+.campuscare-pengaduan .cc-navbar-logout {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+}
+
+.campuscare-pengaduan .cc-navbar-register:hover,
+.campuscare-pengaduan .cc-navbar-logout:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: #ffffff;
+}
+
+.campuscare-pengaduan .cc-navbar-login {
+    background: #ffffff;
+    border-color: #c4dbf3;
+    color: var(--primary);
+}
+
+.campuscare-pengaduan .cc-navbar-login:hover {
+    background: #eef6ff;
+    color: var(--primary-hover);
+}
+
+
+/* ============================================================
+   2.1 NOTIFIKASI NAVBAR
+   ============================================================ */
+
+.campuscare-pengaduan .cc-notification-button {
+    background: #e8f3ff;
+    border-color: #d7e8fa;
+    color: var(--primary-dark);
+}
+
+.campuscare-pengaduan .cc-notification-button:hover,
+.campuscare-pengaduan
+.cc-notification-button[aria-expanded="true"] {
+    background: #dcecff;
+    border-color: #bdd9f5;
+}
+
+.campuscare-pengaduan .cc-notification-count {
+    background: var(--primary);
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+.campuscare-pengaduan .cc-notification-dropdown {
+    background: #ffffff;
+    border-color: #dce7f3;
+
+    box-shadow:
+        0 15px 40px rgba(0, 49, 91, 0.14);
+}
+
+.campuscare-pengaduan
+.cc-notification-dropdown-header {
+    border-bottom-color: var(--border);
+}
+
+.campuscare-pengaduan
+.cc-notification-dropdown-header h3 {
+    color: var(--dark);
+}
+
+.campuscare-pengaduan .cc-unread-label {
+    background: #e8f3ff;
+    color: var(--primary);
+}
+
+.campuscare-pengaduan
+.cc-notification-item:hover,
+.campuscare-pengaduan
+.cc-notification-item.unread {
+    background: #eef6ff;
+}
+
+.campuscare-pengaduan
+.cc-notification-item-icon,
+.campuscare-pengaduan
+.cc-notification-empty-icon {
+    background: #e4f1ff;
+    color: var(--primary);
+}
+
+.campuscare-pengaduan
+.cc-notification-item-content h4,
+.campuscare-pengaduan
+.cc-notification-empty strong {
+    color: var(--dark);
+}
+
+.campuscare-pengaduan
+.cc-notification-unread-dot {
+    background: var(--primary);
+}
+
+
+/* ============================================================
+   2.2 TOAST DAN HAMBURGER NAVBAR
+   ============================================================ */
+
+.campuscare-pengaduan .cc-toast {
+    border-color: #dbe9f7;
+    border-left-color: var(--primary);
+}
+
+.campuscare-pengaduan .cc-toast-icon {
+    background: #e8f3ff;
+    color: var(--primary);
+}
+
+.campuscare-pengaduan .cc-toast-title {
+    color: var(--dark);
+}
+
+.campuscare-pengaduan .cc-toast-action {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+}
+
+.campuscare-pengaduan .cc-toast-action:hover {
+    background: var(--primary-hover);
+}
+
+.campuscare-pengaduan .cc-navbar-toggle {
+    background: #edf6ff;
+    border-color: #cbdff4;
+}
+
+.campuscare-pengaduan .cc-navbar-toggle span {
+    background: var(--primary);
+}
+
+
+/* ============================================================
+   3. BANNER LAYANAN DAN DUKUNGAN
+   ============================================================ */
+
+.campuscare-pengaduan .hero-section {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: min(calc(100% - 48px), var(--content-width));
+    max-width: var(--content-width);
+    min-height: 136px;
+    margin: 0 auto;
+    overflow: hidden;
+
+    background: linear-gradient(
+        110deg,
+        #0067c1 0%,
+        #00549e 55%,
+        #00315b 100%
+    );
+
+    border: 1px solid rgba(0, 49, 91, 0.08);
+    border-top: none;
+    border-radius: 0 0 13px 13px;
+}
+
+.campuscare-pengaduan .hero-section::before,
+.campuscare-pengaduan .hero-section::after {
+    content: none;
+    display: none;
+}
+
+.campuscare-pengaduan .hero-container {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+    padding: 20px 28px;
+}
+
+.campuscare-pengaduan .hero-label {
+    display: block;
+
+    width: fit-content;
+
+    margin: 0 0 8px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+
+    color: #dcebfa;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 1.4px;
+    line-height: 1.5;
+}
+
+.campuscare-pengaduan .hero-title {
+    margin: 0 0 8px;
+
+    color: #ffffff;
+
+    font-size: clamp(23px, 2.4vw, 29px);
+    font-weight: 800;
+
+    letter-spacing: -0.7px;
+    line-height: 1.25;
+}
+
+.campuscare-pengaduan .hero-description {
+    max-width: 850px;
+
+    margin: 0;
+
+    color: #f2f7fd;
+
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+
+/* ============================================================
+   4. KONTEN UTAMA
+   ============================================================ */
+
+.campuscare-pengaduan .main-content,
+.campuscare-pengaduan .pengaduan-main-wide {
+    width: min(calc(100% - 48px), var(--content-width));
+    max-width: var(--content-width);
+    margin: 13px auto 45px;
+    padding: 0;
+}
+
+/* Samakan lebar area kartu dengan banner.
+   Sidebar dan formulir tetap berada dalam satu container yang sama. */
+@media (min-width: 901px) {
+    .campuscare-pengaduan main.pengaduan-main-wide {
+        width: min(calc(100% - 48px), var(--content-width));
+        max-width: var(--content-width);
+        margin: 13px auto 45px;
+        padding: 0;
+    }
+}
+
+
+/* ============================================================
+   5. INFORMASI LOGIN
+   ============================================================ */
+
+.campuscare-pengaduan .guest-notice {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    margin-bottom: 17px;
+    padding: 12px 15px;
+
+    background: #edf6ff;
+    border: 1px solid #cde2f7;
+    border-radius: 12px;
+
+    font-size: 14px;
+}
+
+.campuscare-pengaduan .notice-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+
+    background: #dcecff;
+    border-radius: 50%;
+
+    color: var(--primary);
+}
+
+.campuscare-pengaduan .guest-notice p {
+    margin: 0;
+
+    color: var(--text);
+
+    line-height: 1.5;
+}
+
+.campuscare-pengaduan .guest-notice a {
+    color: var(--primary);
+    font-weight: 800;
+}
+
+.campuscare-pengaduan .guest-notice a:hover {
+    text-decoration: underline;
+}
+
+
+/* ============================================================
+   6. LAYOUT SIDEBAR DAN FORMULIR
+   ============================================================ */
+
+.campuscare-pengaduan .pengaduan-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(245px, 0.92fr)
+        minmax(0, 2.75fr);
+
+    align-items: start;
+
+    gap: 22px;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.campuscare-pengaduan .pengaduan-sidebar {
+    display: flex;
+    flex-direction: column;
+
+    gap: 17px;
+
+    min-width: 0;
+}
+
+
+/* ============================================================
+   7. CARD SIDEBAR TAHAPAN
+   ============================================================ */
+
+.campuscare-pengaduan .pengaduan-stepper-card {
+    width: 100%;
+
+    padding: 17px 20px 19px;
+
+    background: #ffffff;
+    border: 1px solid #dce7f2;
+    border-radius: 18px;
+
+    box-shadow: var(--shadow);
+}
+
+.campuscare-pengaduan
+.pengaduan-sidebar-title {
+    margin: 0 0 5px;
+
+    color: var(--dark);
+
+    font-size: 19px;
+    font-weight: 800;
+
+    letter-spacing: -0.4px;
+    line-height: 1.3;
+}
+
+.campuscare-pengaduan
+.pengaduan-sidebar-description {
+    margin: 0 0 24px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   8. STEPPER VERTIKAL
+   ============================================================ */
+
+.campuscare-pengaduan .form-stepper,
+.campuscare-pengaduan .form-stepper-four {
+    display: flex;
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 0;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+}
+
+.campuscare-pengaduan .step-item {
+    position: relative;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+    min-height: 65px;
+
+    margin: 0;
+    padding: 0 0 14px;
+
+    text-align: left;
+    opacity: 1;
+}
+
+.campuscare-pengaduan
+.step-item:last-child {
+    min-height: 35px;
+    padding-bottom: 0;
+}
+
+
+/* Garis penghubung vertikal */
+
+.campuscare-pengaduan
+.step-item:not(:last-child)::after {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    top: 38px;
+    left: 17px;
+
+    width: 2px;
+    height: calc(100% - 37px);
+
+    background: #d9e5f1;
+
+    border-radius: 4px;
+}
+
+.campuscare-pengaduan
+.step-item.completed:not(:last-child)::after {
+    background: var(--primary);
+}
+
+
+/* Lingkaran nomor */
+
+.campuscare-pengaduan .step-circle {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+
+    background: #f5f8fc;
+
+    border: 2px solid #d6e1ec;
+    border-radius: 50%;
+
+    color: #75869b;
+
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+
+    box-shadow: none;
+}
+
+
+/* Label langkah */
+
+.campuscare-pengaduan .step-label {
+    display: block;
+
+    min-width: 0;
+    max-width: none;
+
+    margin: 0;
+    padding: 0;
+
+    color: #687a91;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.4;
+    text-align: left;
+}
+
+
+/* Tahap aktif */
+
+.campuscare-pengaduan
+.step-item.active .step-circle {
+    background: var(--primary);
+
+    border-color: var(--primary);
+
+    color: #ffffff;
+
+    box-shadow:
+        0 0 0 4px #e3f1ff;
+}
+
+.campuscare-pengaduan
+.step-item.active .step-label {
+    color: var(--primary);
+    font-weight: 800;
+}
+
+
+/* Tahap selesai */
+
+.campuscare-pengaduan
+.step-item.completed .step-circle {
+    background: #e3f1ff;
+
+    border-color: var(--primary);
+
+    color: var(--primary);
+
+    box-shadow: none;
+}
+
+.campuscare-pengaduan
+.step-item.completed .step-label {
+    color: var(--dark);
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   9. INFORMASI KERAHASIAAN SIDEBAR
+   ============================================================ */
+
+.campuscare-pengaduan
+.pengaduan-sidebar-privacy {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 11px;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 17px 15px;
+
+    background: #eaf4ff;
+
+    border: 1px solid #c9e0fa;
+    border-radius: 16px;
+
+    box-shadow: none;
+}
+
+.campuscare-pengaduan .privacy-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+
+    background: #d5e9ff;
+
+    border-radius: 10px;
+
+    color: var(--primary);
+}
+
+.campuscare-pengaduan
+.pengaduan-sidebar-privacy > div {
+    min-width: 0;
+}
+
+.campuscare-pengaduan
+.pengaduan-sidebar-privacy strong {
+    display: block;
+
+    color: var(--primary-dark);
+
+    font-size: 14px;
+    font-weight: 800;
+
+    line-height: 1.4;
+}
+
+.campuscare-pengaduan
+.pengaduan-sidebar-privacy p {
+    margin: 6px 0 0;
+
+    color: #365675;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.campuscare-pengaduan
+.pengaduan-sidebar-privacy p strong {
+    display: inline;
+
+    color: var(--primary-dark);
+
+    font-size: inherit;
+}
+
+
+/* ============================================================
+   10. CARD FORMULIR UTAMA
+   ============================================================ */
+
+.campuscare-pengaduan .complaint-card,
+.campuscare-pengaduan .complaint-card-wide {
+    width: 100%;
+    min-width: 0;
+
+    max-width: none;
+
+    margin: 0;
+    padding: 17px 20px 19px;
+
+    background: #ffffff;
+
+    border: 1px solid #dce7f2;
+    border-radius: 18px;
+
+    box-shadow: var(--shadow);
+
+    scroll-margin-top: 88px;
+}
+
+
+/* ============================================================
+   11. HEADER FORMULIR
+   ============================================================ */
+
+.campuscare-pengaduan .complaint-header {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 0 0 15px;
+    padding: 0;
+}
+
+.campuscare-pengaduan
+.complaint-header > div {
+    min-width: 0;
+}
+
+.campuscare-pengaduan .complaint-header h2 {
+    margin: 0 0 5px;
+
+    color: var(--dark);
+
+    font-size: clamp(19px, 1.8vw, 24px);
+    font-weight: 800;
+
+    letter-spacing: -0.65px;
+    line-height: 1.3;
+}
+
+.campuscare-pengaduan .complaint-header p {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   12. PROGRESS BAR
+   ============================================================ */
+
+.campuscare-pengaduan .pengaduan-progress {
+    width: 100%;
+
+    margin: 0 0 24px;
+}
+
+.campuscare-pengaduan
+.pengaduan-progress-track {
+    width: 100%;
+    height: 8px;
+
+    overflow: hidden;
+
+    background: #e0eefa;
+
+    border-radius: 999px;
+}
+
+.campuscare-pengaduan
+.pengaduan-progress-fill {
+    width: 25%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #0067c1 0%,
+        #0054a2 100%
+    );
+
+    border-radius: 999px;
+
+    transition:
+        width 0.3s ease;
+}
+
+
+/* ============================================================
+   13. ERROR VALIDASI LARAVEL
+   ============================================================ */
+
+.campuscare-pengaduan
+.pengaduan-validation-alert {
+    margin: 0 0 20px;
+    padding: 13px 16px;
+
+    background: #fff3f4;
+
+    border: 1px solid #efccd1;
+    border-radius: 11px;
+
+    color: #9e2b3a;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.campuscare-pengaduan
+.pengaduan-validation-alert ul {
+    padding-left: 19px;
+}
+
+
+/* ============================================================
+   14. PANEL TAHAPAN
+   ============================================================ */
+
+.campuscare-pengaduan .form-panel {
+    width: 100%;
+    min-width: 0;
+}
+
+.campuscare-pengaduan
+.form-panel[hidden] {
+    display: none !important;
+}
+
+
+/* ============================================================
+   15. JUDUL SETIAP TAHAP
+   ============================================================ */
+
+.campuscare-pengaduan .section-heading {
+    margin-bottom: 19px;
+}
+
+.campuscare-pengaduan .section-heading h3 {
+    margin: 0 0 5px;
+
+    color: var(--dark);
+
+    font-size: 19px;
+    font-weight: 800;
+
+    letter-spacing: -0.4px;
+    line-height: 1.35;
+}
+
+.campuscare-pengaduan .section-heading p {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+
+/* ============================================================
+   16. GRID FORMULIR
+   ============================================================ */
+
+.campuscare-pengaduan .form-grid,
+.campuscare-pengaduan
+.pengaduan-form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    column-gap: 19px;
+    row-gap: 15px;
+
+    width: 100%;
+}
+
+.campuscare-pengaduan .form-group {
+    min-width: 0;
+
+    margin-bottom: 17px;
+}
+
+.campuscare-pengaduan
+.form-grid > .form-group {
+    margin-bottom: 0;
+}
+
+.campuscare-pengaduan .full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* ============================================================
+   17. LABEL FORMULIR
+   ============================================================ */
+
+.campuscare-pengaduan .form-group > label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #233c5b;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    line-height: 1.45;
+}
+
+.campuscare-pengaduan .required {
+    color: #c43b4b;
+}
+
+.campuscare-pengaduan .optional-label {
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+
+/* ============================================================
+   18. INPUT, SELECT DAN TEXTAREA
+   ============================================================ */
+
+.campuscare-pengaduan
+.complaint-card .form-control {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: 44px;
+
+    padding: 9px 12px;
+
+    background: #ffffff;
+
+    border: 1px solid #d4dfeb;
+    border-radius: 9px;
+
+    color: #263b55;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    box-shadow: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.campuscare-pengaduan
+.complaint-card input.form-control {
+    height: 44px;
+}
+
+.campuscare-pengaduan
+.complaint-card .form-control::placeholder {
+    color: #687a91;
+}
+
+.campuscare-pengaduan
+.complaint-card .form-control:focus {
+    outline: none;
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(0, 103, 193, 0.10);
+}
+
+.campuscare-pengaduan
+.complaint-card .form-control.is-invalid {
+    border-color: #c43b4b;
+}
+
+.campuscare-pengaduan
+.complaint-card .form-control:disabled {
+    background: #f3f7fb;
+    color: #8c9bad;
+}
+
+.campuscare-pengaduan
+.complaint-card select.form-control {
+    padding-right: 30px;
+}
+
+.campuscare-pengaduan
+.complaint-card input[type="date"].form-control {
+    color-scheme: light;
+    cursor: pointer;
+}
+
+.campuscare-pengaduan
+.complaint-card textarea.form-control {
+    min-height: 125px;
+    height: auto;
+
+    resize: vertical;
+
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   19. PETUNJUK INPUT
+   ============================================================ */
+
+.campuscare-pengaduan .field-hint {
+    display: block;
+
+    margin-top: 9px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+
+/* ============================================================
+   20. RADIO BUTTON UMUM
+   ============================================================ */
+
+.campuscare-pengaduan .radio-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 10px 19px;
+
+    min-height: 38px;
+}
+
+.campuscare-pengaduan
+.radio-options.two-column {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    align-items: center;
+
+    gap: 10px 15px;
+}
+
+.campuscare-pengaduan
+.radio-options label {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 9px;
+
+    min-width: 0;
+
+    margin: 0;
+
+    color: #354860;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    line-height: 1.45;
+
+    cursor: pointer;
+}
+
+.campuscare-pengaduan
+.radio-options input[type="radio"] {
+    flex-shrink: 0;
+
+    width: 16px;
+    height: 16px;
+
+    margin: 0;
+
+    accent-color: var(--primary);
+
+    cursor: pointer;
+}
+
+.campuscare-pengaduan
+.radio-options input[type="radio"].is-invalid {
+    outline: 2px solid #c43b4b;
+    outline-offset: 2px;
+}
+
+
+/* ============================================================
+   21. KATEGORI PENGADUAN
+   ============================================================ */
+
+.campuscare-pengaduan
+.pengaduan-category-group {
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+.campuscare-pengaduan
+.pengaduan-category-group > label {
+    margin-bottom: 11px;
+
+    font-size: 15px;
+    font-weight: 800;
+}
+
+
+/* Grid dua kolom */
+
+.campuscare-pengaduan
+.violence-options {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 11px 14px;
+
+    width: 100%;
+
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+}
+
+
+/* Card setiap kategori */
+
+.campuscare-pengaduan
+.violence-options .pengaduan-category-option {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: 44px;
+
+    margin: 0;
+    padding: 10px 13px;
+
+    background: #ffffff;
+
+    border: 1px solid #d7e3ef;
+    border-radius: 10px;
+
+    color: #304660;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.campuscare-pengaduan
+.violence-options
+.pengaduan-category-option:hover {
+    background: #f4f9ff;
+
+    border-color: #99c8f0;
+}
+
+
+/* Checkbox kategori */
+
+.campuscare-pengaduan
+.violence-options
+.pengaduan-category-option input[type="checkbox"] {
+    flex-shrink: 0;
+
+    width: 17px;
+    height: 17px;
+
+    margin: 0;
+
+    accent-color: var(--primary);
+}
+
+
+/* Card kategori terpilih */
+
+.campuscare-pengaduan
+.violence-options
+.pengaduan-category-option:has(
+    input[type="checkbox"]:checked
+) {
+    background: #edf6ff;
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 1px rgba(0, 103, 193, 0.12);
+
+    color: var(--primary-dark);
+}
+
+.campuscare-pengaduan
+.violence-options
+.pengaduan-category-option:has(
+    input[type="checkbox"]:focus-visible
+) {
+    outline: 3px solid rgba(0, 103, 193, 0.18);
+    outline-offset: 2px;
+}
+
+
+/* ============================================================
+   22. IDENTITAS PELAPOR DAN TERLAPOR
+   ============================================================ */
+
+.campuscare-pengaduan
+.pengaduan-identity-row {
+    margin-right: -10px;
+    margin-left: -10px;
+}
+
+.campuscare-pengaduan
+.pengaduan-identity-row > [class*="col-"] {
+    min-width: 0;
+
+    padding-right: 10px;
+    padding-left: 10px;
+}
+
+
+/* ============================================================
+   23. INFORMASI KHUSUS KESEHATAN MENTAL
+   ============================================================ */
+
+.campuscare-pengaduan
+.mental-health-notice {
+    display: none;
+
+    align-items: flex-start;
+
+    gap: 11px;
+
+    margin-bottom: 19px;
+    padding: 13px 15px;
+
+    background: #eaf4ff;
+
+    border: 1px solid #cde3f9;
+    border-radius: 11px;
+}
+
+.campuscare-pengaduan
+.mental-health-notice.is-visible {
+    display: flex;
+}
+
+.campuscare-pengaduan
+.mental-health-notice strong {
+    color: var(--primary-dark);
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.campuscare-pengaduan
+.mental-health-notice p {
+    margin: 5px 0 0;
+
+    color: #42617e;
+
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+
+/* ============================================================
+   24. DETAIL DAN BUKTI
+   ============================================================ */
+
+.campuscare-pengaduan
+.detail-final-heading {
+    margin-bottom: 20px;
+}
+
+.campuscare-pengaduan
+.detail-final-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    column-gap: 20px;
+    row-gap: 21px;
+
+    width: 100%;
+}
+
+.campuscare-pengaduan
+.detail-final-grid > .form-group {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 140px;
+    margin: 0;
+    padding: 17px 18px;
+
+    background: #ffffff;
+    border: 1px solid #dce7f3;
+    border-radius: 14px;
+}
+
+.campuscare-pengaduan
+.detail-statement-group {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.campuscare-pengaduan
+.detail-date-group {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.campuscare-pengaduan
+.detail-description-group {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.campuscare-pengaduan
+.detail-evidence-group {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+
+/* ============================================================
+   25. PERNYATAAN PELAPOR
+   ============================================================ */
+
+.campuscare-pengaduan .statement-box {
+    min-height: 92px;
+
+    padding: 12px;
+
+    background: #f7fbff;
+
+    border: 1px solid #dce8f5;
+    border-radius: 11px;
+}
+
+.campuscare-pengaduan .statement-box p {
+    margin: 0 0 13px;
+
+    color: var(--text);
+
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.campuscare-pengaduan
+.statement-checkbox {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 9px;
+
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.5;
+
+    cursor: pointer;
+}
+
+.campuscare-pengaduan
+.statement-checkbox input {
+    flex-shrink: 0;
+
+    width: 17px;
+    height: 17px;
+
+    margin-top: 1px;
+
+    accent-color: var(--primary);
+}
+
+
+/* ============================================================
+   26. URAIAN KEJADIAN
+   ============================================================ */
+
+.campuscare-pengaduan
+.detail-description-group textarea.form-control {
+    width: 100%;
+    min-height: 170px;
+
+    padding: 12px;
+
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   27. UPLOAD LAMPIRAN BUKTI
+   ============================================================ */
+
+.campuscare-pengaduan .upload-box {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+    min-height: 170px;
+
+    padding: 17px 14px;
+
+    background: #f8fbff;
+
+    border: 1px dashed #aac9e9;
+    border-radius: 11px;
+
+    text-align: center;
+}
+
+.campuscare-pengaduan .upload-icon {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--primary);
+
+    font-size: 27px;
+    line-height: 1;
+}
+
+.campuscare-pengaduan
+.upload-box strong {
+    display: block;
+
+    color: var(--dark);
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.campuscare-pengaduan .upload-box p {
+    margin: 5px 0 12px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.campuscare-pengaduan
+.upload-box input[type="file"] {
+    display: block;
+
+    max-width: 100%;
+
+    margin: 0 auto;
+
+    color: var(--text);
+
+    font-size: 13px;
+}
+
+
+/* Tombol tambah file dan daftar lampiran dinamis. */
+.campuscare-pengaduan .detail-evidence-group .evidence-add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    max-width: 100%;
+    padding: 8px 16px;
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.campuscare-pengaduan .detail-evidence-group .evidence-add-button:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.campuscare-pengaduan .detail-evidence-group .evidence-add-button:disabled {
+    opacity: 0.55;
+}
+
+.campuscare-pengaduan .detail-evidence-group .evidence-selection {
+    width: 100%;
+    min-width: 0;
+    margin-top: 12px;
+}
+
+.campuscare-pengaduan .detail-evidence-group .evidence-summary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 10px;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.campuscare-pengaduan .detail-evidence-group .evidence-file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.campuscare-pengaduan .detail-evidence-group .evidence-file-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 9px 10px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.campuscare-pengaduan .detail-evidence-group .evidence-file-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    background: var(--primary-light);
+    border-radius: 8px;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.campuscare-pengaduan .detail-evidence-group .evidence-file-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.campuscare-pengaduan .detail-evidence-group .evidence-file-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.campuscare-pengaduan .detail-evidence-group .evidence-file-name {
+    display: block;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.campuscare-pengaduan .detail-evidence-group .evidence-file-size {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.campuscare-pengaduan .detail-evidence-group .evidence-remove-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 6px;
+    background: #ffffff;
+    border: 1px solid #efccd1;
+    border-radius: 8px;
+    color: var(--danger);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.campuscare-pengaduan .detail-evidence-group .evidence-remove-button:hover {
+    background: #fff3f4;
+}
+
+.campuscare-pengaduan .detail-evidence-group .evidence-remove-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ============================================================
+   28. ERROR FILE DAN INFORMASI PENGIRIMAN
+   ============================================================ */
+
+.campuscare-pengaduan .file-error {
+    margin-top: 8px;
+
+    color: #bb3342;
+
+    font-size: 13px;
+}
+
+.campuscare-pengaduan .submission-note {
+    margin-top: 16px;
+    padding: 11px 14px;
+
+    background: #eff7ff;
+
+    border: 1px solid #d9eafa;
+    border-radius: 10px;
+
+    color: #496985;
+
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+
+/* ============================================================
+   29. NAVIGASI FORMULIR
+   ============================================================ */
+
+.campuscare-pengaduan .form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 13px;
+
+    margin-top: 23px;
+    padding-top: 17px;
+
+    border-top: 1px solid #e4edf6;
+}
+
+.campuscare-pengaduan .btn-back,
+.campuscare-pengaduan .btn-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 44px;
+
+    padding: 9px 20px;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+    text-align: center;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* Tombol Kembali */
+
+.campuscare-pengaduan .btn-back {
+    background: #ffffff;
+
+    border: 1px solid var(--primary);
+
+    color: var(--primary);
+}
+
+.campuscare-pengaduan
+.btn-back:hover:not(:disabled) {
+    background: #eaf4ff;
+}
+
+.campuscare-pengaduan .btn-back:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* Tombol Selanjutnya / Kirim */
+
+.campuscare-pengaduan .btn-submit {
+    background: var(--primary);
+
+    border: 1px solid var(--primary);
+
+    color: #ffffff;
+
+    box-shadow:
+        0 4px 10px rgba(0, 103, 193, 0.13);
+}
+
+.campuscare-pengaduan
+.btn-submit:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+
+    color: #ffffff;
+
+    transform: translateY(-1px);
+}
+
+.campuscare-pengaduan
+.btn-submit:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+/* Nomor tahapan */
+
+.campuscare-pengaduan .step-counter {
+    color: #8796a8;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+
+/* ============================================================
+   30. POPUP LAPORAN BERHASIL - OVERLAY
+   ============================================================ */
+
+.campuscare-pengaduan
+.success-modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100dvh;
+
+    padding: 20px;
+
+    background: rgba(0, 31, 61, 0.62);
+
+    backdrop-filter: blur(5px);
+}
+
+
+/* ============================================================
+   31. CARD POPUP
+   ============================================================ */
+
+.campuscare-pengaduan .success-modal {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 445px;
+
+    max-height: calc(100dvh - 40px);
+
+    padding: 30px 27px 25px;
+
+    overflow-y: auto;
+
+    background: #ffffff;
+
+    border: 1px solid #dce8f5;
+    border-radius: 21px;
+
+    box-shadow:
+        0 25px 75px rgba(0, 31, 61, 0.25);
+
+    text-align: center;
+
+    animation:
+        pengaduanModalEnter 0.25s ease-out;
+}
+
+@keyframes pengaduanModalEnter {
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(13px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0) scale(1);
+    }
+}
+
+
+/* ============================================================
+   32. TOMBOL TUTUP POPUP
+   ============================================================ */
+
+.campuscare-pengaduan
+.success-modal-close {
+    position: absolute;
+
+    top: 12px;
+    right: 13px;
+
+    display: grid;
+    place-items: center;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+
+    background: #eaf4ff;
+
+    border: none;
+    border-radius: 50%;
+
+    color: var(--primary);
+
+    font-size: 22px;
+    line-height: 1;
+}
+
+.campuscare-pengaduan
+.success-modal-close:hover {
+    background: #d4e8ff;
+}
+
+
+/* ============================================================
+   33. IKON SUKSES
+   ============================================================ */
+
+.campuscare-pengaduan
+.success-modal-icon {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 62px;
+    height: 62px;
+
+    margin: 0 auto 16px;
+
+    background: #e4f5ec;
+
+    border-radius: 50%;
+
+    color: #218453;
+
+    font-size: 33px;
+    font-weight: 800;
+}
+
+
+/* ============================================================
+   34. TEKS POPUP
+   ============================================================ */
+
+.campuscare-pengaduan .success-modal h2 {
+    margin: 0 0 10px;
+
+    color: var(--dark);
+
+    font-size: 21px;
+    font-weight: 800;
+
+    line-height: 1.3;
+}
+
+.campuscare-pengaduan
+.success-modal > p {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+
+/* ============================================================
+   35. NOMOR TRACKING
+   ============================================================ */
+
+.campuscare-pengaduan
+.success-tracking-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    margin: 18px 0;
+    padding: 15px 12px;
+
+    background: #eff7ff;
+
+    border: 1px solid #d4e7fa;
+    border-radius: 12px;
+}
+
+.campuscare-pengaduan
+.success-tracking-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.campuscare-pengaduan
+.success-tracking-box strong {
+    color: var(--primary);
+
+    font-size: 14px;
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   36. TOMBOL SALIN NOMOR TRACKING
+   ============================================================ */
+
+.campuscare-pengaduan
+.success-copy-btn {
+    padding: 7px 14px;
+
+    background: #ffffff;
+
+    border: 1px solid #bcd9f3;
+    border-radius: 8px;
+
+    color: var(--primary);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.campuscare-pengaduan
+.success-copy-btn:hover {
+    background: #e5f2ff;
+}
+
+
+/* ============================================================
+   37. INFORMASI PEMERIKSAAN AWAL
+   ============================================================ */
+
+.campuscare-pengaduan
+.success-assessment-info {
+    width: 100%;
+
+    margin-bottom: 15px;
+    padding: 14px;
+
+    background: #f1f8ff;
+
+    border: 1px solid #d3e6f9;
+    border-radius: 12px;
+
+    text-align: left;
+}
+
+.campuscare-pengaduan
+.success-assessment-title {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--primary-dark);
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.campuscare-pengaduan
+.success-assessment-info p {
+    margin: 0;
+
+    color: #4c637c;
+
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.campuscare-pengaduan
+.success-assessment-steps {
+    width: 100%;
+
+    margin-bottom: 16px;
+
+    text-align: left;
+}
+
+.campuscare-pengaduan
+.success-assessment-steps p {
+    margin: 0 0 7px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.4;
+}
+
+.campuscare-pengaduan
+.success-assessment-steps
+.assessment-step-done {
+    color: #27835b;
+}
+
+.campuscare-pengaduan
+.success-assessment-steps
+.assessment-step-current {
+    color: var(--primary);
+}
+
+.campuscare-pengaduan
+.success-assessment-steps
+.assessment-step-next {
+    color: #7b8b9e;
+}
+
+
+/* ============================================================
+   38. TOMBOL POPUP
+   ============================================================ */
+
+.campuscare-pengaduan
+.success-modal-actions {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+
+    width: 100%;
+}
+
+.campuscare-pengaduan
+.success-btn-dass,
+.campuscare-pengaduan
+.success-btn-tracking,
+.campuscare-pengaduan
+.success-btn-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 44px;
+
+    padding: 10px 15px;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    line-height: 1.4;
+
+    text-align: center;
+    text-decoration: none;
+}
+
+
+/* Tombol Pemeriksaan Awal */
+
+.campuscare-pengaduan
+.success-btn-dass {
+    background: var(--primary);
+
+    border: 1px solid var(--primary);
+
+    color: #ffffff;
+}
+
+.campuscare-pengaduan
+.success-btn-dass:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+
+    color: #ffffff;
+}
+
+
+/* Tombol Tracking */
+
+.campuscare-pengaduan
+.success-btn-tracking {
+    background: var(--primary);
+
+    border: 1px solid var(--primary);
+
+    color: #ffffff;
+}
+
+.campuscare-pengaduan
+.success-btn-tracking:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+
+    color: #ffffff;
+}
+
+
+/* Tombol Tutup */
+
+.campuscare-pengaduan
+.success-btn-close {
+    background: #ffffff;
+
+    border: 1px solid #bcd6f1;
+
+    color: var(--primary);
+}
+
+.campuscare-pengaduan
+.success-btn-close:hover {
+    background: #eff7ff;
+}
+
+
+/* Catatan bawah popup */
+
+.campuscare-pengaduan
+.success-modal .success-modal-note {
+    margin-top: 16px;
+
+    color: #8a99aa;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   39. AKSESIBILITAS
+   ============================================================ */
+
+.campuscare-pengaduan
+.complaint-card button:focus-visible,
+.campuscare-pengaduan
+.complaint-card input:focus-visible,
+.campuscare-pengaduan
+.complaint-card textarea:focus-visible,
+.campuscare-pengaduan
+.complaint-card select:focus-visible,
+.campuscare-pengaduan
+.success-modal button:focus-visible,
+.campuscare-pengaduan
+.success-modal a:focus-visible {
+    outline: 2px solid rgba(0, 103, 193, 0.50);
+
+    outline-offset: 3px;
+}
+
+
+/* ============================================================
+   40. DESKTOP DENGAN TINGGI LAYAR TERBATAS
+   ============================================================ */
+
+@media (min-width: 1101px) and (max-height: 850px) {
+
+    .campuscare-pengaduan
+    .main-content {
+        padding-top: 13px;
+    }
+
+    .campuscare-pengaduan
+    .pengaduan-layout {
+        gap: 17px;
+    }
+
+    .campuscare-pengaduan
+    .pengaduan-stepper-card {
+        padding: 18px;
+    }
+
+    .campuscare-pengaduan
+    .pengaduan-sidebar-description {
+        margin-bottom: 18px;
+    }
+
+    .campuscare-pengaduan
+    .step-item {
+        min-height: 56px;
+        padding-bottom: 10px;
+    }
+
+    .campuscare-pengaduan
+    .step-item:last-child {
+        min-height: 35px;
+        padding-bottom: 0;
+    }
+
+    .campuscare-pengaduan
+    .complaint-card {
+        padding: 17px 20px 19px;
+    }
+
+    .campuscare-pengaduan
+    .pengaduan-progress {
+        margin-bottom: 18px;
+    }
+
+    .campuscare-pengaduan
+    .section-heading {
+        margin-bottom: 15px;
+    }
+
+    .campuscare-pengaduan
+    .pengaduan-category-group {
+        margin-top: 16px;
+    }
+
+    .campuscare-pengaduan
+    .violence-options {
+        gap: 8px 11px;
+    }
+
+    .campuscare-pengaduan
+    .violence-options
+    .pengaduan-category-option {
+        min-height: 44px;
+        padding: 8px 11px;
+    }
+
+    .campuscare-pengaduan
+    .form-actions {
+        margin-top: 17px;
+        padding-top: 13px;
+    }
+
+}
+
+
+/* ============================================================
+   41. RESPONSIVE LAPTOP
+   ============================================================ */
+
+@media (max-width: 1200px) {
+
+    .campuscare-pengaduan
+    .pengaduan-layout {
+        grid-template-columns:
+            minmax(220px, 0.9fr)
+            minmax(0, 2.8fr);
+
+        gap: 18px;
+    }
+
+    .campuscare-pengaduan
+    .pengaduan-stepper-card {
+        padding: 19px 16px;
+    }
+
+    .campuscare-pengaduan
+    .complaint-card {
+        padding: 17px 20px 19px;
+    }
+
+    .campuscare-pengaduan
+    .pengaduan-sidebar-privacy {
+        padding: 14px 12px;
+    }
+
+    .campuscare-pengaduan
+    .detail-final-grid {
+        column-gap: 16px;
+    }
+
+}
+
+
+/* ============================================================
+   42. RESPONSIVE TABLET
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+    .campuscare-pengaduan .hero-section,
+    .campuscare-pengaduan .main-content,
+    .campuscare-pengaduan .pengaduan-main-wide {
+        width: min(calc(100% - 36px), var(--content-width));
+    }
+
+    /* Banner mengikuti tinggi halaman Konsultasi. */
+    .campuscare-pengaduan .hero-section {
+        min-height: 136px;
+        margin: 0 auto;
+    }
+
+    .campuscare-pengaduan .hero-container {
+        padding: 20px 23px;
+    }
+
+    .campuscare-pengaduan
+    .pengaduan-layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .campuscare-pengaduan
+    .pengaduan-sidebar {
+        gap: 12px;
+    }
+
+    .campuscare-pengaduan
+    .pengaduan-stepper-card {
+        padding: 19px;
+    }
+
+    .campuscare-pengaduan
+    .pengaduan-sidebar-description {
+        margin-bottom: 18px;
+    }
+
+    /* Stepper horizontal khusus tablet */
+    .campuscare-pengaduan
+    .form-stepper-four {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+    }
+
+    .campuscare-pengaduan .step-item {
+        flex-direction: column;
+        align-items: center;
+        gap: 9px;
+        min-height: 0;
+        padding: 0;
+        text-align: center;
+    }
+
+    .campuscare-pengaduan
+    .step-item:last-child {
+        min-height: 0;
+    }
+
+    .campuscare-pengaduan
+    .step-item:not(:last-child)::after {
+        top: 17px;
+        left: calc(50% + 19px);
+        width: calc(100% - 38px);
+        height: 2px;
+    }
+
+    .campuscare-pengaduan
+    .step-label {
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .campuscare-pengaduan
+    .pengaduan-sidebar-privacy {
+        padding: 13px 15px;
+    }
+
+    .campuscare-pengaduan
+    .complaint-card {
+        padding: 17px 20px 19px;
+    }
+
+}
+
+
+/* ============================================================
+   43. RESPONSIVE SMARTPHONE
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    .campuscare-pengaduan .hero-section,
+    .campuscare-pengaduan .main-content,
+    .campuscare-pengaduan .pengaduan-main-wide {
+        width: calc(100% - 24px);
+    }
+
+    /* Banner mengikuti tinggi halaman Konsultasi. */
+    .campuscare-pengaduan .hero-section {
+        min-height: 125px;
+        margin: 0 auto;
+        border-radius: 0 0 12px 12px;
+    }
+
+    .campuscare-pengaduan .hero-container {
+        padding: 18px;
+    }
+
+    .campuscare-pengaduan .hero-label {
+        margin-bottom: 7px;
+        font-size: 11px;
+        letter-spacing: 1.2px;
+    }
+
+    .campuscare-pengaduan .hero-title {
+        margin-bottom: 8px;
+        font-size: 22px;
+        letter-spacing: -0.7px;
+    }
+
+    .campuscare-pengaduan .hero-description {
+        max-width: 100%;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* Konten */
+    .campuscare-pengaduan .main-content,
+    .campuscare-pengaduan .pengaduan-main-wide {
+        margin: 12px auto 45px;
+        padding: 0;
+    }
+
+    .campuscare-pengaduan
+    .pengaduan-layout {
+        gap: 13px;
+    }
+
+    /* Sidebar */
+    .campuscare-pengaduan
+    .pengaduan-stepper-card {
+        padding: 16px 13px;
+        border-radius: 14px;
+    }
+
+    .campuscare-pengaduan
+    .pengaduan-sidebar-title {
+        font-size: 18px;
+    }
+
+    .campuscare-pengaduan
+    .pengaduan-sidebar-description {
+        margin-bottom: 16px;
+        font-size: 13px;
+    }
+
+    .campuscare-pengaduan .step-circle {
+        width: 31px;
+        height: 31px;
+        font-size: 13px;
+    }
+
+    .campuscare-pengaduan
+    .step-item:not(:last-child)::after {
+        top: 15px;
+        left: calc(50% + 16px);
+        width: calc(100% - 32px);
+    }
+
+    .campuscare-pengaduan .step-label {
+        font-size: 12px;
+        line-height: 1.3;
+    }
+
+    .campuscare-pengaduan
+    .pengaduan-sidebar-privacy {
+        padding: 13px;
+        border-radius: 13px;
+    }
+
+    /* Card formulir */
+    .campuscare-pengaduan
+    .complaint-card {
+        padding: 14px;
+        border-radius: 16px;
+    }
+
+    .campuscare-pengaduan
+    .complaint-header h2 {
+        font-size: 21px;
+    }
+
+    .campuscare-pengaduan
+    .complaint-header p {
+        font-size: 14px;
+    }
+
+    .campuscare-pengaduan
+    .pengaduan-progress {
+        margin-bottom: 19px;
+    }
+
+    .campuscare-pengaduan
+    .section-heading {
+        margin-bottom: 16px;
+    }
+
+    .campuscare-pengaduan
+    .section-heading h3 {
+        font-size: 18px;
+    }
+
+    .campuscare-pengaduan
+    .section-heading p {
+        font-size: 14px;
+    }
+
+    /* Field satu kolom */
+    .campuscare-pengaduan
+    .form-grid,
+    .campuscare-pengaduan
+    .pengaduan-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 13px;
+    }
+
+    .campuscare-pengaduan
+    .form-grid > .form-group {
+        margin-bottom: 0;
+    }
+
+    .campuscare-pengaduan
+    .form-group {
+        margin-bottom: 14px;
+    }
+
+    .campuscare-pengaduan
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 9px;
+    }
+
+    .campuscare-pengaduan
+    .form-actions button,
+    .campuscare-pengaduan
+    .form-actions a {
+        width: 100%;
+    }
+
+}
+
+
+/* ============================================================
+   44. RESPONSIVE HP KECIL
+   ============================================================ */
+
+@media (max-width: 430px) {
+
+    .campuscare-pengaduan
+    .pengaduan-stepper-card {
+        padding: 14px 10px;
+    }
+
+    .campuscare-pengaduan
+    .step-label {
+        font-size: 11px;
+    }
+
+    .campuscare-pengaduan
+    .radio-options.two-column {
+        grid-template-columns: 1fr;
+    }
+
+    .campuscare-pengaduan
+    .form-actions {
+        flex-wrap: wrap;
+
+        gap: 9px;
+    }
+
+    .campuscare-pengaduan
+    .step-counter {
+        order: -1;
+
+        width: 100%;
+
+        text-align: center;
+    }
+
+    .campuscare-pengaduan
+    .btn-back,
+    .campuscare-pengaduan
+    .btn-submit {
+        flex: 1;
+    }
+
+}
+
+
+/* ============================================================
+   45. AKSESIBILITAS DAN REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .campuscare-pengaduan
+    .pengaduan-progress-fill,
+    .campuscare-pengaduan
+    .btn-back,
+    .campuscare-pengaduan
+    .btn-submit,
+    .campuscare-pengaduan
+    .complaint-card .form-control {
+        transition: none;
+    }
+
+    .campuscare-pengaduan
+    .success-modal {
+        animation: none;
+    }
+
+}
+
+/* Input kategori Lainnya: sejajar dengan kolom kiri kartu kategori. */
+.campuscare-pengaduan #kategoriLainnyaGroup {
+    width: calc((100% - 14px) / 2);
+    margin: 15px 0 0;
+}
+
+@media (min-width: 1101px) and (max-height: 850px) {
+    .campuscare-pengaduan #kategoriLainnyaGroup {
+        width: calc((100% - 11px) / 2);
+    }
+}
+
+@media (max-width: 600px) {
+    .campuscare-pengaduan .violence-options {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .campuscare-pengaduan #kategoriLainnyaGroup {
+        width: 100%;
+    }
+}
+.campuscare-pengaduan .violence-options input[type="checkbox"].is-invalid { outline: 2px solid var(--danger); outline-offset: 2px; }
+
+
+/* Identitas pelapor: jarak konsisten dan kolom mengikuti urutan DOM. */
+.campuscare-pengaduan .pengaduan-pelapor-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px;
+    margin: 0;
+    align-items: start;
+}
+.campuscare-pengaduan .pengaduan-pelapor-row > [class*="col-"] {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+}
+.campuscare-pengaduan .pengaduan-pelapor-row::before,
+.campuscare-pengaduan .pengaduan-pelapor-row::after {
+    display: none;
+}
+.campuscare-pengaduan .pengaduan-pelapor-row > [class*="col-"] > .form-group:last-child {
+    margin-bottom: 0;
+}
+@media (max-width: 991px) {
+    .campuscare-pengaduan .pengaduan-pelapor-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 17px;
+    }
+}
+
+/* KONFIRMASI HAPUS LAMPIRAN BUKTI */
+.evidence-delete-dialog {
+    box-sizing: border-box;
+    width: min(420px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    overflow: auto;
+    margin: auto;
+    padding: 28px;
+    border: 1px solid #dbe7f0;
+    border-radius: 16px;
+    background: #fff;
+    color: #00315b;
+    text-align: center;
+    box-shadow: 0 16px 48px rgba(0, 49, 91, .18);
+}
+.evidence-delete-dialog::backdrop { background: rgba(15, 23, 42, .55); }
+.evidence-delete-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+}
+.evidence-delete-icon svg { width: 26px; height: 26px; }
+.evidence-delete-dialog h2 { margin: 0 0 12px; font-size: 21px; }
+.evidence-delete-dialog p { margin: 12px 0; color: #475569; font-size: 14px; line-height: 1.5; }
+.evidence-delete-file { display: grid; gap: 4px; padding: 12px; border-radius: 8px; background: #f1f5f9; overflow-wrap: anywhere; }
+.evidence-delete-file span { color: #475569; font-size: 14px; }
+.evidence-delete-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.evidence-delete-actions button { min-height: 44px; padding: 10px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; }
+#cancelRemoveEvidence { background: #fff; color: var(--primary, #0067c1); border: 1px solid var(--primary, #0067c1); }
+#cancelRemoveEvidence:hover { background: #eff6ff; }
+#confirmRemoveEvidence { background: var(--primary, #0067c1); color: #fff; border: 1px solid var(--primary, #0067c1); }
+#confirmRemoveEvidence:hover { background: var(--primary-hover, #0055a5); border-color: var(--primary-hover, #0055a5); }
+.evidence-delete-actions button:focus-visible { outline: 3px solid #78b7f5; outline-offset: 3px; }

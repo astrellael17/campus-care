@@ -1,0 +1,2530 @@
+/* ============================================================
+   CAMPUSCARE - DATA PENGADUAN
+   ============================================================ */
+
+/* ============================================================
+   2. VARIABEL KHUSUS DIVISI PENANGANAN
+   BLUE PROFESSIONAL - COMPACT
+   ============================================================ */
+
+body.role-divisi-penanganan .dp-page {
+
+    /* Primary Color */
+
+    --dp-primary: #0067C1;
+    --dp-primary-dark: #00315B;
+    --dp-primary-light: #78B7F5;
+
+    --dp-title: #08183F;
+    --dp-text: #193654;
+    --dp-muted: #647D99;
+
+    --dp-border: #D4E6FA;
+    --dp-soft: #EAF4FF;
+    --dp-hover-soft: #EAF4FF;
+
+    /* Banner */
+
+    --dp-hero-bg: linear-gradient(
+        90deg,
+        #0067C1 0%,
+        #00315B 100%
+    );
+
+    --dp-hero-title: #FFFFFF;
+    --dp-hero-text: #FFFFFF;
+    --dp-hero-eyebrow: #FFFFFF;
+
+    --dp-hero-height: 116px;
+    --dp-hero-padding: 18px 26px;
+    --dp-hero-radius: 17px;
+    --dp-hero-border: none;
+    --dp-hero-margin: 12px;
+
+    --dp-hero-size: 28px;
+    --dp-eyebrow-size: 11px;
+    --dp-hero-description-size: 14px;
+
+    --dp-hero-content-width: 100%;
+    --dp-hero-description-width: 100%;
+
+    /* Informasi Hak Akses */
+
+    --dp-access-height: 66px;
+    --dp-access-padding: 11px 16px;
+    --dp-access-radius: 12px;
+    --dp-access-gap: 12px;
+    --dp-access-margin: 13px;
+
+    --dp-access-shadow:
+        0 3px 10px rgba(0, 103, 193, .045);
+
+    --dp-icon-size: 34px;
+    --dp-icon-svg-size: 22px;
+    --dp-icon-radius: 9px;
+    --dp-icon-bg: #C7E7FF;
+    --dp-icon-color: #0067C1;
+
+    --dp-description: #193654;
+    --dp-info-title-size: 14px;
+    --dp-info-description-size: 13px;
+
+    /* Badge Akses */
+
+    --dp-badge-bg: #EAF4FF;
+    --dp-badge-border: #83B9FF;
+    --dp-badge-text: #0067C1;
+
+    --dp-badge-height: 34px;
+    --dp-badge-padding: 6px 12px;
+    --dp-badge-radius: 10px;
+    --dp-badge-font: 12px;
+
+    /* Card Daftar Laporan */
+
+    --dp-panel-padding: 17px 19px;
+    --dp-panel-radius: 15px;
+    --dp-panel-margin: 13px;
+    --dp-panel-heading-margin: 13px;
+    --dp-panel-title-size: 17px;
+
+    --dp-panel-shadow:
+        0 3px 12px rgba(0, 103, 193, .055);
+
+    --dp-count-color: #0067C1;
+    --dp-count-font: 12px;
+
+    /* Search */
+
+    --dp-search-gap: 10px;
+    --dp-search-margin: 13px;
+
+    --dp-input-border: #A9CFFF;
+    --dp-input-text: #08183F;
+    --dp-input-placeholder: #647D99;
+    --dp-input-hover: #78B7F5;
+
+    --dp-input-padding: 0 13px 0 36px;
+
+    --dp-input-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230067C1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");
+
+    --dp-input-font: 14px;
+
+    --dp-focus-shadow:
+        rgba(0, 103, 193, .12);
+
+    /* Buttons */
+
+    --dp-control-height: 42px;
+    --dp-control-radius: 9px;
+
+    --dp-button-font: 13px;
+    --dp-button-weight: 700;
+    --dp-search-width: 76px;
+
+    --dp-action-height: 36px;
+    --dp-action-width: auto;
+    --dp-action-max-width: 100%;
+    --dp-action-padding: 7px 12px;
+    --dp-action-radius: 9px;
+
+    /* Reset Button */
+
+    --dp-reset-bg: #EAF4FF;
+    --dp-reset-border: #A9CFFF;
+    --dp-reset-text: #0067C1;
+    --dp-reset-hover: #D9EDFF;
+    --dp-reset-hover-text: #00315B;
+
+    /* Table */
+
+    --dp-table-header: linear-gradient(
+        180deg,
+        #C1EBFF 0%,
+        #9DDEFA 100%
+    );
+
+    --dp-table-header-text: #08183F;
+    --dp-table-border: #BBD9F8;
+    --dp-table-header-border: #B9DEFA;
+
+    --dp-table-radius: 10px;
+    --dp-table-min-width: 820px;
+    --dp-table-layout: auto;
+
+    --dp-table-font: 13px;
+    --dp-table-heading-font: 13px;
+
+    --dp-table-header-padding: 11px 12px;
+    --dp-table-cell-padding: 8px 12px;
+
+    --dp-row-height: 48px;
+    --dp-row-border: #E3EDF8;
+    --dp-row-text: #14274C;
+    --dp-row-even: #F7FAFE;
+    --dp-row-hover: #EDF6FF;
+
+    --dp-number-color: #08183F;
+    --dp-number-weight: 700;
+
+    --dp-date-color: #14274C;
+    --dp-date-font: 13px;
+
+    --dp-status-font: 12px;
+
+    --dp-scrollbar-color: #A9CFFF;
+
+    /* Pagination */
+
+    --dp-pagination-font: 12px;
+    --dp-pagination-height: 36px;
+    --dp-pagination-padding: 7px 11px;
+
+    --dp-disabled-bg: #F5F8FC;
+    --dp-disabled-border: #DFE9F5;
+    --dp-disabled-text: #8799AE;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    color: var(--dp-title);
+}
+
+
+/* ============================================================
+   3. DASHBOARD LAYOUT
+   MENGIKUTI UKURAN DASHBOARD UTAMA
+   ============================================================ */
+
+body.role-divisi-penanganan:has(.dp-page) {
+
+    --dp-navbar-height: 70px;
+
+    --dp-sidebar-width: 16%;
+
+    --dp-main-padding: 0 27px 22px;
+
+    --dp-sidebar-gradient: linear-gradient(
+        110deg,
+        #0067C1 25%,
+        #00315B 100%
+    );
+
+    background: #FFFFFF;
+}
+
+
+
+
+
+body.role-divisi-penanganan:has(.dp-page)
+.dashboard-container {
+
+    width: 100%;
+    min-width: 0;
+
+    background: #FFFFFF;
+}
+
+
+body.role-divisi-penanganan
+.dashboard-main:has(.dp-page) {
+
+    min-width: 0;
+
+    margin-top: 0;
+
+    padding: var(--dp-main-padding);
+
+    box-sizing: border-box;
+
+    background: #FFFFFF;
+}
+
+
+/* Desktop */
+
+@media (min-width: 1025px) {
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .dashboard-container {
+
+        display: flex;
+
+        align-items: stretch;
+
+        width: 100%;
+
+        min-height: calc(
+            100dvh - var(--dp-navbar-height)
+        );
+    }
+
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .dashboard-sidebar {
+
+        flex: 0 0 var(--dp-sidebar-width);
+
+        width: var(--dp-sidebar-width);
+
+        min-width: 0;
+
+        min-height: calc(
+            100dvh - var(--dp-navbar-height)
+        );
+
+        box-sizing: border-box;
+    }
+
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .dashboard-main {
+
+        flex: 1 1 0;
+
+        width: auto;
+        min-width: 0;
+
+        max-width: calc(
+            100% - var(--dp-sidebar-width)
+        );
+    }
+}
+
+
+/* ============================================================
+   4. BOX SIZING
+   ============================================================ */
+
+body.role-divisi-penanganan
+.dp-page,
+
+body.role-divisi-penanganan
+.dp-page *,
+
+body.role-divisi-penanganan
+.dp-page *::before,
+
+body.role-divisi-penanganan
+.dp-page *::after {
+
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   5. NAVBAR DIVISI PENANGANAN
+   UKURAN MENGIKUTI DASHBOARD UTAMA
+   ============================================================ */
+
+body.role-divisi-penanganan:has(.dp-page)
+.dashboard-navbar {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    height: var(--dp-navbar-height);
+    min-height: var(--dp-navbar-height);
+
+    padding: 10px 28px;
+
+    box-sizing: border-box;
+
+    background: #FFFFFF;
+
+    border-bottom: 1px solid #DCEAF9;
+
+    box-shadow: none;
+}
+
+
+body.role-divisi-penanganan:has(.dp-page)
+.navbar-brand-area {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 0;
+}
+
+
+body.role-divisi-penanganan:has(.dp-page)
+.dashboard-brand {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    white-space: nowrap;
+
+    text-decoration: none;
+}
+
+
+body.role-divisi-penanganan:has(.dp-page)
+.dashboard-logo {
+
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+}
+
+
+body.role-divisi-penanganan:has(.dp-page)
+.dashboard-brand > span {
+
+    background: linear-gradient(
+        90deg,
+        #0067C1 0%,
+        #00315B 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    color: #00315B;
+
+    font-size: 22px;
+    font-weight: 800;
+
+    letter-spacing: -.6px;
+
+    line-height: 1.2;
+}
+
+
+body.role-divisi-penanganan:has(.dp-page)
+.dashboard-brand .brand-dot {
+
+    display: none;
+}
+
+
+/* ============================================================
+   6. PROFIL NAVBAR
+   ============================================================ */
+
+body.role-divisi-penanganan:has(.dp-page)
+.navbar-right {
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 20px;
+
+    min-width: 0;
+}
+
+
+body.role-divisi-penanganan:has(.dp-page)
+.navbar-role {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 0;
+}
+
+
+body.role-divisi-penanganan:has(.dp-page)
+.role-avatar {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    background: #0067C1;
+
+    border: none;
+    border-radius: 50%;
+
+    color: #FFFFFF;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+body.role-divisi-penanganan:has(.dp-page)
+.navbar-role strong {
+
+    display: block;
+
+    margin: 0;
+
+    color: #08183F;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    line-height: 1.4;
+}
+
+
+body.role-divisi-penanganan:has(.dp-page)
+.navbar-role small {
+
+    display: block;
+
+    margin-top: 2px;
+
+    color: #66758D;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    line-height: 1.4;
+}
+
+
+body.role-divisi-penanganan:has(.dp-page)
+.navbar-right form {
+
+    margin: 0;
+
+    flex-shrink: 0;
+}
+
+
+/* ============================================================
+   7. TOMBOL KELUAR
+   ============================================================ */
+
+body.role-divisi-penanganan:has(.dp-page)
+.logout-button {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-width: 88px;
+    min-height: 40px;
+
+    padding: 8px 15px;
+
+    background: #0067C1;
+
+    border: 1px solid #0067C1;
+    border-radius: 11px;
+
+    color: #FFFFFF;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    box-shadow: none;
+
+    transition:
+        background-color .2s ease,
+        border-color .2s ease;
+}
+
+
+body.role-divisi-penanganan:has(.dp-page)
+.logout-button::after {
+
+    --dp-logout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6'/%3E%3C/svg%3E");
+
+    content: "";
+
+    display: inline-block;
+
+    position: static;
+
+    width: 15px;
+    height: 15px;
+
+    flex-shrink: 0;
+
+    background-color: currentColor;
+
+    -webkit-mask:
+        var(--dp-logout-icon) center / contain no-repeat;
+
+    mask:
+        var(--dp-logout-icon) center / contain no-repeat;
+
+    pointer-events: none;
+}
+
+
+body.role-divisi-penanganan:has(.dp-page)
+.logout-button:hover {
+
+    background: #003F7E;
+
+    border-color: #003F7E;
+
+    color: #FFFFFF;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================
+   9. SIDEBAR DIVISI PENANGANAN
+   UKURAN DAN SPACING MENGIKUTI GAMBAR 1
+   ============================================================ */
+
+body.role-divisi-penanganan:has(.dp-page)
+.dashboard-sidebar {
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 26px 15px 28px;
+
+    box-sizing: border-box;
+
+    background: var(--dp-sidebar-gradient);
+
+    border: none;
+    border-radius: 0 18px 0 0;
+
+    color: #FFFFFF;
+}
+
+
+/* Judul Menu Sidebar */
+
+body.role-divisi-penanganan:has(.dp-page)
+.sidebar-label {
+
+    margin: 0 0 18px;
+
+    padding: 0 14px;
+
+    color: #FFFFFF;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: .5px;
+
+    text-transform: uppercase;
+
+    line-height: 1.5;
+}
+
+
+/* Jarak Antar Menu */
+
+body.role-divisi-penanganan:has(.dp-page)
+.sidebar-menu {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* Menu Sidebar */
+
+body.role-divisi-penanganan:has(.dp-page)
+.sidebar-link {
+
+    --dp-menu-icon: none;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: 48px;
+
+    padding: 10px 14px;
+
+    box-sizing: border-box;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 10px;
+
+    color: #FFFFFF;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    text-decoration: none;
+
+    transition:
+        background-color .2s ease,
+        color .2s ease;
+}
+
+
+body.role-divisi-penanganan:has(.dp-page)
+.sidebar-link > span:last-child {
+
+    min-width: 0;
+
+    color: inherit;
+
+    overflow-wrap: normal;
+
+    white-space: normal;
+}
+
+
+/* Hover, klik, dan fokus menu yang tidak aktif */
+
+body.role-divisi-penanganan:has(.dp-page)
+.dashboard-sidebar .sidebar-link:not(.active):is(:hover, :active, :focus-visible) {
+
+    background: #EAF4FF !important;
+
+    color: #0067C1 !important;
+}
+
+
+/* Menu aktif tetap biru muda */
+
+body.role-divisi-penanganan:has(.dp-page)
+.dashboard-sidebar .sidebar-link:is(.active, .active:hover, .active:active, .active:focus-visible) {
+
+    background: #D6EAFE !important;
+
+    color: #0067C1 !important;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 2px 8px rgba(0, 49, 91, .08);
+}
+
+
+body.role-divisi-penanganan:has(.dp-page)
+.sidebar-link.active::before {
+
+    content: none;
+
+    display: none;
+}
+
+
+/* ============================================================
+   10. IKON OUTLINE SIDEBAR
+   ============================================================ */
+
+/* Dashboard */
+
+body.role-divisi-penanganan:has(.dp-page)
+.sidebar-link[href$="/dashboard"] {
+
+    --dp-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 11 10-9 10 9M5 10v11h5v-7h4v7h5V10'/%3E%3C/svg%3E");
+}
+
+
+/* Data Pengaduan */
+
+body.role-divisi-penanganan:has(.dp-page)
+.sidebar-link[href$="/data-pengaduan"] {
+
+    --dp-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h8'/%3E%3C/svg%3E");
+}
+
+
+/* Monitoring Penanganan */
+
+body.role-divisi-penanganan:has(.dp-page)
+.sidebar-link[href*="/monitoring-penanganan"] {
+
+    --dp-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 18 9 11l4 4 8-10M15 5h6v6M3 22h18'/%3E%3C/svg%3E");
+}
+
+
+/* Manajemen Konsultasi */
+
+body.role-divisi-penanganan:has(.dp-page)
+.sidebar-link[href*="/dashboard/konsultasi"] {
+
+    --dp-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M2 21v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3zM17 3a4 4 0 0 1 0 8M19 14a5 5 0 0 1 3 4v3h-3'/%3E%3C/svg%3E");
+}
+
+
+/* Statistik Laporan */
+
+body.role-divisi-penanganan:has(.dp-page)
+.sidebar-link[href*="statistik"] {
+
+    --dp-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v18h18M8 17v-5m5 5V8m5 9V4'/%3E%3C/svg%3E");
+}
+
+
+/* Sembunyikan ikon lama pada menu
+   yang memiliki ikon pengganti */
+
+body.role-divisi-penanganan:has(.dp-page)
+.sidebar-link:is(
+    [href$="/dashboard"],
+    [href$="/data-pengaduan"],
+    [href*="/monitoring-penanganan"],
+    [href*="/dashboard/konsultasi"],
+    [href*="statistik"]
+)
+.sidebar-icon {
+
+    display: none;
+}
+
+
+/* Render Ikon Outline */
+
+body.role-divisi-penanganan:has(.dp-page)
+.sidebar-link:is(
+    [href$="/dashboard"],
+    [href$="/data-pengaduan"],
+    [href*="/monitoring-penanganan"],
+    [href*="/dashboard/konsultasi"],
+    [href*="statistik"]
+)::after {
+
+    content: "";
+
+    display: block;
+
+    position: static;
+
+    order: -1;
+
+    width: 19px;
+    height: 19px;
+
+    flex-shrink: 0;
+
+    background-color: currentColor;
+
+    -webkit-mask:
+        var(--dp-menu-icon) center / contain no-repeat;
+
+    mask:
+        var(--dp-menu-icon) center / contain no-repeat;
+
+    transform: none;
+
+    pointer-events: none;
+}
+
+
+/* ============================================================
+   11. BAGIAN BAWAH SIDEBAR
+   ============================================================ */
+
+body.role-divisi-penanganan:has(.dp-page)
+.sidebar-bottom {
+
+    margin-top: auto;
+
+    padding: 24px 13px 0;
+
+    color: #FFFFFF;
+}
+
+
+body.role-divisi-penanganan:has(.dp-page)
+.sidebar-bottom p {
+
+    max-width: 100%;
+
+    margin: 0 0 15px;
+
+    color: #FFFFFF;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    line-height: 1.75;
+}
+
+
+body.role-divisi-penanganan:has(.dp-page)
+.sidebar-small-line {
+
+    width: 35px;
+    height: 3px;
+
+    background: #FFFFFF;
+
+    border-radius: 99px;
+}
+
+
+body.role-divisi-penanganan:has(.dp-page)
+.sidebar-heart,
+
+body.role-divisi-penanganan:has(.dp-page)
+.dashboard-sidebar::before,
+
+body.role-divisi-penanganan:has(.dp-page)
+.dashboard-sidebar::after {
+
+    content: none;
+
+    display: none;
+}
+
+
+/* ============================================================
+   12. BANNER DATA PENGADUAN
+   JARAK ATAS 0 PX
+   ============================================================ */
+
+body.role-divisi-penanganan
+.dp-page .dp-hero {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: var(--dp-hero-height);
+
+    margin: 0 0 var(--dp-hero-margin);
+
+    padding: var(--dp-hero-padding);
+
+    background: var(--dp-hero-bg);
+
+    border: var(--dp-hero-border);
+    border-radius: var(--dp-hero-radius);
+
+    color: var(--dp-hero-title);
+
+    overflow: hidden;
+
+    box-shadow: none;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-hero::before,
+
+body.role-divisi-penanganan
+.dp-page .dp-hero::after,
+
+body.role-divisi-penanganan
+.dp-page .dp-hero .hero-decoration {
+
+    display: none;
+
+    content: none;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-hero .hero-content {
+
+    position: relative;
+
+    z-index: 1;
+
+    width: 100%;
+
+    max-width: var(--dp-hero-content-width);
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Label Banner */
+
+body.role-divisi-penanganan
+.dp-page .dp-hero .hero-eyebrow {
+
+    display: block;
+
+    width: fit-content;
+
+    margin: 0 0 8px;
+
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+
+    color: var(--dp-hero-eyebrow);
+
+    font-size: var(--dp-eyebrow-size);
+    font-weight: 800;
+
+    letter-spacing: 1.3px;
+
+    line-height: 1.5;
+}
+
+
+/* Judul Banner */
+
+body.role-divisi-penanganan
+.dp-page .dp-hero h1 {
+
+    margin: 0 0 7px;
+    padding: 0;
+
+    color: var(--dp-hero-title);
+
+    font-size: var(--dp-hero-size);
+    font-weight: 800;
+
+    letter-spacing: -.6px;
+
+    line-height: 1.25;
+}
+
+
+/* Deskripsi Banner */
+
+body.role-divisi-penanganan
+.dp-page .dp-hero p {
+
+    width: 100%;
+
+    max-width: var(--dp-hero-description-width);
+
+    margin: 0;
+    padding: 0;
+
+    color: var(--dp-hero-text);
+
+    font-size: var(--dp-hero-description-size);
+    font-weight: 500;
+
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   13. CARD INFORMASI PENGELOLAAN DATA
+   ============================================================ */
+
+body.role-divisi-penanganan
+.dp-page .dp-access-banner {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: var(--dp-access-gap);
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: var(--dp-access-height);
+
+    margin: 0 0 var(--dp-access-margin);
+
+    padding: var(--dp-access-padding);
+
+    background: var(--dp-soft);
+
+    border: 1px solid var(--dp-border);
+    border-radius: var(--dp-access-radius);
+
+    box-shadow: var(--dp-access-shadow);
+}
+
+
+/* Ikon Dokumen */
+
+body.role-divisi-penanganan
+.dp-page .dp-access-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: var(--dp-icon-size);
+    height: var(--dp-icon-size);
+
+    padding: 0;
+
+    background: var(--dp-icon-bg);
+
+    border-radius: var(--dp-icon-radius);
+
+    color: var(--dp-icon-color);
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-access-icon svg {
+
+    display: block;
+
+    width: var(--dp-icon-svg-size);
+    height: var(--dp-icon-svg-size);
+}
+
+
+/* Teks Informasi */
+
+body.role-divisi-penanganan
+.dp-page .dp-access-banner .role-banner-text {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-access-banner .role-banner-text strong {
+
+    display: block;
+
+    margin: 0 0 3px;
+
+    color: var(--dp-title);
+
+    font-size: var(--dp-info-title-size);
+    font-weight: 800;
+
+    line-height: 1.4;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-access-banner .role-banner-text p {
+
+    margin: 0;
+
+    color: var(--dp-description);
+
+    font-size: var(--dp-info-description-size);
+
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   14. BADGE AKSES
+   ============================================================ */
+
+body.role-divisi-penanganan
+.dp-page .dp-access-badge {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    flex-shrink: 0;
+
+    min-height: var(--dp-badge-height);
+
+    padding: var(--dp-badge-padding);
+
+    background: var(--dp-badge-bg);
+
+    border: 1px solid var(--dp-badge-border);
+    border-radius: var(--dp-badge-radius);
+
+    color: var(--dp-badge-text);
+
+    font-size: var(--dp-badge-font);
+    font-weight: 800;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+    cursor: default;
+
+    text-decoration: none;
+
+    box-shadow: none;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-access-badge svg {
+
+    display: block;
+
+    width: 14px;
+    height: 14px;
+
+    flex-shrink: 0;
+}
+
+
+
+
+
+/* ============================================================
+   15. CARD DAFTAR LAPORAN
+   ============================================================ */
+
+body.role-divisi-penanganan
+.dp-page .dp-report-panel {
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    margin: 0 0 var(--dp-panel-margin);
+
+    padding: var(--dp-panel-padding);
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--dp-border);
+    border-radius: var(--dp-panel-radius);
+
+    box-shadow: var(--dp-panel-shadow);
+}
+
+
+/* Header Card */
+
+body.role-divisi-penanganan
+.dp-page .dp-panel-heading {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    min-height: 28px;
+
+    margin: 0 0 var(--dp-panel-heading-margin);
+
+    padding: 0;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-panel-heading h2 {
+
+    margin: 0;
+
+    color: var(--dp-title);
+
+    font-size: var(--dp-panel-title-size);
+    font-weight: 800;
+
+    letter-spacing: -.2px;
+
+    line-height: 1.4;
+}
+
+
+/* Jumlah Laporan */
+
+body.role-divisi-penanganan
+.dp-page .dp-report-count {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 30px;
+
+    padding: 5px 10px;
+
+    background: var(--dp-soft);
+
+    border: 1px solid var(--dp-border);
+    border-radius: 8px;
+
+    color: var(--dp-count-color);
+
+    font-size: var(--dp-count-font);
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   16. FORM PENCARIAN
+   ============================================================ */
+
+body.role-divisi-penanganan
+.dp-page .dp-report-search {
+
+    display: flex;
+    align-items: center;
+
+    gap: var(--dp-search-gap);
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 0 var(--dp-search-margin);
+
+    padding: 0;
+}
+
+
+/* Input Pencarian */
+
+body.role-divisi-penanganan
+.dp-page .dp-report-search input {
+
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    height: var(--dp-control-height);
+
+    margin: 0;
+
+    padding: var(--dp-input-padding);
+
+    background-color: #FFFFFF;
+
+    background-image: var(--dp-input-icon);
+
+    background-repeat: no-repeat;
+
+    background-position: 12px center;
+
+    background-size: 17px 17px;
+
+    border: 1px solid var(--dp-input-border);
+    border-radius: var(--dp-control-radius);
+
+    color: var(--dp-input-text);
+
+    font-family: inherit;
+    font-size: var(--dp-input-font);
+    font-weight: 500;
+
+    outline: none;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-report-search input::placeholder {
+
+    color: var(--dp-input-placeholder);
+
+    opacity: 1;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-report-search input:hover {
+
+    border-color: var(--dp-input-hover);
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-report-search input:focus {
+
+    border-color: var(--dp-primary);
+
+    box-shadow:
+        0 0 0 3px var(--dp-focus-shadow);
+}
+
+
+/* ============================================================
+   17. TOMBOL CARI DAN KELOLA
+   ============================================================ */
+
+body.role-divisi-penanganan
+.dp-page :is(.dp-search-button, .dp-action-button) {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    flex-shrink: 0;
+
+    margin: 0;
+
+    background: var(--dp-primary);
+
+    border: 1px solid var(--dp-primary);
+
+    color: #FFFFFF;
+
+    font-family: inherit;
+    font-size: var(--dp-button-font);
+    font-weight: var(--dp-button-weight);
+
+    line-height: 1.4;
+
+    text-align: center;
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    box-shadow: none;
+
+    transition:
+        background-color .2s ease,
+        border-color .2s ease;
+}
+
+
+body.role-divisi-penanganan
+.dp-page :is(.dp-search-button, .dp-action-button):hover {
+
+    background: var(--dp-primary-dark);
+
+    border-color: var(--dp-primary-dark);
+
+    color: #FFFFFF;
+
+    text-decoration: none;
+}
+
+
+/* Tombol Cari */
+
+body.role-divisi-penanganan
+.dp-page .dp-search-button {
+
+    min-width: var(--dp-search-width);
+
+    height: var(--dp-control-height);
+
+    padding: 0 16px;
+
+    border-radius: var(--dp-control-radius);
+}
+
+
+/* Tombol Kelola */
+
+body.role-divisi-penanganan
+.dp-page .dp-action-button {
+
+    width: var(--dp-action-width);
+
+    min-width: 0;
+
+    max-width: var(--dp-action-max-width);
+
+    min-height: var(--dp-action-height);
+
+    padding: var(--dp-action-padding);
+
+    border-radius: var(--dp-action-radius);
+}
+
+
+/* Ikon Panah Kelola */
+
+body.role-divisi-penanganan
+.dp-page .dp-action-button svg {
+
+    display: block;
+
+    width: 14px;
+    height: 14px;
+
+    flex-shrink: 0;
+}
+
+
+/* ============================================================
+   18. TOMBOL RESET
+   ============================================================ */
+
+body.role-divisi-penanganan
+.dp-page .dp-reset-button {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    min-height: var(--dp-control-height);
+
+    padding: 8px 13px;
+
+    background: var(--dp-reset-bg);
+
+    border: 1px solid var(--dp-reset-border);
+    border-radius: var(--dp-control-radius);
+
+    color: var(--dp-reset-text);
+
+    font-family: inherit;
+    font-size: var(--dp-button-font);
+    font-weight: var(--dp-button-weight);
+
+    line-height: 1.4;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    transition:
+        background-color .2s ease,
+        border-color .2s ease,
+        color .2s ease;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-reset-button:hover {
+
+    background: var(--dp-reset-hover);
+
+    color: var(--dp-reset-hover-text);
+
+    text-decoration: none;
+}
+
+
+/* ============================================================
+   19. VALIDASI DAN HASIL PENCARIAN
+   ============================================================ */
+
+body.role-divisi-penanganan
+.dp-page .report-search-error {
+
+    margin: 0 0 10px;
+
+    color: #B42343;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-search-information {
+
+    margin: 0 0 12px;
+
+    color: var(--dp-muted);
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-search-information strong {
+
+    color: var(--dp-title);
+
+    font-weight: 800;
+}
+
+
+/* ============================================================
+   20. KONTAINER TABEL
+   ============================================================ */
+
+body.role-divisi-penanganan
+.dp-page .dp-table-responsive {
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    overflow-x: auto;
+
+    border: 1px solid var(--dp-table-border);
+    border-radius: var(--dp-table-radius);
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        var(--dp-scrollbar-color) transparent;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+
+/* ============================================================
+   21. STRUKTUR TABEL
+   ============================================================ */
+
+body.role-divisi-penanganan
+.dp-page .dp-report-table {
+
+    width: 100%;
+
+    min-width: var(--dp-table-min-width);
+
+    margin: 0;
+
+    border: 0;
+
+    border-collapse: collapse;
+    border-spacing: 0;
+
+    table-layout: var(--dp-table-layout);
+}
+
+
+/* Proporsi Lima Kolom Divisi Penanganan */
+
+body.role-divisi-penanganan
+.dp-page .dp-report-table
+thead tr:has(th:nth-child(5)) th:nth-child(1) {
+
+    width: 29%;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-report-table
+thead tr:has(th:nth-child(5)) th:nth-child(2) {
+
+    width: 24%;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-report-table
+thead tr:has(th:nth-child(5)) th:nth-child(3) {
+
+    width: 20%;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-report-table
+thead tr:has(th:nth-child(5)) th:nth-child(4) {
+
+    width: 15%;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-report-table
+thead tr:has(th:nth-child(5)) th:nth-child(5) {
+
+    width: 12%;
+
+    text-align: center;
+}
+
+
+/* ============================================================
+   22. HEADER TABEL
+   ============================================================ */
+
+body.role-divisi-penanganan
+.dp-page .dp-report-table thead {
+
+    background: var(--dp-table-header);
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-report-table th {
+
+    padding: var(--dp-table-header-padding);
+
+    background: transparent;
+
+    border: 0;
+
+    border-bottom:
+        1px solid var(--dp-table-header-border);
+
+    color: var(--dp-table-header-text);
+
+    font-size: var(--dp-table-heading-font);
+    font-weight: 800;
+
+    line-height: 1.4;
+
+    text-align: left;
+
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   23. ISI TABEL
+   ============================================================ */
+
+body.role-divisi-penanganan
+.dp-page .dp-report-table td {
+
+    height: var(--dp-row-height);
+
+    padding: var(--dp-table-cell-padding);
+
+    background: transparent;
+
+    border: 0;
+
+    border-bottom:
+        1px solid var(--dp-row-border);
+
+    color: var(--dp-row-text);
+
+    font-size: var(--dp-table-font);
+
+    line-height: 1.5;
+
+    text-align: left;
+
+    vertical-align: middle;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-report-table tbody tr {
+
+    background: #FFFFFF;
+
+    transition:
+        background-color .16s ease;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-report-table tbody tr:nth-child(even) {
+
+    background: var(--dp-row-even);
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-report-table tbody tr:hover {
+
+    background: var(--dp-row-hover);
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-report-table tbody tr:last-child td {
+
+    border-bottom: none;
+}
+
+
+/* ============================================================
+   24. NOMOR LAPORAN
+   ============================================================ */
+
+body.role-divisi-penanganan
+.dp-page .dp-report-table .report-number {
+
+    color: var(--dp-number-color);
+
+    font-weight: var(--dp-number-weight);
+
+    white-space: normal;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   25. KATEGORI DAN TANGGAL
+   ============================================================ */
+
+body.role-divisi-penanganan
+.dp-page .dp-report-category {
+
+    color: var(--dp-row-text);
+
+    font-size: var(--dp-table-font);
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-report-date {
+
+    color: var(--dp-date-color);
+
+    font-size: var(--dp-date-font);
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   26. BADGE STATUS PENGADUAN
+   ============================================================ */
+
+body.role-divisi-penanganan
+.dp-page .dp-report-status {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    max-width: 100%;
+
+    min-height: 25px;
+
+    padding: 5px 9px;
+
+    border-radius: 8px;
+
+    font-size: var(--dp-status-font);
+    font-weight: 800;
+
+    line-height: 1.4;
+
+    white-space: normal;
+
+    text-align: center;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Status Divisi Penanganan */
+
+body.role-divisi-penanganan
+.dp-page .dp-report-table
+.dp-report-status[data-status] {
+
+    min-height: 28px;
+
+    padding: 5px 10px;
+
+    background: #FFF4BB !important;
+
+    border: none;
+
+    border-radius: 8px;
+
+    color: #765D00 !important;
+
+    font-weight: 700;
+
+    box-shadow: none;
+}
+
+
+/* ============================================================
+   27. KOLOM AKSI
+   ============================================================ */
+
+body.role-divisi-penanganan
+.dp-page .dp-report-action {
+
+    vertical-align: middle;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-report-table .dp-report-action {
+
+    text-align: center;
+}
+
+
+/* ============================================================
+   28. KONDISI DATA KOSONG
+   ============================================================ */
+
+body.role-divisi-penanganan
+.dp-page .dp-report-table .dp-table-empty {
+
+    padding: 24px 15px;
+
+    color: var(--dp-muted);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+
+/* ============================================================
+   29. PAGINATION
+   ============================================================ */
+
+body.role-divisi-penanganan
+.dp-page .dp-pagination {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 13px;
+}
+
+
+body.role-divisi-penanganan
+.dp-page :is(
+    .dp-pagination-link,
+    .dp-pagination-disabled
+) {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: var(--dp-pagination-height);
+
+    padding: var(--dp-pagination-padding);
+
+    border: 1px solid var(--dp-border);
+    border-radius: 8px;
+
+    font-size: var(--dp-pagination-font);
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-pagination-link {
+
+    background: #FFFFFF;
+
+    color: var(--dp-primary);
+
+    transition:
+        background-color .2s ease,
+        border-color .2s ease,
+        color .2s ease;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-pagination-link:hover {
+
+    background: var(--dp-hover-soft);
+
+    border-color: var(--dp-primary-light);
+
+    color: var(--dp-primary-dark);
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-pagination-disabled {
+
+    background: var(--dp-disabled-bg);
+
+    border-color: var(--dp-disabled-border);
+
+    color: var(--dp-disabled-text);
+
+    cursor: default;
+}
+
+
+body.role-divisi-penanganan
+.dp-page .dp-pagination-information {
+
+    color: var(--dp-muted);
+
+    font-size: var(--dp-pagination-font);
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+
+/* ============================================================
+   30. RESPONSIVE LAPTOP
+   MAX WIDTH 1366 PX
+   ============================================================ */
+
+@media (min-width: 1025px) and (max-width: 1366px) {
+
+    body.role-divisi-penanganan:has(.dp-page) {
+
+        --dp-sidebar-width: max(220px, 16%);
+
+        --dp-main-padding: 0 20px 22px;
+    }
+
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .dashboard-sidebar {
+
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .sidebar-link {
+
+        padding-left: 14px;
+        padding-right: 14px;
+
+        gap: 10px;
+
+        font-size: 14px;
+    }
+
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .sidebar-label {
+
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+
+    body.role-divisi-penanganan .dp-page {
+
+        --dp-hero-size: 27px;
+
+        --dp-hero-padding: 18px 23px;
+
+        --dp-panel-padding: 16px;
+
+        --dp-table-header-padding: 11px 10px;
+
+        --dp-table-cell-padding: 8px 10px;
+    }
+}
+
+
+
+
+
+
+
+/* ============================================================
+   32. RESPONSIVE TABLET
+   MAX WIDTH 1024 PX
+   ============================================================ */
+
+@media (max-width: 1024px) {
+
+    body.role-divisi-penanganan:has(.dp-page) {
+
+        --dp-main-padding: 0 16px 20px;
+    }
+
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .dashboard-navbar {
+
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .navbar-right {
+
+        gap: 12px;
+    }
+
+
+    body.role-divisi-penanganan .dp-page {
+
+        --dp-hero-size: 26px;
+
+        --dp-hero-padding: 18px 22px;
+
+        --dp-panel-padding: 15px;
+
+        --dp-access-padding: 11px 13px;
+    }
+}
+
+
+
+
+
+
+
+/* ============================================================
+   34. RESPONSIVE MOBILE
+   MAX WIDTH 768 PX
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+    body.role-divisi-penanganan:has(.dp-page) {
+
+        --dp-navbar-height: 64px;
+
+        --dp-main-padding: 0 12px 20px;
+    }
+
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .dashboard-navbar {
+
+        padding: 10px 12px;
+
+        gap: 9px;
+    }
+
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .dashboard-brand {
+
+        gap: 7px;
+    }
+
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .dashboard-logo {
+
+        width: 32px;
+        height: 32px;
+    }
+
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .dashboard-brand > span {
+
+        font-size: 19px;
+    }
+
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .navbar-role > div {
+
+        display: none;
+    }
+
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .role-avatar {
+
+        width: 34px;
+        height: 34px;
+
+        font-size: 14px;
+    }
+
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .navbar-right {
+
+        gap: 8px;
+    }
+
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .logout-button {
+
+        min-width: 0;
+
+        min-height: 34px;
+
+        padding: 7px 10px;
+
+        gap: 5px;
+
+        border-radius: 9px;
+
+        font-size: 13px;
+    }
+
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .sidebar-toggle {
+
+        color: #0067C1;
+
+        background: #EAF4FF;
+
+        border-color: #D4E6FA;
+    }
+
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .dashboard-sidebar {
+
+        border-radius: 0;
+    }
+
+
+    body.role-divisi-penanganan .dp-page {
+
+        --dp-hero-height: 108px;
+
+        --dp-hero-padding: 16px 18px;
+
+        --dp-hero-radius: 14px;
+
+        --dp-hero-size: 24px;
+
+        --dp-input-font: 16px;
+
+        --dp-eyebrow-size: 11px;
+
+        --dp-hero-description-size: 14px;
+
+        --dp-access-height: 0px;
+
+        --dp-access-padding: 11px 12px;
+
+        --dp-access-gap: 10px;
+
+        --dp-icon-size: 32px;
+
+        --dp-panel-title-size: 17px;
+
+        --dp-panel-padding: 13px;
+
+        --dp-panel-radius: 14px;
+
+        --dp-search-gap: 8px;
+    }
+
+
+
+
+
+
+
+
+    body.role-divisi-penanganan
+    .dp-page .dp-access-banner {
+
+        flex-wrap: wrap;
+    }
+
+
+    body.role-divisi-penanganan
+    .dp-page .dp-access-badge {
+
+        margin-left: auto;
+    }
+
+
+    body.role-divisi-penanganan
+    .dp-page .dp-pagination {
+
+        justify-content: center;
+    }
+}
+
+
+/* ============================================================
+   35. RESPONSIVE MOBILE KECIL
+   MAX WIDTH 480 PX
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .dashboard-navbar {
+
+        padding: 9px 10px;
+
+        gap: 7px;
+    }
+
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .navbar-brand-area {
+
+        gap: 6px;
+    }
+
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .dashboard-brand > span {
+
+        font-size: 16px;
+    }
+
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .dashboard-logo {
+
+        width: 28px;
+        height: 28px;
+    }
+
+
+    body.role-divisi-penanganan:has(.dp-page)
+    .role-avatar {
+
+        display: none;
+    }
+
+
+    body.role-divisi-penanganan .dp-page {
+
+        --dp-hero-size: 22px;
+
+        --dp-panel-title-size: 17px;
+
+        --dp-pagination-font: 12px;
+
+        --dp-pagination-padding: 7px 9px;
+    }
+
+
+
+
+
+
+
+
+    body.role-divisi-penanganan
+    .dp-page .dp-access-banner {
+
+        align-items: flex-start;
+    }
+
+
+    body.role-divisi-penanganan
+    .dp-page .dp-access-banner .role-banner-text {
+
+        flex-basis: calc(
+            100% - var(--dp-icon-size) - 10px
+        );
+    }
+
+
+    body.role-divisi-penanganan
+    .dp-page .dp-access-badge {
+
+        margin-left: 0;
+    }
+
+
+    body.role-divisi-penanganan
+    .dp-page .dp-report-search {
+
+        flex-wrap: wrap;
+    }
+
+
+    body.role-divisi-penanganan
+    .dp-page .dp-report-search input {
+
+        flex: 1 1 100%;
+    }
+
+
+    body.role-divisi-penanganan
+    .dp-page :is(
+        .dp-search-button,
+        .dp-reset-button
+    ) {
+
+        flex: 1;
+    }
+
+
+    body.role-divisi-penanganan
+    .dp-page .dp-pagination {
+
+        gap: 8px;
+    }
+}
+
+
+/* ============================================================
+   36. RESPONSIVE SHORT VIEWPORT
+   UNTUK LAPTOP DENGAN TINGGI LAYAR TERBATAS
+   ============================================================ */
+
+@media (min-width: 1025px) and (max-height: 800px) {
+
+    body.role-divisi-penanganan .dp-page {
+
+        --dp-hero-height: 104px;
+
+        --dp-hero-padding: 14px 24px;
+
+        --dp-hero-margin: 12px;
+
+        --dp-access-height: 60px;
+
+        --dp-access-padding: 8px 16px;
+
+        --dp-access-margin: 12px;
+
+        --dp-panel-padding: 15px 19px;
+
+        --dp-panel-heading-margin: 10px;
+
+        --dp-search-margin: 12px;
+
+        --dp-control-height: 40px;
+
+        --dp-row-height: 46px;
+
+        --dp-table-header-padding: 10px 12px;
+
+        --dp-table-cell-padding: 7px 12px;
+
+        --dp-action-height: 34px;
+
+        --dp-action-padding: 6px 11px;
+    }
+}
+
+
+/* ============================================================
+   37. AKSESIBILITAS KEYBOARD
+   ============================================================ */
+
+body.role-divisi-penanganan
+.dp-page :is(button, input, a):focus-visible {
+
+    outline: 2px solid var(--dp-primary);
+
+    outline-offset: 2px;
+}
+
+
+body.role-divisi-penanganan:has(.dp-page)
+:is(
+    .logout-button,
+    .sidebar-link,
+    .sidebar-toggle
+):focus-visible {
+
+    outline: 3px solid #80BFFF;
+
+    outline-offset: 3px;
+}
+
+
+/* ============================================================
+   38. REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body.role-divisi-penanganan
+    .dp-page *,
+
+    body.role-divisi-penanganan:has(.dp-page)
+    :is(.sidebar-link, .logout-button) {
+
+        transition: none;
+
+        animation: none;
+    }
+}
+
+/* Standar tipografi sidebar lintas halaman. */
+body.role-divisi-penanganan:has(.dp-page) .sidebar-link { box-sizing: border-box; }
+body.role-divisi-penanganan:has(.dp-page) .sidebar-link > span:last-child { font-size: inherit; line-height: inherit; font-weight: inherit; letter-spacing: normal; }
+
+/* Standar dimensi banner lintas halaman (acuan Dashboard Penanganan). */
+body.role-divisi-penanganan:has(.dp-page) { --cc-banner-height: 128px; --cc-banner-padding: 22px 26px; --cc-banner-radius: 17px; --cc-banner-title: 28px; --cc-content-gutter: 27px; --cc-sidebar-width: 16%; }
+body.role-divisi-penanganan:has(.dp-page) .dashboard-main { box-sizing: border-box; margin-top: 0 !important; padding: 0 var(--cc-content-gutter) 22px !important; min-width: 0; }
+body.role-divisi-penanganan:has(.dp-page) .dp-page .dp-hero { box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; height: auto; min-height: var(--cc-banner-height) !important; padding: var(--cc-banner-padding) !important; margin: 0 0 12px !important; border: none; border-radius: var(--cc-banner-radius) !important; }
+body.role-divisi-penanganan:has(.dp-page) .dp-page .dp-hero h1 { font-size: var(--cc-banner-title) !important; line-height: 1.25; margin: 0 0 7px; }
+body.role-divisi-penanganan:has(.dp-page) .dp-page .dp-hero p { font-size: 14px !important; line-height: 1.6; margin: 0; }
+body.role-divisi-penanganan:has(.dp-page) .dp-page .dp-hero .hero-eyebrow { font-size: 11px; line-height: 1.5; }
+@media (min-width: 1025px) {
+    body.role-divisi-penanganan:has(.dp-page) .dashboard-sidebar { box-sizing: border-box; flex: 0 0 var(--cc-sidebar-width) !important; width: var(--cc-sidebar-width) !important; min-width: 0; }
+    body.role-divisi-penanganan:has(.dp-page) .dashboard-main { flex: 1 1 0; width: auto; max-width: calc(100% - var(--cc-sidebar-width)) !important; }
+}
+@media (min-width: 1025px) and (max-width: 1366px) { body.role-divisi-penanganan:has(.dp-page) { --cc-sidebar-width: max(220px, 16%); --cc-content-gutter: 20px; } }
+@media (max-width: 1024px) { body.role-divisi-penanganan:has(.dp-page) { --cc-content-gutter: 16px; } }
+@media (max-width: 768px) { body.role-divisi-penanganan:has(.dp-page) { --cc-content-gutter: 14px; --cc-banner-height: 115px; --cc-banner-padding: 18px 20px; --cc-banner-title: 25px; --cc-banner-radius: 13px; } }
+@media (max-width: 480px) { body.role-divisi-penanganan:has(.dp-page) { --cc-content-gutter: 12px; --cc-banner-height: 110px; --cc-banner-padding: 17px 18px; --cc-banner-title: 22px; } }

@@ -1,0 +1,1015 @@
+
+/* ========================================================
+   CAMPUSCARE - NAVBAR DAN NOTIFIKASI
+   ======================================================== */
+@import "./user-layout.css";
+:root {
+    --cc-primary: #0067C1;
+    --cc-primary-dark: #00315B;
+    --cc-primary-hover: #00549E;
+    --cc-heading: #00315B;
+    --cc-muted: #718096;
+    --cc-soft: #EAF3FF;
+    --cc-border: #C8DDF5;
+    --cc-nav-width: 1370px;
+}
+
+/* ========================================================
+   1. BOX SIZING
+   ======================================================== */
+
+.cc-navbar,
+.cc-navbar *,
+.cc-navbar *::before,
+.cc-navbar *::after,
+.cc-toast-container,
+.cc-toast-container * {
+    box-sizing: border-box;
+}
+
+.cc-navbar [hidden],
+.cc-toast-container [hidden] {
+    display: none !important;
+}
+
+/* ========================================================
+   2. NAVBAR DAN LOGO
+   ======================================================== */
+
+.cc-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    min-height: 70px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2EBF5;
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+.cc-navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: min(calc(100% - 48px), var(--cc-nav-width));
+    min-height: 70px;
+    margin: 0 auto;
+}
+
+.cc-navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    color: var(--cc-primary);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: default;
+}
+
+.cc-navbar-brand:hover {
+    color: var(--cc-primary);
+    text-decoration: none;
+}
+
+.cc-navbar-logo {
+    display: block;
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+/* Pembesaran visual tanpa mengubah ruang layout navbar. */
+.cc-navbar .cc-navbar-brand > .cc-navbar-logo {
+    transform: scale(1.25);
+    transform-origin: center;
+    object-fit: contain;
+    cursor: default;
+}
+
+.cc-navbar-brand-name {
+    background: linear-gradient(
+        110deg,
+        #1685DE 0%,
+        #0067C1 48%,
+        #00315B 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--cc-primary);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    line-height: 1.3;
+}
+
+/* ========================================================
+   3. MENU NAVIGASI
+   ======================================================== */
+
+.cc-navbar-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(14px, 1.7vw, 28px);
+    min-width: 0;
+    height: 70px;
+}
+
+.cc-navbar-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0 3px;
+    color: #526579;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.cc-navbar-link:hover,
+.cc-navbar-link:focus,
+.cc-navbar-link.active {
+    color: var(--cc-primary);
+    text-decoration: none;
+}
+
+.cc-navbar-link.active {
+    font-weight: 700;
+}
+
+.cc-navbar-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    width: calc(100% - 4px);
+    height: 3px;
+    background: var(--cc-primary);
+    border-radius: 5px;
+    transform: translateX(-50%);
+}
+
+/* ========================================================
+   4. TOMBOL AKUN DAN HAMBURGER
+   ======================================================== */
+
+.cc-navbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.cc-navbar-logout-form {
+    margin: 0;
+}
+
+.cc-navbar-login,
+.cc-navbar-register,
+.cc-navbar-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    min-width: 96px;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.cc-navbar-register {
+    background: linear-gradient(
+        110deg,
+        #0067C1,
+        #00315B
+    );
+    border: 1px solid transparent;
+    color: #FFFFFF;
+}
+
+.cc-navbar-logout {
+    background: linear-gradient(
+        110deg,
+        #0067C1 0%,
+        #00549E 55%,
+        #00315B 100%
+    );
+    border: 1px solid transparent;
+    color: #FFFFFF;
+}
+
+.cc-navbar-register:hover,
+.cc-navbar-logout:hover {
+    background: linear-gradient(
+        110deg,
+        #00549E,
+        #00315B
+    );
+    border-color: transparent;
+    color: #FFFFFF;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 103, 193, 0.18);
+    transform: translateY(-1px);
+}
+
+.cc-navbar-logout:active {
+    transform: translateY(0);
+}
+
+.cc-navbar-login {
+    background: #FFFFFF;
+    border: 1px solid var(--cc-border);
+    color: var(--cc-primary-dark);
+}
+
+.cc-navbar-login:hover {
+    background: var(--cc-soft);
+    border-color: var(--cc-primary);
+    color: var(--cc-primary);
+    text-decoration: none;
+}
+
+/* Ikon panah tombol keluar */
+
+.cc-navbar-logout svg {
+    display: block;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    stroke: currentColor;
+}
+
+.cc-navbar-logout i {
+    font-size: 13px;
+}
+
+.cc-navbar-toggle {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: #EAF3FF;
+    border: 1px solid var(--cc-border);
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.cc-navbar-toggle span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: var(--cc-primary);
+    border-radius: 5px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.cc-navbar-toggle.is-active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.cc-navbar-toggle.is-active span:nth-child(2) {
+    opacity: 0;
+}
+
+.cc-navbar-toggle.is-active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ========================================================
+   5. LONCENG DAN BADGE NOTIFIKASI
+   ======================================================== */
+
+.cc-navbar .cc-notification-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.cc-navbar .cc-notification-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: #FFFFFF;
+    border: 1px solid var(--cc-primary);
+    border-radius: 12px;
+    color: var(--cc-primary);
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.cc-navbar .cc-notification-button svg {
+    display: block;
+    width: 21px;
+    height: 21px;
+    stroke: currentColor;
+}
+
+.cc-navbar .cc-notification-button:hover,
+.cc-navbar .cc-notification-button[aria-expanded="true"] {
+    background: var(--cc-soft);
+    border-color: var(--cc-primary-dark);
+    color: var(--cc-primary-dark);
+}
+
+.cc-navbar .cc-notification-count {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 23px;
+    height: 23px;
+    padding: 0 5px;
+    background: var(--cc-primary);
+    border: 2px solid #FFFFFF;
+    border-radius: 20px;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* ========================================================
+   6. DROPDOWN NOTIFIKASI
+   ======================================================== */
+
+.cc-navbar .cc-notification-dropdown {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    z-index: 1100;
+    width: 420px;
+    max-width: calc(100vw - 28px);
+    max-height: min(460px, 75vh);
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #FFFFFF;
+    border: 1px solid #C8DDF5;
+    border-radius: 16px;
+    box-shadow: 0 16px 45px rgba(0, 49, 91, 0.13);
+    scrollbar-width: thin;
+}
+
+.cc-navbar .cc-notification-dropdown-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px 18px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2EBF5;
+}
+
+.cc-navbar .cc-notification-dropdown-header h3 {
+    margin: 0;
+    color: var(--cc-heading);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.cc-navbar .cc-unread-label {
+    padding: 5px 9px;
+    background: var(--cc-soft);
+    border-radius: 20px;
+    color: var(--cc-primary);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ========================================================
+   7. ITEM NOTIFIKASI DAN FORM POST
+   ======================================================== */
+
+.cc-navbar .cc-notification-item-form {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.cc-navbar .cc-notification-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    width: 100%;
+    min-height: 86px;
+    margin: 0;
+    padding: 15px 17px;
+    background: #FFFFFF;
+    border: 0;
+    border-bottom: 1px solid #E8EFF7;
+    border-radius: 0;
+    color: inherit;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: background 0.2s ease;
+}
+
+.cc-navbar .cc-notification-item:hover,
+.cc-navbar .cc-notification-item.unread {
+    background: #F2F7FD;
+    color: inherit;
+}
+
+.cc-navbar .cc-notification-item.read {
+    background: #FFFFFF;
+}
+
+.cc-navbar .cc-notification-item.read:hover {
+    background: #F8FAFD;
+}
+
+/* Ikon notifikasi */
+
+.cc-navbar .cc-notification-item-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 37px;
+    height: 37px;
+    background: #EAF3FF;
+    border-radius: 11px;
+    color: var(--cc-primary);
+}
+
+.cc-navbar .cc-notification-item-icon svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+}
+
+/* Konten notifikasi */
+
+.cc-navbar .cc-notification-item-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.cc-navbar .cc-notification-item-content h4 {
+    margin: 0 0 5px;
+    color: var(--cc-heading);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.cc-navbar .cc-notification-item-content p {
+    margin: 0 0 7px;
+    color: #64758A;
+    font-size: 14px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.cc-navbar .cc-notification-item-content time {
+    display: block;
+    color: #64758A;
+    font-size: 12px;
+}
+
+.cc-navbar .cc-notification-item.read h4 {
+    color: #526579;
+    font-weight: 700;
+}
+
+/* Indikator belum dibaca */
+
+.cc-navbar .cc-notification-unread-dot {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    margin-top: 6px;
+    background: var(--cc-primary);
+    border-radius: 50%;
+}
+
+/* Daftar notifikasi */
+
+.cc-navbar #notificationList {
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+/* ========================================================
+   8. KONDISI KOSONG
+   ======================================================== */
+
+.cc-navbar .cc-notification-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 165px;
+    padding: 24px 18px;
+    text-align: center;
+}
+
+.cc-navbar .cc-notification-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    background: var(--cc-soft);
+    border-radius: 13px;
+    color: var(--cc-primary);
+}
+
+.cc-navbar .cc-notification-empty strong {
+    color: var(--cc-heading);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.cc-navbar .cc-notification-empty p {
+    max-width: 300px;
+    margin: 0;
+    color: var(--cc-muted);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+/* ========================================================
+   9. TOAST NOTIFIKASI
+   ======================================================== */
+
+.cc-toast-container {
+    position: fixed;
+    top: 90px;
+    left: 50%;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: min(480px, calc(100vw - 28px));
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+    transform: translateX(-50%);
+    pointer-events: none;
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+.cc-toast-container:empty {
+    display: none;
+}
+
+.cc-toast-container .cc-toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    padding: 16px;
+    background: #FFFFFF;
+    border: 1px solid #C8DDF5;
+    border-left: 4px solid var(--cc-primary);
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(0, 49, 91, 0.13);
+    pointer-events: auto;
+    animation: ccToastEnter 0.25s ease-out;
+}
+
+.cc-toast-container .cc-toast-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    background: #EAF3FF;
+    border-radius: 11px;
+    color: var(--cc-primary);
+}
+
+.cc-toast-container .cc-toast-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.cc-toast-container .cc-toast-title {
+    margin: 0 0 6px;
+    color: var(--cc-heading);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.cc-toast-container .cc-toast-message {
+    margin: 0 0 8px;
+    color: #64758A;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.cc-toast-container .cc-toast-time {
+    display: block;
+    margin-bottom: 8px;
+    color: #64758A;
+    font-size: 12px;
+}
+
+.cc-toast-container .cc-toast-close {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: #718096;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.cc-toast-container .cc-toast-close:hover {
+    background: var(--cc-soft);
+    color: var(--cc-primary);
+}
+
+.cc-toast-container .cc-toast-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 9px 16px;
+    background: var(--cc-primary);
+    border: 1px solid var(--cc-primary);
+    border-radius: 8px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.cc-toast-container .cc-toast-action:hover {
+    background: var(--cc-primary-dark);
+    border-color: var(--cc-primary-dark);
+    color: #FFFFFF;
+}
+
+/* ========================================================
+   10. ANIMASI TOAST
+   ======================================================== */
+
+@keyframes ccToastEnter {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ccToastExit {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+.cc-toast-container .cc-toast.is-closing {
+    animation: ccToastExit 0.2s ease-in forwards;
+}
+
+/* ========================================================
+   11. RESPONSIVE DESKTOP DAN TABLET
+   ======================================================== */
+
+@media (max-width: 1200px) {
+
+    .cc-navbar-container {
+        gap: 14px;
+    }
+
+    .cc-navbar-brand-name {
+        font-size: 23px;
+    }
+
+    .cc-navbar-menu {
+        gap: 14px;
+    }
+
+    .cc-navbar-link {
+        font-size: 14px;
+    }
+}
+
+/* ========================================================
+   12. RESPONSIVE TABLET
+   ======================================================== */
+
+@media (max-width: 1100px) {
+
+    .cc-navbar-container {
+        flex-wrap: wrap;
+        gap: 12px;
+        width: calc(100% - 36px);
+        padding: 12px 0;
+    }
+
+    .cc-navbar-brand {
+        margin-right: auto;
+    }
+
+    .cc-navbar-actions {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .cc-navbar-toggle {
+        display: flex;
+        order: 3;
+    }
+
+    .cc-navbar-menu {
+        display: none;
+        order: 4;
+        flex: 0 0 100%;
+        width: 100%;
+        height: auto;
+        padding: 8px 0 3px;
+        border-top: 1px solid #E2EBF5;
+    }
+
+    .cc-navbar-menu.is-open {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 3px;
+    }
+
+    .cc-navbar-link {
+        justify-content: flex-start;
+        width: 100%;
+        min-height: 48px;
+        height: auto;
+        padding: 11px 14px;
+        border-radius: 0;
+        font-size: 15px;
+    }
+
+    .cc-navbar-link:hover {
+        background: transparent;
+    }
+
+    .cc-navbar-link.active {
+        background: transparent;
+        color: var(--cc-primary);
+    }
+
+    .cc-navbar-link.active::after {
+        top: 9px;
+        bottom: auto;
+        left: 0;
+        width: 3px;
+        height: calc(100% - 18px);
+        background: var(--cc-primary);
+        border-radius: 5px;
+        transform: none;
+    }
+}
+
+/* ========================================================
+   13. RESPONSIVE MOBILE
+   ======================================================== */
+
+@media (max-width: 600px) {
+
+    .cc-navbar-container {
+        width: calc(100% - 28px);
+        gap: 10px;
+        padding: 11px 0;
+    }
+
+    .cc-navbar-brand {
+        gap: 8px;
+    }
+
+    .cc-navbar-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .cc-navbar .cc-navbar-brand > .cc-navbar-logo {
+        transform: scale(1.25);
+    }
+
+    .cc-navbar-brand-name {
+        font-size: 22px;
+    }
+
+    .cc-navbar-actions {
+        gap: 6px;
+    }
+
+    .cc-navbar-login,
+    .cc-navbar-register,
+    .cc-navbar-logout {
+        min-height: 44px;
+        min-width: 0;
+        padding: 9px 14px;
+        font-size: 14px;
+    }
+
+    .cc-navbar-toggle,
+    .cc-navbar .cc-notification-button {
+        width: 44px;
+        height: 44px;
+    }
+
+    .cc-navbar .cc-notification-button svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .cc-navbar .cc-notification-dropdown {
+        position: fixed;
+        top: 70px;
+        left: 14px;
+        right: 14px;
+        width: auto;
+        max-width: none;
+        max-height: min(420px, 70dvh);
+    }
+
+    .cc-toast-container {
+        top: 85px;
+        width: calc(100vw - 28px);
+    }
+}
+
+/* ========================================================
+   14. RESPONSIVE MOBILE KECIL
+   ======================================================== */
+
+@media (max-width: 390px) {
+
+    .cc-navbar-container {
+        width: calc(100% - 22px);
+        gap: 8px;
+    }
+
+    .cc-navbar-logo {
+        width: 36px;
+        height: 36px;
+    }
+
+    .cc-navbar .cc-navbar-brand > .cc-navbar-logo {
+        transform: scale(1.20);
+    }
+
+    .cc-navbar-brand-name {
+        font-size: 20px;
+    }
+
+    .cc-navbar-login,
+    .cc-navbar-register,
+    .cc-navbar-logout {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    .cc-navbar .cc-notification-button,
+    .cc-navbar-toggle {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* Pada layar sempit, pertahankan ukuran teks dan target sentuh.
+   Area akun turun ke baris kedua, menu tetap di bawahnya. */
+@media (max-width: 480px) {
+    .cc-navbar-container {
+        row-gap: 10px;
+    }
+
+    .cc-navbar-brand {
+        order: 0;
+    }
+
+    .cc-navbar-toggle {
+        order: 1;
+    }
+
+    .cc-navbar-actions {
+        flex: 0 0 100%;
+        margin-left: 0;
+    }
+
+    .cc-navbar .cc-notification-dropdown {
+        top: 124px;
+        max-height: min(420px, calc(100dvh - 140px));
+    }
+
+    .cc-toast-container {
+        top: 136px;
+        max-height: calc(100dvh - 150px);
+    }
+}
+
+/* ========================================================
+   15. AKSESIBILITAS
+   ======================================================== */
+
+.cc-navbar a:focus-visible,
+.cc-navbar button:focus-visible,
+.cc-toast-container a:focus-visible,
+.cc-toast-container button:focus-visible {
+    outline: 2px solid var(--cc-primary);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cc-navbar *,
+    .cc-toast-container * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* ========================================================
+   16. KONSISTENSI TIPOGRAFI NAVBAR ANTARHALAMAN
+   ======================================================== */
+.cc-navbar#campuscareNavbar .cc-navbar-brand-name { font-size: 24px; }
+.cc-navbar#campuscareNavbar .cc-navbar-link { font-size: 14px; }
+.cc-navbar#campuscareNavbar .cc-navbar-login,
+.cc-navbar#campuscareNavbar .cc-navbar-register,
+.cc-navbar#campuscareNavbar .cc-navbar-logout { font-size: 14px; min-height: 44px; }
+@media (max-width: 1200px) {
+    .cc-navbar#campuscareNavbar .cc-navbar-brand-name { font-size: 23px; }
+    .cc-navbar#campuscareNavbar .cc-navbar-link { font-size: 14px; }
+}
+@media (max-width: 1100px) {
+    .cc-navbar#campuscareNavbar .cc-navbar-link { font-size: 15px; min-height: 48px; }
+}
+@media (max-width: 600px) {
+    .cc-navbar#campuscareNavbar .cc-navbar-brand-name { font-size: 22px; }
+    .cc-navbar#campuscareNavbar .cc-navbar-login,
+    .cc-navbar#campuscareNavbar .cc-navbar-register,
+    .cc-navbar#campuscareNavbar .cc-navbar-logout { font-size: 14px; min-height: 44px; }
+}
+@media (max-width: 390px) {
+    .cc-navbar#campuscareNavbar .cc-navbar-brand-name { font-size: 20px; }
+}

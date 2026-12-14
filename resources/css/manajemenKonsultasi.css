@@ -1,0 +1,6461 @@
+/* ============================================================
+   CAMPUSCARE - MANAJEMEN PENDAMPINGAN PSIKOLOGIS
+   ============================================================ */
+
+/* ============================================================
+   1. DESIGN TOKENS DIVISI PENANGANAN
+   ============================================================ */
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+) {
+    --mk-radius: 14px;
+    --mk-control-radius: 9px;
+    --mk-transition: .2s ease;
+
+    --mk-primary: #0067C1;
+    --mk-primary-hover: #003F7E;
+    --mk-navy: #00315B;
+
+    --mk-banner: linear-gradient(
+        90deg,
+        #0067C1 0%,
+        #00315B 100%
+    );
+
+    --mk-background: #FFFFFF;
+    --mk-dominant: #EAF4FF;
+    --mk-active: #D6EAFE;
+
+    --mk-white: #FFFFFF;
+    --mk-text: #08183F;
+    --mk-text-secondary: #193654;
+    --mk-muted: #647D99;
+
+    --mk-border: #D4E6FA;
+    --mk-border-strong: #B8D9F8;
+    --mk-input-border: #A9CFFF;
+
+    --mk-secondary-text: #0067C1;
+    --mk-secondary-bg: #EAF4FF;
+
+    --mk-avatar-bg: #EAF4FF;
+    --mk-avatar-text: #0067C1;
+
+    --mk-header-bg: linear-gradient(
+        180deg,
+        #C1EBFF 0%,
+        #9DDEFA 100%
+    );
+
+    --mk-header-cell: transparent;
+
+    --mk-row-even: #F7FAFE;
+    --mk-row-hover: #EDF6FF;
+    --mk-row-border: #E3EDF8;
+
+    --mk-focus: rgba(0, 103, 193, .12);
+
+    --mk-shadow:
+        0 3px 12px rgba(0, 103, 193, .045);
+
+    --mk-shadow-hover:
+        0 5px 15px rgba(0, 103, 193, .07);
+
+    --mk-dialog-shadow:
+        0 20px 60px rgba(0, 49, 91, .18);
+
+    --mk-backdrop: rgba(8, 24, 63, .42);
+
+    /* Semantic status colors */
+
+    --mk-success: #26794E;
+    --mk-success-bg: #E3F5E8;
+    --mk-success-border: #C6E5CD;
+    --mk-success-text: #295A36;
+
+    --mk-warning: #AE771F;
+    --mk-warning-bg: #FFF0CD;
+    --mk-warning-border: #F1DDA0;
+    --mk-warning-text: #76521B;
+
+    --mk-danger: #B42318;
+    --mk-danger-bg: #FFF5F4;
+    --mk-danger-border: #EBC2BE;
+    --mk-danger-hover: #FCE5E2;
+
+    --mk-neutral-bg: #EEF1F5;
+    --mk-neutral-border: #DCE3EB;
+    --mk-neutral-text: #526174;
+
+    --mk-role-bg: #EAF4FF;
+    --mk-role-border: #C6E1FA;
+    --mk-role-text: #0067C1;
+
+    --mk-toast-color: #26794E;
+    --mk-toast-border: #C6E5CD;
+
+    --mk-delete-color: #0067C1;
+    --mk-delete-hover: #003F7E;
+
+    --mk-stat-total-bg: #D6EAFE;
+    --mk-stat-total-color: #0067C1;
+
+    --mk-stat-schedule-bg: #EAF4FF;
+    --mk-stat-schedule-color: #0067C1;
+
+    --mk-main-padding: 0 27px 22px;
+
+    --mk-hero-height: 128px;
+    --mk-hero-padding: 22px 26px;
+    --mk-hero-radius: 17px;
+
+    /* Shared dashboard layout */
+
+    --mk-navbar-height: 70px;
+    --mk-navbar-padding: 10px 28px;
+
+    --mk-sidebar-width: 16%;
+    --mk-sidebar-padding: 26px 15px 28px;
+    --mk-sidebar-radius: 0 18px 0 0;
+
+    --mk-sidebar-gradient: linear-gradient(
+        110deg,
+        #0067C1 25%,
+        #00315B 100%
+    );
+
+    --mk-logo-size: 36px;
+    --mk-brand-font: 22px;
+
+    --mk-avatar-size: 38px;
+    --mk-avatar-font: 16px;
+
+    --mk-navbar-gap: 20px;
+
+    --mk-menu-height: 48px;
+    --mk-menu-font: 14px;
+    --mk-menu-padding: 10px 14px;
+    --mk-menu-gap: 7px;
+    --mk-menu-icon-size: 19px;
+
+    --mk-logout-width: 88px;
+    --mk-logout-height: 40px;
+    --mk-logout-padding: 8px 15px;
+
+    /* Outline SVG icons */
+
+    --mk-icon-house: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 11 10-9 10 9M5 10v11h5v-7h4v7h5V10'/%3E%3C/svg%3E");
+
+    --mk-icon-file: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h8'/%3E%3C/svg%3E");
+
+    --mk-icon-monitoring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 18 9 11l4 4 8-10M15 5h6v6M3 22h18'/%3E%3C/svg%3E");
+
+    --mk-icon-users: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M2 21v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3zM17 3a4 4 0 0 1 0 8M19 14a5 5 0 0 1 3 4v3h-3'/%3E%3C/svg%3E");
+
+    --mk-icon-chart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v18h18M8 17v-5m5 5V8m5 9V4'/%3E%3C/svg%3E");
+
+    --mk-icon-calendar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18M8 15h2m4 0h2'/%3E%3C/svg%3E");
+
+    --mk-icon-clipboard: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='18' rx='2'/%3E%3Crect x='9' y='2' width='6' height='4' rx='1'/%3E%3Cpath d='M9 11h6M9 15h6M9 19h4'/%3E%3C/svg%3E");
+
+    --mk-icon-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
+
+    --mk-icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8 12 3 3 5-6'/%3E%3C/svg%3E");
+
+    --mk-icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E");
+
+    --mk-icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6'/%3E%3C/svg%3E");
+
+    --mk-icon-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+
+    background: #FFFFFF;
+}
+
+
+/* ============================================================
+   2. RESET KHUSUS KOMPONEN KONSULTASI
+   ============================================================ */
+
+:is(
+    .mk-hero,
+    .mk-stats-grid,
+    .mk-panel,
+    .mk-alert,
+    .mk-success-toast,
+    .mk-delete-dialog,
+    .mk-status-dialog,
+    #ccFormJadwal,
+    #ccKelolaStatus,
+    .cc-history-detail-popover,
+    .cc-success-overlay
+),
+:is(
+    .mk-hero,
+    .mk-stats-grid,
+    .mk-panel,
+    .mk-alert,
+    .mk-success-toast,
+    .mk-delete-dialog,
+    .mk-status-dialog,
+    #ccFormJadwal,
+    #ccKelolaStatus,
+    .cc-history-detail-popover,
+    .cc-success-overlay
+) *,
+:is(
+    .mk-panel,
+    #ccFormJadwal,
+    #ccKelolaStatus,
+    .cc-history-detail-popover
+) *::before,
+:is(
+    .mk-panel,
+    #ccFormJadwal,
+    #ccKelolaStatus,
+    .cc-history-detail-popover
+) *::after {
+    box-sizing: border-box;
+}
+
+
+:is(
+    .mk-panel,
+    .mk-delete-dialog,
+    .mk-status-dialog,
+    #ccFormJadwal,
+    #ccKelolaStatus,
+    .cc-history-detail-popover
+)
+:is(button, input, select, textarea) {
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+
+:is(
+    .mk-panel,
+    #ccFormJadwal,
+    #ccKelolaStatus,
+    .cc-success-overlay
+) [hidden] {
+    display: none !important;
+}
+
+
+/* ============================================================
+   3. AREA UTAMA DASHBOARD
+   ============================================================ */
+
+body.role-divisi-penanganan
+.dashboard-main:has(
+    > .mk-hero-compact,
+    > #ccFormJadwal,
+    > #ccKelolaStatus
+) {
+    min-width: 0;
+    margin-top: 0;
+
+    padding: var(--mk-main-padding);
+
+    background: var(--mk-background);
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.dashboard-container {
+    width: 100%;
+    min-width: 0;
+    background: #FFFFFF;
+}
+
+
+@media (min-width: 1025px) {
+
+    body.role-divisi-penanganan:has(
+        .dashboard-main > .mk-hero-compact,
+        .dashboard-main > #ccFormJadwal,
+        .dashboard-main > #ccKelolaStatus
+    )
+    .dashboard-container {
+        display: flex;
+        align-items: stretch;
+
+        min-height: calc(
+            100dvh - var(--mk-navbar-height)
+        );
+    }
+
+    body.role-divisi-penanganan:has(
+        .dashboard-main > .mk-hero-compact,
+        .dashboard-main > #ccFormJadwal,
+        .dashboard-main > #ccKelolaStatus
+    )
+    .dashboard-sidebar {
+        flex: 0 0 var(--mk-sidebar-width);
+
+        width: var(--mk-sidebar-width);
+        min-width: 0;
+
+        min-height: calc(
+            100dvh - var(--mk-navbar-height)
+        );
+    }
+
+    body.role-divisi-penanganan
+    .dashboard-main:has(
+        > .mk-hero-compact,
+        > #ccFormJadwal,
+        > #ccKelolaStatus
+    ) {
+        flex: 1 1 0;
+
+        width: auto;
+        min-width: 0;
+
+        max-width: calc(
+            100% - var(--mk-sidebar-width)
+        );
+    }
+}
+
+
+/* ============================================================
+   4. NAVBAR DIVISI PENANGANAN
+   ============================================================ */
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.dashboard-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    width: 100%;
+    height: var(--mk-navbar-height);
+    min-height: var(--mk-navbar-height);
+
+    padding: var(--mk-navbar-padding);
+
+    background: #FFFFFF;
+
+    border-bottom: 1px solid #DCEAF9;
+    box-shadow: none;
+
+    box-sizing: border-box;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+:is(.navbar-brand-area, .dashboard-brand) {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+    min-width: 0;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.dashboard-brand {
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.dashboard-logo {
+    width: var(--mk-logo-size);
+    height: var(--mk-logo-size);
+
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.dashboard-brand > span {
+    background: linear-gradient(
+        90deg,
+        #0067C1,
+        #00315B
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    color: #00315B;
+
+    font-size: var(--mk-brand-font);
+    font-weight: 800;
+
+    letter-spacing: -.6px;
+    line-height: 1.2;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.dashboard-brand .brand-dot {
+    display: none;
+}
+
+
+/* ============================================================
+   5. PROFIL NAVBAR
+   ============================================================ */
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.navbar-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: var(--mk-navbar-gap);
+    min-width: 0;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.navbar-role {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+    min-width: 0;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.role-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--mk-avatar-size);
+    height: var(--mk-avatar-size);
+
+    flex-shrink: 0;
+
+    background: #0067C1;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: var(--mk-avatar-font);
+    font-weight: 700;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.navbar-role strong {
+    display: block;
+
+    margin: 0;
+
+    color: #08183F;
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.navbar-role small {
+    display: block;
+
+    margin-top: 2px;
+
+    color: #66758D;
+
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.navbar-right form {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+
+/* ============================================================
+   6. TOMBOL KELUAR
+   ============================================================ */
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-width: var(--mk-logout-width);
+    min-height: var(--mk-logout-height);
+
+    padding: var(--mk-logout-padding);
+
+    background: #0067C1;
+    color: #FFFFFF;
+
+    border: 1px solid #0067C1;
+    border-radius: 11px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+    box-shadow: none;
+
+    transition:
+        background-color .2s ease,
+        border-color .2s ease;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.logout-button:not(:has(svg))::after {
+    content: "";
+
+    display: block;
+    position: static;
+
+    width: 15px;
+    height: 15px;
+
+    flex-shrink: 0;
+
+    background-color: currentColor;
+
+    -webkit-mask:
+        var(--mk-icon-arrow) center / contain no-repeat;
+
+    mask:
+        var(--mk-icon-arrow) center / contain no-repeat;
+
+    pointer-events: none;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.logout-button svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.logout-button:hover {
+    background: #003F7E;
+    border-color: #003F7E;
+    color: #FFFFFF;
+}
+
+
+/* ============================================================
+   7. SIDEBAR DIVISI PENANGANAN
+   ============================================================ */
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.dashboard-sidebar {
+    display: flex;
+    flex-direction: column;
+
+    padding: var(--mk-sidebar-padding);
+
+    background: var(--mk-sidebar-gradient);
+
+    border: none;
+    border-radius: var(--mk-sidebar-radius);
+
+    color: #FFFFFF;
+
+    box-sizing: border-box;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.sidebar-label {
+    margin: 0 0 18px;
+    padding: 0 14px;
+
+    color: #FFFFFF;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: .5px;
+    line-height: 1.5;
+
+    text-transform: uppercase;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--mk-menu-gap);
+
+    width: 100%;
+    min-width: 0;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.sidebar-link {
+    --mk-menu-icon: none;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: var(--mk-menu-height);
+
+    padding: var(--mk-menu-padding);
+
+    background: transparent;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: var(--mk-menu-font);
+    font-weight: 600;
+    line-height: 1.5;
+
+    text-decoration: none;
+
+    transition:
+        background-color .2s ease,
+        color .2s ease;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.sidebar-link > span:last-child {
+    min-width: 0;
+    color: inherit;
+    white-space: normal;
+}
+
+
+/* ============================================================
+   8. ACTIVE DAN HOVER SIDEBAR
+   ============================================================ */
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.sidebar-link:hover {
+    background: #EAF4FF;
+    color: #0067C1;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.sidebar-link:is(
+    .active,
+    [aria-current="page"],
+    [href*="/dashboard/konsultasi"]
+) {
+    background: #D6EAFE;
+    color: #0067C1;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 2px 8px rgba(0, 49, 91, .08);
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.sidebar-link:is(
+    .active,
+    [aria-current="page"],
+    [href*="/dashboard/konsultasi"]
+):hover {
+    background: #D6EAFE;
+    color: #0067C1;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.sidebar-link.active::before {
+    display: none;
+    content: none;
+}
+
+
+/* ============================================================
+   9. IKON SIDEBAR
+   ============================================================ */
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.sidebar-link[href$="/dashboard"] {
+    --mk-menu-icon: var(--mk-icon-house);
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.sidebar-link[href*="/data-pengaduan"] {
+    --mk-menu-icon: var(--mk-icon-file);
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.sidebar-link[href*="/monitoring-penanganan"] {
+    --mk-menu-icon: var(--mk-icon-monitoring);
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.sidebar-link[href*="/dashboard/konsultasi"] {
+    --mk-menu-icon: var(--mk-icon-users);
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.sidebar-link[href*="statistik"] {
+    --mk-menu-icon: var(--mk-icon-chart);
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.sidebar-link:is(
+    [href$="/dashboard"],
+    [href*="/data-pengaduan"],
+    [href*="/monitoring-penanganan"],
+    [href*="/dashboard/konsultasi"],
+    [href*="statistik"]
+)
+.sidebar-icon {
+    display: none;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.sidebar-link:is(
+    [href$="/dashboard"],
+    [href*="/data-pengaduan"],
+    [href*="/monitoring-penanganan"],
+    [href*="/dashboard/konsultasi"],
+    [href*="statistik"]
+)::after {
+    content: "";
+
+    display: block;
+    position: static;
+
+    order: -1;
+
+    width: var(--mk-menu-icon-size);
+    height: var(--mk-menu-icon-size);
+
+    flex-shrink: 0;
+
+    background-color: currentColor;
+
+    -webkit-mask:
+        var(--mk-menu-icon) center / contain no-repeat;
+
+    mask:
+        var(--mk-menu-icon) center / contain no-repeat;
+
+    transform: none;
+    pointer-events: none;
+}
+
+
+/* ============================================================
+   10. FOOTER SIDEBAR
+   ============================================================ */
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 24px 13px 0;
+
+    color: #FFFFFF;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.sidebar-bottom p {
+    max-width: 100%;
+
+    margin: 0 0 15px;
+
+    color: #FFFFFF;
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.75;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.sidebar-small-line {
+    width: 35px;
+    height: 3px;
+
+    background: #FFFFFF;
+    border-radius: 99px;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.sidebar-heart,
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.dashboard-sidebar::before,
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+.dashboard-sidebar::after {
+    display: none;
+    content: none;
+}
+
+
+/* ============================================================
+   11. BANNER MANAJEMEN KONSULTASI
+   ============================================================ */
+
+.mk-hero.mk-hero-compact {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+    min-height: var(--mk-hero-height);
+
+    margin: 0 0 12px;
+    padding: var(--mk-hero-padding);
+
+    background: var(--mk-banner);
+
+    color: #FFFFFF;
+
+    border: 1px solid transparent;
+    border-radius: var(--mk-hero-radius);
+
+    box-shadow: none;
+    overflow: hidden;
+}
+
+
+.mk-hero.mk-hero-compact::before,
+.mk-hero.mk-hero-compact::after {
+    display: none;
+    content: none;
+}
+
+
+.mk-hero-content {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 950px;
+}
+
+
+.mk-hero.mk-hero-compact .mk-hero-label {
+    display: block;
+
+    margin: 0;
+    padding: 0;
+
+    color: #FFFFFF;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    line-height: 1.5;
+}
+
+
+.mk-hero.mk-hero-compact h1 {
+    margin: 0 0 8px;
+
+    color: #FFFFFF;
+
+    font-size: clamp(24px, 2.2vw, 30px);
+    font-weight: 800;
+    letter-spacing: -.5px;
+    line-height: 1.25;
+}
+
+
+.mk-hero.mk-hero-compact p {
+    max-width: 850px;
+    margin: 0;
+
+    color: #FFFFFF;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   12. NOTIFIKASI VALIDASI
+   ============================================================ */
+
+.mk-alert {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    margin: 0 0 13px;
+    padding: 11px 13px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+.mk-alert-success {
+    background: var(--mk-success-bg);
+    border-color: var(--mk-success-border);
+    color: var(--mk-success-text);
+}
+
+
+.mk-alert-error {
+    background: var(--mk-danger-bg);
+    border-color: var(--mk-danger-border);
+    color: var(--mk-danger);
+}
+
+
+.mk-alert strong {
+    display: block;
+
+    margin-bottom: 4px;
+
+    font-weight: 800;
+}
+
+
+.mk-alert ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+}
+
+
+.mk-alert li {
+    margin-bottom: 3px;
+}
+
+
+/* ============================================================
+   13. EMPAT CARD STATISTIK
+   ============================================================ */
+
+.mk-stats-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 12px;
+
+    width: 100%;
+    margin: 0 0 13px;
+}
+
+
+.mk-stat-card {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    min-width: 0;
+    min-height: 88px;
+
+    padding: 13px 15px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--mk-border);
+    border-radius: 13px;
+
+    box-shadow: var(--mk-shadow);
+
+    transition:
+        border-color var(--mk-transition),
+        box-shadow var(--mk-transition);
+}
+
+
+.mk-stat-card:hover {
+    border-color: var(--mk-border-strong);
+    box-shadow: var(--mk-shadow-hover);
+}
+
+
+.mk-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 39px;
+    height: 39px;
+
+    border-radius: 11px;
+
+    font-size: 21px;
+    font-weight: 700;
+}
+
+
+.mk-stat-total {
+    background: var(--mk-stat-total-bg);
+    color: var(--mk-stat-total-color);
+}
+
+
+.mk-stat-active {
+    background: var(--mk-success-bg);
+    color: var(--mk-success);
+}
+
+
+.mk-stat-schedule {
+    background: var(--mk-stat-schedule-bg);
+    color: var(--mk-stat-schedule-color);
+}
+
+
+.mk-stat-pending {
+    background: var(--mk-warning-bg);
+    color: var(--mk-warning);
+}
+
+
+/* Outline icon mapping */
+
+body.role-divisi-penanganan .mk-stat-total {
+    --mk-stat-svg: var(--mk-icon-users);
+}
+
+
+body.role-divisi-penanganan .mk-stat-active {
+    --mk-stat-svg: var(--mk-icon-check);
+}
+
+
+body.role-divisi-penanganan .mk-stat-schedule {
+    --mk-stat-svg: var(--mk-icon-clock);
+}
+
+
+body.role-divisi-penanganan .mk-stat-pending {
+    --mk-stat-svg: var(--mk-icon-clipboard);
+}
+
+
+body.role-divisi-penanganan:has(.mk-hero-compact)
+.mk-stat-icon {
+    font-size: 0;
+}
+
+
+body.role-divisi-penanganan:has(.mk-hero-compact)
+.mk-stat-icon::before {
+    content: "";
+
+    display: block;
+
+    width: 22px;
+    height: 22px;
+
+    background-color: currentColor;
+
+    -webkit-mask:
+        var(--mk-stat-svg) center / contain no-repeat;
+
+    mask:
+        var(--mk-stat-svg) center / contain no-repeat;
+}
+
+
+.mk-stat-content {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+
+.mk-stat-content > span {
+    color: var(--mk-text-secondary);
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+
+.mk-stat-content > strong {
+    display: block;
+
+    margin: 3px 0;
+
+    color: var(--mk-text);
+
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.2;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+.mk-stat-content > small {
+    color: var(--mk-muted);
+
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+
+body.role-divisi-penanganan:has(.mk-hero-compact)
+.mk-stat-content > span {
+    color: #08183F;
+}
+
+
+/* ============================================================
+   14. PANEL UTAMA
+   ============================================================ */
+
+.mk-panel {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    margin: 0 0 16px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--mk-border);
+    border-radius: 15px;
+
+    box-shadow: var(--mk-shadow);
+
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   15. NAVIGASI TAB
+   ============================================================ */
+
+.mk-tabs {
+    display: flex;
+    align-items: stretch;
+
+    gap: 4px;
+
+    padding: 10px 17px 0;
+
+    background: var(--mk-background);
+
+    border-bottom: 1px solid var(--mk-border);
+
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+
+.mk-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    gap: 8px;
+
+    min-height: 43px;
+
+    padding: 10px 15px;
+
+    background: transparent;
+    color: var(--mk-muted);
+
+    border-bottom: 3px solid transparent;
+    border-radius: 7px 7px 0 0;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+        color var(--mk-transition),
+        background-color var(--mk-transition),
+        border-color var(--mk-transition);
+}
+
+
+.mk-tab:hover {
+    background: var(--mk-dominant);
+    color: var(--mk-secondary-text);
+    text-decoration: none;
+}
+
+
+.mk-tab.active {
+    background: var(--mk-active);
+    color: var(--mk-primary);
+    border-bottom-color: var(--mk-primary);
+
+    font-weight: 800;
+}
+
+
+.mk-tab > span:first-child {
+    font-size: 15px;
+}
+
+
+.mk-tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 20px;
+    height: 20px;
+
+    padding: 0 5px;
+
+    background: var(--mk-primary);
+    color: #FFFFFF;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+
+.mk-tab:focus-visible {
+    outline: 3px solid var(--mk-focus);
+    outline-offset: -3px;
+}
+
+
+/* ============================================================
+   16. IKON OUTLINE TAB
+   ============================================================ */
+
+body.role-divisi-penanganan:has(.mk-hero-compact)
+.mk-tab[href*="tab=tim"] {
+    --mk-tab-icon: var(--mk-icon-users);
+}
+
+
+body.role-divisi-penanganan:has(.mk-hero-compact)
+.mk-tab[href*="tab=jadwal"] {
+    --mk-tab-icon: var(--mk-icon-calendar);
+}
+
+
+body.role-divisi-penanganan:has(.mk-hero-compact)
+.mk-tab[href*="tab=permintaan"] {
+    --mk-tab-icon: var(--mk-icon-clipboard);
+}
+
+
+body.role-divisi-penanganan:has(.mk-hero-compact)
+.mk-tab > span:first-child[aria-hidden="true"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+
+    font-size: 0;
+
+    color: #0067C1;
+}
+
+
+body.role-divisi-penanganan:has(.mk-hero-compact)
+.mk-tab > span:first-child[aria-hidden="true"]::before {
+    content: "";
+
+    width: 16px;
+    height: 16px;
+
+    background-color: currentColor;
+
+    -webkit-mask:
+        var(--mk-tab-icon) center / contain no-repeat;
+
+    mask:
+        var(--mk-tab-icon) center / contain no-repeat;
+}
+
+
+/* ============================================================
+   17. KONTEN TAB
+   ============================================================ */
+
+.mk-tab-content {
+    width: 100%;
+    min-width: 0;
+
+    padding: 19px 20px;
+}
+
+
+.mk-section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin: 0 0 16px;
+}
+
+
+.mk-section-header h2 {
+    margin: 0 0 5px;
+
+    color: var(--mk-text);
+
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+
+.mk-section-header p {
+    margin: 0;
+
+    color: var(--mk-muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+.mk-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    padding: 7px 11px;
+
+    background: var(--mk-dominant);
+    color: var(--mk-secondary-text);
+
+    border: 1px solid var(--mk-border);
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   18. FORM PENCARIAN
+   ============================================================ */
+
+.mk-search-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    margin: 0 0 13px;
+    padding: 12px 13px;
+
+    background: var(--mk-dominant);
+
+    border: 1px solid var(--mk-border);
+    border-radius: 11px;
+}
+
+
+.mk-search-box {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    flex: 1 1 190px;
+
+    min-width: 0;
+}
+
+
+.mk-search-box > span {
+    position: absolute;
+
+    top: 50%;
+    left: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 17px;
+    height: 17px;
+
+    color: var(--mk-primary);
+
+    font-size: 19px;
+    line-height: 1;
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+
+body.role-divisi-penanganan:has(.mk-hero-compact)
+.mk-search-box > span {
+    font-size: 0;
+}
+
+
+body.role-divisi-penanganan:has(.mk-hero-compact)
+.mk-search-box > span::before {
+    content: "";
+
+    display: block;
+
+    width: 17px;
+    height: 17px;
+
+    background-color: currentColor;
+
+    -webkit-mask:
+        var(--mk-icon-search) center / contain no-repeat;
+
+    mask:
+        var(--mk-icon-search) center / contain no-repeat;
+}
+
+
+.mk-search-box input {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    height: 38px;
+    min-height: 38px;
+
+    margin: 0;
+    padding: 0 12px 0 36px;
+
+    background: #FFFFFF;
+    color: var(--mk-text);
+
+    border: 1px solid var(--mk-input-border);
+    border-radius: var(--mk-control-radius);
+
+    font-size: 14px;
+    line-height: normal;
+
+    outline: none;
+
+    transition:
+        border-color var(--mk-transition),
+        box-shadow var(--mk-transition);
+}
+
+
+.mk-search-box input::placeholder {
+    color: var(--mk-muted);
+
+    line-height: normal;
+    opacity: 1;
+}
+
+
+.mk-search-box input:focus {
+    border-color: var(--mk-primary);
+
+    box-shadow:
+        0 0 0 3px var(--mk-focus);
+}
+
+
+/* ============================================================
+   19. TOMBOL UMUM
+   ============================================================ */
+
+.mk-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: 38px;
+
+    padding: 9px 15px;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: var(--mk-control-radius);
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--mk-transition),
+        border-color var(--mk-transition),
+        color var(--mk-transition);
+}
+
+
+.mk-button-primary {
+    background: var(--mk-primary);
+    border-color: var(--mk-primary);
+    color: #FFFFFF;
+}
+
+
+.mk-button-primary:hover {
+    background: var(--mk-primary-hover);
+    border-color: var(--mk-primary-hover);
+    color: #FFFFFF;
+}
+
+
+.mk-button-outline {
+    background: #FFFFFF;
+    color: var(--mk-secondary-text);
+    border-color: var(--mk-input-border);
+}
+
+
+.mk-button-outline:hover {
+    background: var(--mk-dominant);
+    border-color: var(--mk-primary);
+    color: var(--mk-secondary-text);
+}
+
+
+/* ============================================================
+   20. TOMBOL TAMBAH ANGGOTA DAN JADWAL
+   ============================================================ */
+
+.mk-add-page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+    min-height: 44px;
+
+    margin: 0 0 15px;
+    padding: 11px 16px;
+
+    background: var(--mk-primary);
+    color: #FFFFFF;
+
+    border: 1px solid var(--mk-primary);
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--mk-transition),
+        border-color var(--mk-transition);
+}
+
+
+.mk-add-page-link > span {
+    font-size: 19px;
+    line-height: 1;
+}
+
+
+body.role-divisi-penanganan:has(.mk-hero-compact)
+.mk-add-page-link > span[aria-hidden="true"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 17px;
+    height: 17px;
+
+    font-size: 0;
+}
+
+
+body.role-divisi-penanganan:has(.mk-hero-compact)
+.mk-add-page-link > span[aria-hidden="true"]::before {
+    content: "";
+
+    width: 17px;
+    height: 17px;
+
+    background-color: #FFFFFF;
+
+    -webkit-mask:
+        var(--mk-icon-plus) center / contain no-repeat;
+
+    mask:
+        var(--mk-icon-plus) center / contain no-repeat;
+}
+
+
+.mk-add-page-link:hover {
+    background: var(--mk-primary-hover);
+    border-color: var(--mk-primary-hover);
+    color: #FFFFFF;
+
+    text-decoration: none;
+}
+
+
+/* ============================================================
+   21. FORM INLINE
+   ============================================================ */
+
+.mk-form-description {
+    margin: 0 0 15px;
+
+    color: var(--mk-muted);
+
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+
+.mk-form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 13px 15px;
+}
+
+
+.mk-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+    min-width: 0;
+}
+
+
+.mk-field-full {
+    grid-column: 1 / -1;
+}
+
+
+.mk-field label {
+    color: var(--mk-text);
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+
+.mk-field :is(input, select, textarea) {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 9px 11px;
+
+    background: #FFFFFF;
+    color: var(--mk-text);
+
+    border: 1px solid var(--mk-input-border);
+    border-radius: var(--mk-control-radius);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    outline: none;
+}
+
+
+.mk-field :is(input, select) {
+    min-height: 42px;
+}
+
+
+.mk-field textarea {
+    min-height: 83px;
+
+    line-height: 1.6;
+    resize: vertical;
+}
+
+
+.mk-field :is(input, select, textarea):focus {
+    border-color: var(--mk-primary);
+
+    box-shadow:
+        0 0 0 3px var(--mk-focus);
+}
+
+
+.mk-form-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    gap: 9px;
+
+    margin-top: 17px;
+}
+
+
+/* ============================================================
+   22. WRAPPER TABEL
+   ============================================================ */
+
+.mk-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    margin-top: 13px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--mk-border);
+    border-radius: 11px;
+
+    overflow-x: auto;
+    overflow-y: auto;
+
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        var(--mk-border-strong) var(--mk-background);
+}
+
+
+/* ============================================================
+   23. STRUKTUR DAN HEADER TABEL
+   ============================================================ */
+
+.mk-table {
+    width: 100%;
+    min-width: 1060px;
+
+    margin: 0;
+
+    background: #FFFFFF;
+
+    border-collapse: collapse;
+    border-spacing: 0;
+
+    text-align: left;
+    table-layout: auto;
+}
+
+
+.mk-table thead {
+    background: var(--mk-header-bg);
+}
+
+
+.mk-table thead th {
+    background: var(--mk-header-cell);
+}
+
+
+.mk-table th {
+    padding: 12px;
+
+    border-bottom: 1px solid var(--mk-border);
+
+    color: var(--mk-text);
+
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.5;
+
+    text-align: left;
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   24. ISI TABEL
+   ============================================================ */
+
+.mk-table td {
+    padding: 12px;
+
+    border-bottom: 1px solid var(--mk-row-border);
+
+    color: var(--mk-text-secondary);
+
+    font-size: 14px;
+    line-height: 1.55;
+
+    vertical-align: middle;
+}
+
+
+.mk-table tbody tr {
+    background: #FFFFFF;
+
+    transition:
+        background-color var(--mk-transition);
+}
+
+
+.mk-table tbody tr:nth-child(even) {
+    background: var(--mk-row-even);
+}
+
+
+.mk-table tbody tr:hover {
+    background: var(--mk-row-hover);
+}
+
+
+.mk-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+body.role-divisi-penanganan:has(.mk-hero-compact)
+.mk-table tbody td {
+    background: transparent;
+}
+
+
+/* ============================================================
+   25. IDENTITAS ANGGOTA
+   ============================================================ */
+
+.mk-member {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    min-width: 180px;
+}
+
+
+.mk-member-avatar {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 40px;
+
+    width: 40px;
+    height: 40px;
+
+    overflow: hidden;
+
+    background: var(--mk-avatar-bg);
+    color: var(--mk-avatar-text);
+
+    border: 1px solid var(--mk-border);
+    border-radius: 50%;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+.mk-member-avatar-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: inherit;
+}
+
+
+.mk-member-avatar-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    color: var(--mk-avatar-text);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+.mk-member-avatar-fallback[hidden] {
+    display: none;
+}
+
+
+.mk-member strong,
+.mk-primary-text {
+    display: block;
+
+    color: var(--mk-text);
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+
+.mk-secondary-text {
+    display: block;
+
+    margin-top: 3px;
+
+    color: var(--mk-muted);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+.mk-contact {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+
+.mk-contact > span {
+    color: var(--mk-text-secondary);
+
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+}
+
+
+.mk-contact > small {
+    color: var(--mk-muted);
+
+    font-size: 12px;
+}
+
+
+.mk-nowrap {
+    white-space: nowrap;
+}
+
+
+.mk-muted {
+    color: var(--mk-muted);
+
+    font-size: 12px;
+}
+
+
+.mk-text-link {
+    color: var(--mk-primary);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+
+.mk-text-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ============================================================
+   26. BADGE PERAN, METODE DAN STATUS
+   ============================================================ */
+
+.mk-role-badge,
+.mk-method-badge,
+.mk-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    min-height: 25px;
+
+    padding: 5px 9px;
+
+    border: 1px solid transparent;
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    white-space: nowrap;
+}
+
+
+/* Psikolog */
+
+.mk-role-badge.is-psychologist {
+    background: var(--mk-active);
+    border-color: var(--mk-border-strong);
+    color: var(--mk-secondary-text);
+}
+
+
+/* Pendamping */
+
+.mk-role-badge.is-companion {
+    background: var(--mk-role-bg);
+    border-color: var(--mk-role-border);
+    color: var(--mk-role-text);
+}
+
+
+/* Metode konsultasi */
+
+.mk-method-badge {
+    background: var(--mk-dominant);
+    border-color: var(--mk-border);
+    color: var(--mk-secondary-text);
+}
+
+
+/* Aktif, tersedia dan selesai */
+
+.mk-status-active,
+.mk-status-tersedia,
+.mk-status-selesai {
+    background: var(--mk-success-bg);
+    border-color: var(--mk-success-border);
+    color: var(--mk-success-text);
+}
+
+
+/* Tidak aktif */
+
+.mk-status-inactive,
+.mk-status-nonaktif {
+    background: var(--mk-neutral-bg);
+    border-color: var(--mk-neutral-border);
+    color: var(--mk-neutral-text);
+}
+
+
+/* Dibatalkan */
+
+.mk-status-dibatalkan {
+    background: var(--mk-danger-bg);
+    border-color: var(--mk-danger-border);
+    color: var(--mk-danger);
+}
+
+
+/* Menunggu dan penuh */
+
+.mk-status-penuh,
+.mk-status-menunggu_konfirmasi {
+    background: var(--mk-warning-bg);
+    border-color: var(--mk-warning-border);
+    color: var(--mk-warning-text);
+}
+
+
+/* Dijadwalkan */
+
+.mk-status-dijadwalkan {
+    background: var(--mk-role-bg);
+    border-color: var(--mk-role-border);
+    color: var(--mk-role-text);
+}
+
+
+/* ============================================================
+   27. TOMBOL AKSI TABEL
+   ============================================================ */
+
+.mk-row-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.mk-row-actions > * {
+    flex-shrink: 0;
+}
+
+
+.mk-row-actions form {
+    margin: 0;
+}
+
+
+.mk-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 34px;
+
+    padding: 6px 11px;
+
+    background: #FFFFFF;
+    color: var(--mk-secondary-text);
+
+    border: 1px solid var(--mk-input-border);
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+    list-style: none;
+
+    transition:
+        background-color var(--mk-transition),
+        border-color var(--mk-transition),
+        color var(--mk-transition);
+}
+
+
+.mk-action-button:hover {
+    background: var(--mk-dominant);
+    border-color: var(--mk-primary);
+    color: var(--mk-secondary-text);
+
+    text-decoration: none;
+}
+
+
+/* Edit */
+
+.mk-team-edit-link {
+    background: #FFFFFF;
+    color: var(--mk-secondary-text);
+}
+
+
+/* Hapus dan tindakan berisiko */
+
+.mk-action-danger,
+.mk-row-actions .mk-action-delete {
+    background: #EAF4FF;
+    border-color: #B8D9F8;
+    color: #0067C1;
+}
+
+
+.mk-action-danger:hover,
+.mk-row-actions .mk-action-delete:hover {
+    background: #D6EAFE;
+    border-color: #0067C1;
+    color: #0067C1;
+}
+
+
+/* Aktifkan */
+
+.mk-action-success {
+    background: var(--mk-success-bg);
+    border-color: var(--mk-success-border);
+    color: var(--mk-success-text);
+}
+
+
+.mk-action-success:hover {
+    background: #D9F1E1;
+    border-color: #9FCDAA;
+    color: #216A42;
+}
+
+
+.mk-team-delete-form,
+.mk-jadwal-delete-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+
+/* Nonaktifkan anggota: warna peringatan */
+
+body.role-divisi-penanganan:has(.mk-hero-compact)
+.mk-team-status-form .mk-action-danger {
+    background: var(--mk-warning-bg);
+    border-color: var(--mk-warning-border);
+    color: var(--mk-warning-text);
+}
+
+
+body.role-divisi-penanganan:has(.mk-hero-compact)
+.mk-team-status-form .mk-action-danger:hover {
+    background: #FBE7B5;
+    border-color: #D5AE4D;
+    color: #76521B;
+}
+
+
+/* Kelola status konsultasi */
+
+body.role-divisi-penanganan:has(.mk-hero-compact)
+.mk-action-button[href*="/permintaan/"] {
+    background: #0067C1;
+    border-color: #0067C1;
+    color: #FFFFFF;
+}
+
+
+body.role-divisi-penanganan:has(.mk-hero-compact)
+.mk-action-button[href*="/permintaan/"]:hover {
+    background: #003F7E;
+    border-color: #003F7E;
+    color: #FFFFFF;
+}
+
+
+/* ============================================================
+   28. INLINE EDITOR
+   ============================================================ */
+
+.mk-edit-details {
+    position: static;
+}
+
+
+.mk-edit-details > summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+
+.mk-edit-details > summary::-webkit-details-marker {
+    display: none;
+}
+
+
+.mk-inline-editor {
+    width: min(650px, 80vw);
+    max-width: 650px;
+
+    margin-top: 11px;
+    padding: 18px;
+
+    background: var(--mk-background);
+
+    border: 1px solid var(--mk-border);
+    border-radius: 11px;
+
+    box-shadow: var(--mk-shadow-hover);
+}
+
+
+.mk-inline-editor h3 {
+    margin: 0 0 6px;
+
+    color: var(--mk-text);
+
+    font-size: 15px;
+    font-weight: 800;
+}
+
+
+.mk-inline-editor .mk-form-grid {
+    gap: 12px;
+}
+
+
+.mk-edit-details[open] > .mk-action-button {
+    background: var(--mk-active);
+    border-color: var(--mk-border-strong);
+}
+
+
+/* ============================================================
+   29. INFORMASI PERMINTAAN KONSULTASI
+   ============================================================ */
+
+.mk-notice {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    margin: 0 0 15px;
+    padding: 12px 14px;
+
+    background: #FFF8EB;
+
+    border: 1px solid #F1E4C5;
+    border-radius: 10px;
+}
+
+
+.mk-notice > span {
+    flex-shrink: 0;
+
+    color: #A47733;
+
+    font-size: 18px;
+    line-height: 1.3;
+}
+
+
+.mk-notice p {
+    margin: 0;
+
+    color: #8B7046;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+body.role-divisi-penanganan:has(.mk-hero-compact)
+.mk-notice {
+    background: #EAF4FF;
+    border-color: #D4E6FA;
+}
+
+
+body.role-divisi-penanganan:has(.mk-hero-compact)
+.mk-notice > span {
+    color: #0067C1;
+}
+
+
+body.role-divisi-penanganan:has(.mk-hero-compact)
+.mk-notice p {
+    color: #193654;
+}
+
+
+/* ============================================================
+   30. KONDISI DATA KOSONG
+   ============================================================ */
+
+.mk-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 170px;
+
+    padding: 25px 18px;
+
+    text-align: center;
+}
+
+
+.mk-empty > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    margin-bottom: 12px;
+
+    background: var(--mk-dominant);
+    color: var(--mk-secondary-text);
+
+    border-radius: 50%;
+
+    font-size: 24px;
+}
+
+
+.mk-empty strong {
+    margin-bottom: 6px;
+
+    color: var(--mk-text);
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+
+.mk-empty p {
+    max-width: 350px;
+
+    margin: 0;
+
+    color: var(--mk-muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   31. PAGINATION
+   ============================================================ */
+
+.mk-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin: 20px 0 0;
+    padding: 15px 0;
+}
+
+
+.mk-pagination :is(
+    .mk-page-link,
+    .mk-page-disabled
+) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 35px;
+
+    padding: 8px 13px;
+
+    border: 1px solid var(--mk-border);
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+
+.mk-pagination .mk-page-link {
+    background: #FFFFFF;
+    color: var(--mk-secondary-text);
+}
+
+
+.mk-pagination .mk-page-link:hover {
+    background: var(--mk-dominant);
+    border-color: var(--mk-primary);
+}
+
+
+.mk-pagination .mk-page-disabled {
+    background: var(--mk-neutral-bg);
+    color: var(--mk-neutral-text);
+
+    cursor: not-allowed;
+}
+
+
+.mk-pagination .mk-page-current {
+    color: var(--mk-text-secondary);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   32. POPUP HAPUS DAN STATUS ANGGOTA
+   ============================================================ */
+
+.mk-delete-dialog,
+.mk-status-dialog {
+    position: fixed;
+    inset: 0;
+
+    width: min(440px, calc(100vw - 32px));
+    max-width: 440px;
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+    padding: 0;
+
+    background: #FFFFFF;
+    color: var(--mk-text);
+
+    border: 1px solid var(--mk-border);
+    border-radius: 17px;
+
+    box-shadow: var(--mk-dialog-shadow);
+
+    overflow: auto;
+}
+
+
+.mk-delete-dialog {
+    width: min(430px, calc(100vw - 32px));
+    max-width: 430px;
+}
+
+
+.mk-delete-dialog:not([open]),
+.mk-status-dialog:not([open]) {
+    display: none;
+}
+
+
+.mk-delete-dialog::backdrop,
+.mk-status-dialog::backdrop {
+    background: var(--mk-backdrop);
+    backdrop-filter: blur(2px);
+}
+
+
+/* ============================================================
+   33. KONTEN POPUP HAPUS
+   ============================================================ */
+
+.mk-delete-dialog-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 26px 25px 22px;
+
+    text-align: center;
+}
+
+
+.mk-delete-dialog-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 54px;
+    height: 54px;
+
+    background: var(--mk-danger-bg);
+    color: var(--mk-danger);
+
+    border-radius: 50%;
+
+    font-size: 27px;
+    font-weight: 800;
+}
+
+
+.mk-delete-dialog h2 {
+    margin: 0;
+
+    color: var(--mk-text);
+
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+
+.mk-delete-dialog p {
+    margin: 0;
+
+    color: var(--mk-text-secondary);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+.mk-delete-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    width: 100%;
+
+    margin-top: 12px;
+}
+
+
+.mk-delete-dialog-actions button {
+    flex: 1;
+
+    min-height: 42px;
+
+    padding: 10px 15px;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+
+.mk-delete-cancel {
+    background: #FFFFFF;
+    color: var(--mk-secondary-text);
+
+    border: 1px solid var(--mk-input-border);
+}
+
+
+.mk-delete-cancel:hover {
+    background: var(--mk-dominant);
+}
+
+
+.mk-delete-confirm {
+    background: var(--mk-delete-color);
+    color: #FFFFFF;
+
+    border: 1px solid var(--mk-delete-color);
+}
+
+
+.mk-delete-confirm:hover:not(:disabled) {
+    background: var(--mk-delete-hover);
+    border-color: var(--mk-delete-hover);
+}
+
+
+.mk-delete-confirm:disabled {
+    opacity: .7;
+    cursor: progress;
+}
+
+
+/* ============================================================
+   34. POPUP AKTIF / NONAKTIF
+   ============================================================ */
+
+.mk-status-dialog-content {
+    padding: 22px;
+}
+
+
+.mk-status-dialog-top {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+}
+
+
+.mk-status-dialog-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 35px;
+    height: 35px;
+
+    background: var(--mk-warning-bg);
+    color: var(--mk-warning-text);
+
+    border: 1px solid var(--mk-warning-border);
+    border-radius: 10px;
+
+    font-size: 18px;
+    font-weight: 800;
+}
+
+
+.mk-status-dialog-top > div {
+    flex: 1;
+    min-width: 0;
+}
+
+
+.mk-status-dialog h2 {
+    margin: 1px 0 7px;
+
+    color: var(--mk-text);
+
+    font-size: 18px;
+    font-weight: 800;
+}
+
+
+.mk-status-dialog p {
+    margin: 0;
+
+    color: var(--mk-text-secondary);
+
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+
+.mk-status-dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 9px;
+
+    margin-top: 22px;
+}
+
+
+.mk-status-dialog-actions button {
+    min-height: 37px;
+
+    padding: 9px 15px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+
+.mk-status-dialog-cancel {
+    background: #FFFFFF;
+    color: var(--mk-secondary-text);
+
+    border: 1px solid var(--mk-input-border);
+}
+
+
+.mk-status-dialog-cancel:hover {
+    background: var(--mk-dominant);
+}
+
+
+.mk-status-dialog-confirm {
+    background: var(--mk-primary);
+    color: #FFFFFF;
+
+    border: 1px solid var(--mk-primary);
+}
+
+
+.mk-status-dialog-confirm:hover {
+    background: var(--mk-primary-hover);
+    border-color: var(--mk-primary-hover);
+}
+
+
+.mk-status-dialog-confirm.is-activate {
+    background: #26794E;
+    border-color: #26794E;
+}
+
+
+.mk-status-dialog-confirm.is-activate:hover {
+    background: #216A42;
+    border-color: #216A42;
+}
+
+
+.mk-status-dialog-actions button:disabled {
+    opacity: .65;
+    cursor: progress;
+}
+
+
+/* ============================================================
+   35. NOTIFIKASI SUKSES
+   ============================================================ */
+
+.mk-success-toast {
+    position: fixed;
+
+    top: 92px;
+    right: 22px;
+
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    width: min(390px, calc(100vw - 32px));
+
+    padding: 14px 16px;
+
+    background: #FFFFFF;
+    color: var(--mk-text);
+
+    border: 1px solid var(--mk-toast-border);
+    border-left: 4px solid var(--mk-toast-color);
+    border-radius: 13px;
+
+    box-shadow: var(--mk-dialog-shadow);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+.mk-success-toast-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 29px;
+    height: 29px;
+
+    background: var(--mk-toast-color);
+    color: #FFFFFF;
+
+    border-radius: 50%;
+
+    font-size: 15px;
+    font-weight: 800;
+}
+
+
+.mk-success-toast-message {
+    flex: 1;
+    min-width: 0;
+
+    color: var(--mk-text);
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+.mk-success-toast-close {
+    flex-shrink: 0;
+
+    padding: 4px;
+
+    background: transparent;
+    color: var(--mk-muted);
+
+    border: 0;
+
+    font-size: 21px;
+
+    cursor: pointer;
+}
+
+
+/* ============================================================
+   36. HALAMAN TAMBAH / EDIT JADWAL
+   ============================================================ */
+
+#ccFormJadwal {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    min-height: calc(100dvh - 185px);
+
+    margin: 0;
+    padding: 0 0 10px;
+
+    color: var(--mk-text);
+}
+
+
+/* ============================================================
+   37. BREADCRUMB
+   ============================================================ */
+
+#ccFormJadwal .cc-jadwal-breadcrumb,
+#ccKelolaStatus .cc-kelola-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    min-height: 24px;
+
+    margin: 0;
+    padding: 0;
+
+    color: var(--mk-muted);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+#ccFormJadwal .cc-jadwal-breadcrumb a,
+#ccKelolaStatus .cc-kelola-breadcrumb a {
+    color: var(--mk-text-secondary);
+    text-decoration: none;
+}
+
+
+#ccFormJadwal .cc-jadwal-breadcrumb a:hover,
+#ccKelolaStatus .cc-kelola-breadcrumb a:hover {
+    color: var(--mk-primary);
+}
+
+
+#ccFormJadwal
+.cc-jadwal-breadcrumb [aria-current="page"],
+
+#ccKelolaStatus
+.cc-kelola-breadcrumb [aria-current="page"] {
+    color: var(--mk-primary);
+
+    font-weight: 800;
+}
+
+
+/* ============================================================
+   38. BANNER FORM JADWAL DAN KELOLA STATUS
+   ============================================================ */
+
+#ccFormJadwal .cc-jadwal-banner,
+#ccKelolaStatus .cc-kelola-banner {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    width: 100%;
+    min-height: 105px;
+
+    margin: 0;
+
+    padding: 20px 24px;
+
+    background: var(--mk-banner);
+
+    border: 1px solid transparent;
+    border-radius: 17px;
+
+    box-shadow: none;
+
+    overflow: hidden;
+}
+
+
+#ccFormJadwal .cc-jadwal-banner::before,
+#ccFormJadwal .cc-jadwal-banner::after,
+#ccKelolaStatus .cc-kelola-banner::before,
+#ccKelolaStatus .cc-kelola-banner::after {
+    display: none;
+    content: none;
+}
+
+
+#ccFormJadwal .cc-jadwal-banner-text,
+#ccKelolaStatus .cc-kelola-banner-content {
+    flex: 1;
+    min-width: 0;
+}
+
+
+#ccFormJadwal .cc-jadwal-banner h1,
+#ccKelolaStatus .cc-kelola-banner h1 {
+    margin: 0 0 7px;
+
+    color: #FFFFFF;
+
+    font-size: clamp(24px, 2.1vw, 30px);
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+
+#ccFormJadwal .cc-jadwal-banner p,
+#ccKelolaStatus .cc-kelola-banner p {
+    max-width: 700px;
+
+    margin: 0;
+
+    color: #FFFFFF;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   39. TOMBOL KEMBALI
+   ============================================================ */
+
+#ccFormJadwal .cc-jadwal-back,
+#ccKelolaStatus .cc-kelola-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    gap: 9px;
+
+    min-height: 42px;
+
+    padding: 9px 16px;
+
+    background: #FFFFFF;
+    color: var(--mk-secondary-text);
+
+    border: 1px solid #FFFFFF;
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+        background-color var(--mk-transition),
+        color var(--mk-transition);
+}
+
+
+#ccFormJadwal .cc-jadwal-back span,
+#ccKelolaStatus .cc-kelola-back span {
+    color: var(--mk-primary);
+
+    font-size: 18px;
+    line-height: 1;
+}
+
+
+#ccFormJadwal .cc-jadwal-back:hover,
+#ccKelolaStatus .cc-kelola-back:hover {
+    background: var(--mk-dominant);
+}
+
+
+/* ============================================================
+   40. VALIDASI FORM JADWAL
+   ============================================================ */
+
+#ccFormJadwal .cc-jadwal-error {
+    flex-shrink: 0;
+
+    padding: 12px 16px;
+
+    background: var(--mk-danger-bg);
+    color: var(--mk-danger);
+
+    border: 1px solid var(--mk-danger-border);
+    border-radius: 10px;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+#ccFormJadwal .cc-jadwal-error strong {
+    font-weight: 800;
+}
+
+
+#ccFormJadwal .cc-jadwal-error ul {
+    margin: 7px 0 0;
+    padding-left: 18px;
+}
+
+
+/* ============================================================
+   41. CARD FORM JADWAL
+   ============================================================ */
+
+#ccFormJadwal .cc-jadwal-card {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1 1 auto;
+
+    min-width: 0;
+    min-height: 0;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--mk-border);
+    border-radius: 15px;
+
+    box-shadow: var(--mk-shadow);
+
+    overflow: hidden;
+}
+
+
+#ccFormJadwal .cc-jadwal-card-header {
+    display: flex;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    min-height: 54px;
+
+    padding: 13px 22px;
+
+    background: var(--mk-header-bg);
+
+    border-bottom: 1px solid var(--mk-border);
+}
+
+
+#ccFormJadwal .cc-jadwal-card-header h2 {
+    margin: 0;
+
+    color: var(--mk-text);
+
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+
+#ccFormJadwal .cc-jadwal-form {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    margin: 0;
+}
+
+
+#ccFormJadwal .cc-jadwal-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    padding: clamp(16px, 2.5vw, 28px);
+}
+
+
+#ccFormJadwal .cc-jadwal-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: clamp(15px, 2.2vh, 23px) 24px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* ============================================================
+   42. FIELD FORM JADWAL
+   ============================================================ */
+
+#ccFormJadwal .cc-jadwal-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    min-width: 0;
+}
+
+
+#ccFormJadwal .cc-jadwal-field label {
+    color: var(--mk-text);
+
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+
+#ccFormJadwal .cc-jadwal-field label span {
+    color: var(--mk-danger);
+}
+
+
+#ccFormJadwal
+.cc-jadwal-field :is(input, select, textarea) {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 10px 13px;
+
+    background: #FFFFFF;
+    color: var(--mk-text);
+
+    border: 1px solid var(--mk-input-border);
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    outline: none;
+
+    transition:
+        border-color var(--mk-transition),
+        box-shadow var(--mk-transition);
+}
+
+
+#ccFormJadwal .cc-jadwal-field :is(input, select) {
+    min-height: 45px;
+}
+
+
+#ccFormJadwal .cc-jadwal-field textarea {
+    min-height: 58px;
+    height: 64px;
+    max-height: 130px;
+
+    resize: vertical;
+}
+
+
+#ccFormJadwal .cc-jadwal-field input::placeholder,
+#ccFormJadwal .cc-jadwal-field textarea::placeholder {
+    color: var(--mk-muted);
+}
+
+
+#ccFormJadwal
+.cc-jadwal-field :is(input, select, textarea):focus {
+    border-color: var(--mk-primary);
+
+    box-shadow:
+        0 0 0 3px var(--mk-focus);
+}
+
+
+#ccFormJadwal .cc-jadwal-field select {
+    cursor: pointer;
+}
+
+
+#ccFormJadwal .cc-jadwal-field input[type="number"] {
+    appearance: auto;
+    -moz-appearance: auto;
+}
+
+
+#ccFormJadwal
+.cc-jadwal-field input[type="number"]::-webkit-inner-spin-button,
+
+#ccFormJadwal
+.cc-jadwal-field input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: auto;
+    margin: 0;
+}
+
+
+#ccFormJadwal
+.cc-jadwal-field :is(input, select, textarea)[aria-invalid="true"] {
+    border-color: var(--mk-danger);
+}
+
+
+#ccFormJadwal .cc-jadwal-field-error {
+    display: block;
+
+    color: var(--mk-danger);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   43. FOOTER FORM JADWAL
+   ============================================================ */
+
+#ccFormJadwal .cc-jadwal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    gap: 16px;
+
+    min-height: 76px;
+
+    padding: 13px 22px;
+
+    background: var(--mk-dominant);
+
+    border-top: 1px solid var(--mk-border);
+}
+
+
+#ccFormJadwal .cc-jadwal-information {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 11px;
+
+    min-width: 0;
+
+    color: var(--mk-text-secondary);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+#ccFormJadwal .cc-jadwal-information strong {
+    color: var(--mk-text);
+
+    font-weight: 800;
+}
+
+
+#ccFormJadwal .cc-jadwal-information-divider {
+    color: var(--mk-border-strong);
+}
+
+
+/* ============================================================
+   44. TOMBOL FOOTER FORM JADWAL
+   ============================================================ */
+
+#ccFormJadwal .cc-jadwal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-shrink: 0;
+
+    gap: 10px;
+}
+
+
+#ccFormJadwal .cc-jadwal-actions :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 113px;
+    min-height: 40px;
+
+    padding: 9px 15px;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--mk-transition),
+        border-color var(--mk-transition);
+}
+
+
+#ccFormJadwal .cc-jadwal-cancel {
+    background: #FFFFFF;
+    color: var(--mk-secondary-text);
+
+    border: 1px solid var(--mk-input-border);
+}
+
+
+#ccFormJadwal .cc-jadwal-cancel:hover {
+    background: var(--mk-dominant);
+}
+
+
+#ccFormJadwal .cc-jadwal-save {
+    background: var(--mk-primary);
+    color: #FFFFFF;
+
+    border: 1px solid var(--mk-primary);
+}
+
+
+#ccFormJadwal .cc-jadwal-save:hover:not(:disabled) {
+    background: var(--mk-primary-hover);
+    border-color: var(--mk-primary-hover);
+}
+
+
+#ccFormJadwal .cc-jadwal-save:disabled {
+    opacity: .7;
+    cursor: progress;
+}
+
+
+/* ============================================================
+   45. HALAMAN KELOLA STATUS KONSULTASI
+   ============================================================ */
+
+#ccKelolaStatus {
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    color: var(--mk-text);
+
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+
+/* ============================================================
+   46. CARD KELOLA STATUS
+   ============================================================ */
+
+#ccKelolaStatus .cc-kelola-card {
+    width: 100%;
+    min-width: 0;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--mk-border);
+    border-radius: 14px;
+
+    box-shadow: var(--mk-shadow);
+
+    overflow: hidden;
+}
+
+
+#ccKelolaStatus .cc-kelola-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    min-height: 43px;
+
+    padding: 12px 20px;
+
+    background: var(--mk-dominant);
+
+    border-bottom: 1px solid var(--mk-border);
+}
+
+
+#ccKelolaStatus .cc-kelola-card-header h2 {
+    margin: 0;
+
+    color: var(--mk-text);
+
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+
+#ccKelolaStatus .cc-kelola-card-body {
+    padding: 15px 20px;
+}
+
+
+/* ============================================================
+   47. INFORMASI KONSULTASI
+   ============================================================ */
+
+#ccKelolaStatus .cc-kelola-info-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    column-gap: 35px;
+    row-gap: 7px;
+}
+
+
+#ccKelolaStatus .cc-kelola-info-column {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+
+#ccKelolaStatus .cc-kelola-info-row {
+    display: grid;
+
+    grid-template-columns:
+        45px minmax(110px, 145px) minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 12px;
+
+    min-height: 40px;
+
+    padding: 6px 0;
+
+    border-bottom: 1px solid var(--mk-row-border);
+}
+
+
+#ccKelolaStatus .cc-kelola-info-row:last-child {
+    border-bottom: 0;
+}
+
+
+#ccKelolaStatus .cc-kelola-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 39px;
+    height: 34px;
+
+    background: var(--mk-dominant);
+    color: var(--mk-primary);
+
+    border-radius: 9px;
+
+    font-size: 19px;
+}
+
+
+#ccKelolaStatus .cc-kelola-info-label {
+    color: var(--mk-text);
+
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+
+#ccKelolaStatus .cc-kelola-info-value {
+    min-width: 0;
+
+    color: var(--mk-text);
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   48. BADGE STATUS KELOLA KONSULTASI
+   ============================================================ */
+
+#ccKelolaStatus .cc-kelola-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 28px;
+
+    padding: 5px 12px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+
+#ccKelolaStatus .cc-kelola-badge.is-method {
+    background: var(--mk-dominant);
+    border-color: var(--mk-border);
+    color: var(--mk-secondary-text);
+}
+
+
+#ccKelolaStatus .cc-kelola-badge.is-dijadwalkan {
+    background: var(--mk-role-bg);
+    border-color: var(--mk-role-border);
+    color: var(--mk-role-text);
+}
+
+
+#ccKelolaStatus .cc-kelola-badge.is-selesai {
+    background: var(--mk-success-bg);
+    border-color: var(--mk-success-border);
+    color: var(--mk-success-text);
+}
+
+
+#ccKelolaStatus .cc-kelola-badge.is-dibatalkan {
+    background: var(--mk-danger-bg);
+    border-color: var(--mk-danger-border);
+    color: var(--mk-danger);
+}
+
+
+#ccKelolaStatus
+.cc-kelola-badge.is-menunggu_konfirmasi {
+    background: var(--mk-warning-bg);
+    border-color: var(--mk-warning-border);
+    color: var(--mk-warning-text);
+}
+
+
+/* ============================================================
+   49. FORM CATATAN DAN HASIL KONSULTASI
+   ============================================================ */
+
+#ccKelolaStatus .cc-kelola-form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin: 0;
+}
+
+
+#ccKelolaStatus .cc-kelola-form-row {
+    display: grid;
+
+    grid-template-columns:
+        175px minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 18px;
+}
+
+
+#ccKelolaStatus .cc-kelola-form-label {
+    padding-top: 9px;
+
+    color: var(--mk-text);
+
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+
+#ccKelolaStatus .cc-kelola-required {
+    color: var(--mk-danger);
+}
+
+
+#ccKelolaStatus .cc-kelola-form-control {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+
+    margin: 0;
+    padding: 10px 13px;
+
+    background: #FFFFFF;
+    color: var(--mk-text);
+
+    border: 1px solid var(--mk-input-border);
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+
+    outline: none;
+}
+
+
+#ccKelolaStatus textarea.cc-kelola-form-control {
+    min-height: 47px;
+
+    resize: vertical;
+}
+
+
+#ccKelolaStatus
+.cc-kelola-form-control::placeholder {
+    color: var(--mk-muted);
+}
+
+
+#ccKelolaStatus .cc-kelola-form-control:focus {
+    border-color: var(--mk-primary);
+
+    box-shadow:
+        0 0 0 3px var(--mk-focus);
+}
+
+
+#ccKelolaStatus
+.cc-kelola-form-control[aria-invalid="true"] {
+    border-color: var(--mk-danger);
+}
+
+
+#ccKelolaStatus .cc-kelola-field-error {
+    display: block;
+
+    margin-top: 5px;
+
+    color: var(--mk-danger);
+
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   50. FORM READ-ONLY
+   ============================================================ */
+
+#ccKelolaStatus .cc-kelola-form-control:disabled {
+    background: var(--mk-background);
+    color: var(--mk-muted);
+
+    border: 1px solid var(--mk-border);
+
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+
+#ccKelolaStatus
+.cc-kelola-form-control:disabled::placeholder {
+    color: var(--mk-muted);
+    opacity: 1;
+}
+
+
+#ccKelolaStatus
+select.cc-kelola-form-control:disabled {
+    background-color: var(--mk-background);
+    color: var(--mk-text-secondary);
+}
+
+
+#ccKelolaStatus
+textarea.cc-kelola-form-control:disabled {
+    min-height: 52px;
+
+    resize: none;
+}
+
+
+#ccKelolaStatus
+.cc-kelola-form-control:disabled:focus {
+    border-color: var(--mk-border);
+    box-shadow: none;
+}
+
+
+/* ============================================================
+   51. INFORMASI KERAHASIAAN
+   ============================================================ */
+
+#ccKelolaStatus .cc-kelola-privacy {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 0;
+    padding: 11px 14px;
+
+    background: #FFF5E7;
+    color: #76501E;
+
+    border: 1px solid #F9DCA9;
+    border-radius: 9px;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+#ccKelolaStatus .cc-kelola-privacy-icon {
+    flex-shrink: 0;
+
+    color: #D78513;
+
+    font-size: 19px;
+}
+
+
+body.role-divisi-penanganan
+#ccKelolaStatus .cc-kelola-privacy {
+    background: #EAF4FF;
+    color: #193654;
+
+    border-color: #D4E6FA;
+}
+
+
+body.role-divisi-penanganan
+#ccKelolaStatus .cc-kelola-privacy-icon {
+    color: #0067C1;
+}
+
+
+/* ============================================================
+   52. TOMBOL FORM KELOLA STATUS
+   ============================================================ */
+
+#ccKelolaStatus .cc-kelola-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 11px;
+
+    margin-top: 0;
+}
+
+
+#ccKelolaStatus .cc-kelola-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-width: 120px;
+    min-height: 40px;
+
+    padding: 10px 19px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--mk-transition),
+        border-color var(--mk-transition);
+}
+
+
+#ccKelolaStatus .cc-kelola-button-cancel {
+    background: #FFFFFF;
+    color: var(--mk-secondary-text);
+
+    border-color: var(--mk-input-border);
+}
+
+
+#ccKelolaStatus .cc-kelola-button-cancel:hover {
+    background: var(--mk-dominant);
+}
+
+
+#ccKelolaStatus .cc-kelola-button-save {
+    background: var(--mk-primary);
+    color: #FFFFFF;
+
+    border-color: var(--mk-primary);
+}
+
+
+#ccKelolaStatus
+.cc-kelola-button-save:hover:not(:disabled) {
+    background: var(--mk-primary-hover);
+    border-color: var(--mk-primary-hover);
+}
+
+
+#ccKelolaStatus .cc-kelola-button-save:disabled {
+    opacity: .65;
+
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   53. RIWAYAT KONSULTASI
+   ============================================================ */
+
+#ccKelolaStatus .cc-kelola-history-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 27px;
+
+    padding: 5px 13px;
+
+    background: var(--mk-success-bg);
+    color: var(--mk-success-text);
+
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+
+#ccKelolaStatus .cc-kelola-history-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+
+    margin: 0;
+    padding: 0 0 0 22px;
+
+    list-style: none;
+}
+
+
+#ccKelolaStatus .cc-kelola-history-item {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        150px 110px minmax(0, 1fr) auto;
+
+    align-items: center;
+
+    gap: 14px;
+
+    min-height: 48px;
+
+    padding: 9px 12px;
+
+    background: var(--mk-row-even);
+
+    border: 1px solid var(--mk-border);
+    border-radius: 10px;
+}
+
+
+#ccKelolaStatus .cc-kelola-history-item::before {
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+    left: -28px;
+
+    width: 12px;
+    height: 12px;
+
+    background: #FFFFFF;
+
+    border: 2px solid var(--mk-primary);
+    border-radius: 50%;
+
+    transform: translateY(-50%);
+}
+
+
+#ccKelolaStatus .cc-kelola-history-date {
+    color: var(--mk-text);
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+
+#ccKelolaStatus .cc-kelola-history-summary {
+    min-width: 0;
+
+    color: var(--mk-text-secondary);
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   54. TOMBOL DETAIL DAN UNDUH PDF
+   ============================================================ */
+
+#ccKelolaStatus .cc-kelola-history-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-wrap: nowrap;
+
+    gap: 9px;
+
+    min-width: max-content;
+}
+
+
+#ccKelolaStatus :is(
+    .cc-kelola-history-button,
+    .cc-kelola-history-pdf
+) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: 36px;
+
+    padding: 8px 14px;
+
+    border: 1px solid var(--mk-primary);
+    border-radius: 9px;
+
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--mk-transition),
+        border-color var(--mk-transition),
+        color var(--mk-transition);
+}
+
+
+#ccKelolaStatus .cc-kelola-history-button {
+    background: #FFFFFF;
+    color: var(--mk-primary);
+}
+
+
+#ccKelolaStatus .cc-kelola-history-button:hover {
+    background: var(--mk-dominant);
+    border-color: var(--mk-primary-hover);
+    color: var(--mk-primary-hover);
+}
+
+
+#ccKelolaStatus .cc-kelola-history-pdf {
+    background: var(--mk-primary);
+    color: #FFFFFF;
+}
+
+
+#ccKelolaStatus .cc-kelola-history-pdf:hover {
+    background: var(--mk-primary-hover);
+    border-color: var(--mk-primary-hover);
+    color: #FFFFFF;
+
+    text-decoration: none;
+}
+
+
+#ccKelolaStatus .cc-kelola-history-pdf svg {
+    width: 14px;
+    height: 14px;
+
+    flex-shrink: 0;
+}
+
+
+#ccKelolaStatus .cc-kelola-history-empty {
+    padding: 25px 15px;
+
+    color: var(--mk-muted);
+
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* ============================================================
+   55. POPUP BERHASIL SIMPAN STATUS
+   ============================================================ */
+
+.cc-success-overlay {
+    position: fixed;
+    inset: 0;
+
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 100dvh;
+
+    padding: 20px;
+
+    background: var(--mk-backdrop);
+}
+
+
+.cc-success-popup {
+    width: 100%;
+    max-width: 400px;
+
+    padding: 35px 30px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--mk-toast-border);
+    border-radius: 18px;
+
+    text-align: center;
+
+    box-shadow: var(--mk-dialog-shadow);
+
+    animation: ccPopupShow .3s ease;
+}
+
+
+.cc-success-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 20px;
+
+    background: var(--mk-toast-color);
+    color: #FFFFFF;
+
+    border-radius: 50%;
+
+    font-size: 35px;
+    font-weight: 800;
+}
+
+
+.cc-success-popup h2 {
+    margin: 0 0 12px;
+
+    color: var(--mk-text);
+
+    font-size: 24px;
+    font-weight: 800;
+}
+
+
+.cc-success-popup p {
+    margin: 0 0 15px;
+
+    color: var(--mk-text-secondary);
+
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+.cc-success-description {
+    display: block;
+
+    margin-bottom: 20px;
+
+    color: var(--mk-muted);
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+.cc-success-loading {
+    width: 100%;
+    height: 5px;
+
+    background: var(--mk-success-bg);
+
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+
+.cc-success-loading-bar {
+    width: 100%;
+    height: 100%;
+
+    background: var(--mk-toast-color);
+
+    transform-origin: left;
+
+    animation: ccLoadingProgress 3s linear forwards;
+}
+
+
+/* Durasi popup tetap tiga detik */
+
+@keyframes ccPopupShow {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+@keyframes ccLoadingProgress {
+    from {
+        transform: scaleX(1);
+    }
+
+    to {
+        transform: scaleX(0);
+    }
+}
+
+
+/* ============================================================
+   56. MODAL DETAIL RIWAYAT KONSULTASI
+   ============================================================ */
+
+.cc-history-detail-popover {
+    position: fixed;
+    inset: 0;
+
+    display: none;
+    flex-direction: column;
+
+    width: min(780px, calc(100vw - 40px));
+    max-width: 780px;
+
+    height: auto;
+
+    max-height: min(86vh, 780px);
+    max-height: min(86dvh, 780px);
+
+    margin: auto;
+    padding: 0;
+
+    overflow: hidden;
+
+    background: #FFFFFF;
+    color: var(--mk-text);
+
+    border: 1px solid var(--mk-border);
+    border-radius: 15px;
+
+    box-shadow: var(--mk-dialog-shadow);
+
+    font-family: "DM Sans", Arial, sans-serif;
+
+    overscroll-behavior: contain;
+}
+
+
+.cc-history-detail-popover:not(:popover-open) {
+    display: none;
+}
+
+
+.cc-history-detail-popover:popover-open {
+    display: flex;
+
+    animation:
+        ccHistoryModalEnter .2s ease-out;
+}
+
+
+.cc-history-detail-popover::backdrop {
+    background: var(--mk-backdrop);
+
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+
+@keyframes ccHistoryModalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(.99);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ============================================================
+   57. HEADER MODAL RIWAYAT
+   ============================================================ */
+
+.cc-history-detail-popover .cc-history-detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex: 0 0 auto;
+
+    gap: 12px;
+
+    min-height: 68px;
+
+    padding: 12px 19px;
+
+    background: var(--mk-dominant);
+
+    border-bottom: 1px solid var(--mk-border);
+}
+
+
+.cc-history-detail-popover
+.cc-history-detail-header > div {
+    flex: 1;
+    min-width: 0;
+}
+
+
+.cc-history-detail-popover
+.cc-history-detail-header h2 {
+    margin: 0 0 3px;
+
+    color: var(--mk-text);
+
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+
+.cc-history-detail-popover
+.cc-history-detail-header p {
+    margin: 0;
+
+    color: var(--mk-text-secondary);
+
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+
+.cc-history-detail-popover .cc-history-detail-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 31px;
+
+    width: 31px;
+    height: 31px;
+
+    margin: 0;
+    padding: 0;
+
+    background: #FFFFFF;
+    color: var(--mk-secondary-text);
+
+    border: 1px solid var(--mk-border);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--mk-transition);
+}
+
+
+.cc-history-detail-popover
+.cc-history-detail-close:hover {
+    background: var(--mk-active);
+    color: var(--mk-text);
+}
+
+
+/* ============================================================
+   58. AREA SCROLL MODAL RIWAYAT
+   ============================================================ */
+
+.cc-history-detail-popover
+:is(
+    .cc-history-detail-body,
+    .cc-history-report-scroll
+) {
+    display: block;
+
+    flex: 1 1 auto;
+
+    min-height: 0;
+    min-width: 0;
+
+    width: 100%;
+
+    padding: 13px 16px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background: #F7F9FC;
+
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        var(--mk-border-strong) #F7F9FC;
+}
+
+
+.cc-history-detail-popover
+.cc-history-report-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+
+.cc-history-detail-popover
+.cc-history-report-scroll::-webkit-scrollbar-track {
+    background: #F7F9FC;
+}
+
+
+.cc-history-detail-popover
+.cc-history-report-scroll::-webkit-scrollbar-thumb {
+    background: var(--mk-border-strong);
+    border-radius: 10px;
+}
+
+
+.cc-history-detail-popover
+.cc-history-report-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--mk-primary);
+}
+
+
+/* ============================================================
+   59. LEMBAR DOKUMEN RIWAYAT
+   ============================================================ */
+
+/* Laporan hasil konsultasi menggunakan token biru Divisi Penanganan. */
+.cc-history-report-document {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0 auto;
+    padding: 24px 30px 20px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--mk-border);
+    border-radius: 10px;
+
+    color: var(--mk-text);
+
+    box-shadow: var(--mk-shadow);
+}
+
+
+.cc-history-report-letterhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+}
+
+
+.cc-history-report-brand {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 0;
+}
+
+
+.cc-history-report-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 42px;
+
+    width: 60px;
+    height: 60px;
+
+    overflow: visible;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    color: var(--mk-primary);
+
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.cc-history-report-logo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.cc-history-report-brand-text {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+
+    min-width: 0;
+}
+
+
+.cc-history-report-brand-text strong {
+    color: var(--mk-text);
+
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+
+.cc-history-report-brand-text span {
+    color: var(--mk-muted);
+
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+
+.cc-history-report-confidential {
+    flex-shrink: 0;
+
+    color: var(--mk-primary);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+
+.cc-history-report-rule {
+    height: 2px;
+
+    margin: 13px 0 19px;
+
+    background: var(--mk-primary);
+}
+
+
+/* ============================================================
+   60. JUDUL DOKUMEN RIWAYAT
+   ============================================================ */
+
+.cc-history-report-title {
+    margin: 0 0 18px;
+
+    text-align: center;
+}
+
+
+.cc-history-report-title h3 {
+    margin: 0;
+
+    color: var(--mk-text);
+
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+
+.cc-history-report-title p {
+    margin: 5px 0 0;
+
+    color: var(--mk-muted);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+.cc-history-report-title strong {
+    color: var(--mk-text);
+
+    font-weight: 800;
+}
+
+
+/* ============================================================
+   61. BAGIAN DOKUMEN A, B DAN C
+   ============================================================ */
+
+.cc-history-report-section {
+    margin: 0 0 12px;
+}
+
+
+.cc-history-report-section:last-of-type {
+    margin-bottom: 15px;
+}
+
+
+.cc-history-report-section-title {
+    margin: 0 0 10px;
+
+    padding: 8px 11px;
+
+    background: var(--mk-dominant);
+    color: var(--mk-text);
+
+    border: 1px solid var(--mk-border);
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.45;
+}
+
+
+/* ============================================================
+   62. INFORMASI DAN PENCATATAN DOKUMEN
+   ============================================================ */
+
+.cc-history-report-information {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0;
+
+    margin: 0;
+}
+
+
+.cc-history-report-info-row {
+    display: grid;
+
+    grid-template-columns:
+        145px minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 12px;
+
+    padding: 7px 10px;
+
+    border-bottom: 1px solid var(--mk-row-border);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+.cc-history-report-info-row:last-child {
+    border-bottom: none;
+}
+
+
+.cc-history-report-info-row dt {
+    margin: 0;
+
+    color: var(--mk-muted);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+.cc-history-report-info-row dd {
+    min-width: 0;
+
+    margin: 0;
+
+    color: var(--mk-text);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   63. HASIL, TINDAK LANJUT DAN CATATAN
+   ============================================================ */
+
+.cc-history-detail-popover .cc-history-report-field {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 0 9px;
+    padding: 0 10px;
+}
+
+
+.cc-history-detail-popover
+.cc-history-report-field:last-child {
+    margin-bottom: 0;
+}
+
+
+.cc-history-detail-popover
+.cc-history-report-field h5 {
+    display: block;
+
+    margin: 0 0 4px;
+    padding: 0;
+
+    color: var(--mk-text-secondary);
+
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    text-align: left;
+}
+
+
+.cc-history-detail-popover
+.cc-history-report-value,
+
+.cc-history-detail-popover
+.cc-history-report-field > p {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    height: auto;
+    min-height: 0;
+    max-height: none;
+
+    margin: 0;
+    padding: 10px 10px;
+
+    background: var(--mk-background);
+
+    border: 1px solid var(--mk-border);
+    border-radius: 7px;
+
+    color: var(--mk-text-secondary);
+
+    font-family: "DM Sans", Arial, sans-serif;
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    text-align: left;
+    text-indent: 0;
+
+    vertical-align: top;
+
+    /* Pertahankan baris baru isi catatan tanpa indentasi template. */
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+
+/* ============================================================
+   64. KERAHASIAAN DOKUMEN
+   ============================================================ */
+
+.cc-history-report-privacy {
+    margin: 16px 0 13px;
+
+    padding: 9px 11px;
+
+    background: var(--mk-dominant);
+
+    border: 1px solid var(--mk-border);
+    border-radius: 7px;
+
+    color: var(--mk-text-secondary);
+
+    font-size: 11px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   65. FOOTER DOKUMEN
+   ============================================================ */
+
+.cc-history-report-page-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding-top: 9px;
+
+    border-top: 1px solid var(--mk-border);
+
+    color: var(--mk-muted);
+
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+
+/* ============================================================
+   66. FOOTER MODAL RIWAYAT
+   ============================================================ */
+
+.cc-history-detail-popover .cc-history-detail-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex: 0 0 auto;
+
+    gap: 8px;
+
+    padding: 10px 17px;
+
+    background: #FFFFFF;
+
+    border-top: 1px solid var(--mk-border);
+}
+
+
+.cc-history-detail-popover
+.cc-history-detail-footer button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 88px;
+    min-height: 34px;
+
+    margin: 0;
+    padding: 7px 15px;
+
+    background: #FFFFFF;
+    color: var(--mk-secondary-text);
+
+    border: 1px solid var(--mk-input-border);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--mk-transition),
+        border-color var(--mk-transition);
+}
+
+
+.cc-history-detail-popover
+.cc-history-detail-footer button:hover {
+    background: var(--mk-dominant);
+    border-color: var(--mk-primary);
+}
+
+
+/* ============================================================
+   67. AKSESIBILITAS
+   ============================================================ */
+
+:is(
+    .mk-panel,
+    .mk-delete-dialog,
+    .mk-status-dialog,
+    .mk-success-toast,
+    #ccFormJadwal,
+    #ccKelolaStatus,
+    .cc-history-detail-popover
+)
+:is(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--mk-primary);
+    outline-offset: 3px;
+}
+
+
+body.role-divisi-penanganan:has(
+    .dashboard-main > .mk-hero-compact,
+    .dashboard-main > #ccFormJadwal,
+    .dashboard-main > #ccKelolaStatus
+)
+:is(
+    .sidebar-link,
+    .logout-button,
+    .sidebar-toggle
+):focus-visible {
+    outline: 3px solid #80BFFF;
+    outline-offset: 3px;
+}
+
+
+/* ============================================================
+   68. RESPONSIVE LAPTOP
+   ============================================================ */
+
+@media (min-width: 1025px) and (max-width: 1366px) {
+
+    body.role-divisi-penanganan:has(
+        .dashboard-main > .mk-hero-compact,
+        .dashboard-main > #ccFormJadwal,
+        .dashboard-main > #ccKelolaStatus
+    ) {
+        --mk-sidebar-width: max(220px, 16%);
+
+        --mk-main-padding: 0 20px 22px;
+
+        --mk-sidebar-padding: 26px 15px 28px;
+
+        --mk-menu-padding: 10px 14px;
+        --mk-menu-font: 14px;
+    }
+}
+
+
+@media (max-width: 1350px) {
+
+    .mk-stats-grid {
+        gap: 10px;
+    }
+
+    .mk-stat-card {
+        padding: 12px;
+        gap: 9px;
+    }
+
+    .mk-stat-icon {
+        width: 36px;
+        height: 36px;
+
+        font-size: 19px;
+    }
+
+    .mk-stat-content > strong {
+        font-size: 28px;
+    }
+
+    #ccFormJadwal .cc-jadwal-grid {
+        column-gap: 19px;
+    }
+
+    #ccFormJadwal .cc-jadwal-footer {
+        padding: 12px 18px;
+    }
+}
+
+
+/* ============================================================
+   69. RESPONSIVE KELOLA STATUS
+   ============================================================ */
+
+@media (max-width: 1100px) {
+
+    #ccKelolaStatus .cc-kelola-info-grid {
+        column-gap: 18px;
+    }
+
+    #ccKelolaStatus .cc-kelola-info-row {
+        grid-template-columns:
+            37px minmax(90px, 115px) minmax(0, 1fr);
+
+        gap: 9px;
+    }
+
+    #ccKelolaStatus .cc-kelola-history-item {
+        grid-template-columns:
+            130px 90px minmax(0, 1fr);
+    }
+
+    #ccKelolaStatus .cc-kelola-history-actions {
+        grid-column: 1 / -1;
+
+        justify-content: flex-end;
+    }
+}
+
+
+/* ============================================================
+   70. RESPONSIVE TABLET
+   ============================================================ */
+
+@media (max-width: 1050px) {
+
+    .mk-stats-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .mk-stat-card {
+        min-height: 82px;
+    }
+
+    .mk-tab-content {
+        padding: 17px;
+    }
+
+    .mk-tabs {
+        padding: 9px 13px 0;
+    }
+
+    .mk-tab {
+        padding: 10px 13px;
+    }
+
+    .mk-inline-editor {
+        width: min(560px, 75vw);
+    }
+
+    #ccFormJadwal {
+        min-height: auto;
+    }
+
+    #ccFormJadwal .cc-jadwal-body {
+        padding: 20px;
+    }
+
+    #ccFormJadwal .cc-jadwal-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #ccFormJadwal .cc-jadwal-actions {
+        justify-content: flex-end;
+    }
+}
+
+
+@media (max-width: 1024px) {
+
+    body.role-divisi-penanganan:has(
+        .dashboard-main > .mk-hero-compact,
+        .dashboard-main > #ccFormJadwal,
+        .dashboard-main > #ccKelolaStatus
+    ) {
+        --mk-main-padding: 0 16px 20px;
+
+        --mk-navbar-padding: 10px 18px;
+
+        --mk-navbar-gap: 12px;
+    }
+}
+
+
+/* ============================================================
+   71. RESPONSIVE MODAL TABLET
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+    .cc-history-detail-popover {
+        width: min(740px, calc(100vw - 32px));
+
+        max-height: 88vh;
+        max-height: 88dvh;
+    }
+
+    .cc-history-report-document {
+        padding: 20px 23px 16px;
+    }
+
+    .cc-history-report-info-row {
+        grid-template-columns:
+            130px minmax(0, 1fr);
+
+        gap: 10px;
+    }
+}
+
+
+/* ============================================================
+   72. RESPONSIVE NAVBAR MOBILE
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+    body.role-divisi-penanganan:has(
+        .dashboard-main > .mk-hero-compact,
+        .dashboard-main > #ccFormJadwal,
+        .dashboard-main > #ccKelolaStatus
+    ) {
+        --mk-navbar-height: 64px;
+        --mk-navbar-padding: 10px 12px;
+
+        --mk-main-padding: 0 14px 22px;
+
+        --mk-logo-size: 32px;
+        --mk-brand-font: 19px;
+
+        --mk-avatar-size: 34px;
+        --mk-avatar-font: 14px;
+
+        --mk-navbar-gap: 8px;
+
+        --mk-logout-width: 0px;
+        --mk-logout-height: 34px;
+        --mk-logout-padding: 7px 10px;
+
+        --mk-sidebar-radius: 0;
+    }
+
+    body.role-divisi-penanganan:has(
+        .dashboard-main > .mk-hero-compact,
+        .dashboard-main > #ccFormJadwal,
+        .dashboard-main > #ccKelolaStatus
+    )
+    .dashboard-navbar {
+        gap: 9px;
+    }
+
+    body.role-divisi-penanganan:has(
+        .dashboard-main > .mk-hero-compact,
+        .dashboard-main > #ccFormJadwal,
+        .dashboard-main > #ccKelolaStatus
+    )
+    .dashboard-brand {
+        gap: 7px;
+    }
+
+    body.role-divisi-penanganan:has(
+        .dashboard-main > .mk-hero-compact,
+        .dashboard-main > #ccFormJadwal,
+        .dashboard-main > #ccKelolaStatus
+    )
+    .navbar-role > div:not(.role-avatar) {
+        display: none;
+    }
+
+    body.role-divisi-penanganan:has(
+        .dashboard-main > .mk-hero-compact,
+        .dashboard-main > #ccFormJadwal,
+        .dashboard-main > #ccKelolaStatus
+    )
+    .sidebar-toggle {
+        color: #0067C1;
+
+        background: #EAF4FF;
+
+        border-color: #D4E6FA;
+    }
+}
+
+
+/* ============================================================
+   73. RESPONSIVE KELOLA STATUS MOBILE
+   ============================================================ */
+
+@media (max-width: 700px) {
+
+    #ccKelolaStatus {
+        gap: 11px;
+    }
+
+    #ccKelolaStatus .cc-kelola-breadcrumb {
+        gap: 7px;
+
+        font-size: 12px;
+    }
+
+    #ccKelolaStatus .cc-kelola-banner {
+        align-items: flex-start;
+        flex-direction: column;
+
+        gap: 15px;
+
+        padding: 18px;
+    }
+
+    #ccKelolaStatus .cc-kelola-banner h1 {
+        font-size: 23px;
+    }
+
+    #ccKelolaStatus .cc-kelola-banner p {
+        font-size: 13px;
+    }
+
+    #ccKelolaStatus .cc-kelola-back {
+        align-self: flex-end;
+    }
+
+    #ccKelolaStatus .cc-kelola-card-header {
+        padding: 12px 15px;
+    }
+
+    #ccKelolaStatus .cc-kelola-card-header h2 {
+        font-size: 17px;
+    }
+
+    #ccKelolaStatus .cc-kelola-card-body {
+        padding: 14px;
+    }
+
+    #ccKelolaStatus .cc-kelola-info-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 0;
+    }
+
+    #ccKelolaStatus .cc-kelola-info-row {
+        grid-template-columns:
+            37px minmax(100px, 135px) minmax(0, 1fr);
+    }
+
+    #ccKelolaStatus .cc-kelola-form-row {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 6px;
+    }
+
+    #ccKelolaStatus .cc-kelola-form-label {
+        padding-top: 0;
+    }
+
+    #ccKelolaStatus .cc-kelola-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #ccKelolaStatus .cc-kelola-button {
+        width: 100%;
+    }
+
+    #ccKelolaStatus .cc-kelola-history-item {
+        grid-template-columns:
+            minmax(0, 1fr) auto;
+
+        gap: 9px;
+    }
+
+    #ccKelolaStatus .cc-kelola-history-summary,
+    #ccKelolaStatus .cc-kelola-history-actions {
+        grid-column: 1 / -1;
+    }
+
+    #ccKelolaStatus .cc-kelola-history-actions {
+        justify-content: flex-start;
+
+        flex-wrap: wrap;
+
+        min-width: 0;
+
+        gap: 8px;
+    }
+}
+
+
+/* ============================================================
+   74. RESPONSIVE MODAL DETAIL MOBILE
+   ============================================================ */
+
+@media (max-width: 640px) {
+
+    .cc-history-detail-popover {
+        width: calc(100vw - 20px);
+        max-width: calc(100vw - 20px);
+
+        max-height: 90vh;
+        max-height: 90dvh;
+
+        border-radius: 12px;
+    }
+
+    .cc-history-detail-popover
+    .cc-history-detail-header {
+        min-height: 60px;
+
+        padding: 11px 13px;
+    }
+
+    .cc-history-detail-popover
+    .cc-history-detail-header h2 {
+        font-size: 18px;
+    }
+
+    .cc-history-detail-popover
+    .cc-history-detail-header p {
+        font-size: 11px;
+    }
+
+    .cc-history-detail-popover
+    :is(
+        .cc-history-detail-body,
+        .cc-history-report-scroll
+    ) {
+        padding: 10px;
+    }
+
+    .cc-history-report-document {
+        padding: 16px 13px;
+    }
+
+    .cc-history-report-letterhead {
+        gap: 8px;
+    }
+
+    .cc-history-report-brand {
+        gap: 7px;
+    }
+
+    .cc-history-report-logo {
+        flex-basis: 35px;
+
+        width: 35px;
+        height: 35px;
+    }
+
+    .cc-history-report-brand-text strong {
+        font-size: 17px;
+    }
+
+    .cc-history-report-brand-text span {
+        font-size: 11px;
+    }
+
+    .cc-history-report-confidential {
+        font-size: 11px;
+    }
+
+    .cc-history-report-title h3 {
+        font-size: 18px;
+    }
+
+    .cc-history-report-title p {
+        font-size: 11px;
+    }
+
+    .cc-history-report-info-row {
+        grid-template-columns:
+            105px minmax(0, 1fr);
+
+        gap: 8px;
+
+        padding: 7px;
+    }
+
+    .cc-history-detail-popover
+    .cc-history-report-field {
+        margin-bottom: 8px;
+        padding: 0 7px;
+    }
+
+    .cc-history-detail-popover
+    .cc-history-report-field h5 {
+        margin-bottom: 3px;
+
+        font-size: 12px;
+    }
+
+    .cc-history-detail-popover
+    :is(
+        .cc-history-report-value,
+        .cc-history-report-field > p
+    ) {
+        padding: 8px 9px;
+
+        font-size: 12px;
+    }
+
+    .cc-history-report-section-title {
+        font-size: 12px;
+    }
+
+    .cc-history-report-privacy {
+        font-size: 11px;
+    }
+
+    .cc-history-report-page-footer {
+        flex-wrap: wrap;
+
+        font-size: 11px;
+    }
+
+    .cc-history-detail-popover
+    .cc-history-detail-footer {
+        padding: 9px 12px;
+    }
+}
+
+
+/* ============================================================
+   75. RESPONSIVE HALAMAN UTAMA MOBILE
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    body.role-divisi-penanganan:has(
+        .dashboard-main > .mk-hero-compact,
+        .dashboard-main > #ccFormJadwal,
+        .dashboard-main > #ccKelolaStatus
+    ) {
+        --mk-main-padding: 0 12px 20px;
+
+        --mk-hero-height: 112px;
+        --mk-hero-padding: 17px 18px;
+        --mk-hero-radius: 13px;
+    }
+
+    .mk-hero.mk-hero-compact {
+        margin-bottom: 10px;
+    }
+
+    .mk-hero.mk-hero-compact h1 {
+        font-size: 25px;
+    }
+
+    .mk-hero.mk-hero-compact p {
+        font-size: 13px;
+    }
+
+    .mk-stats-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 9px;
+
+        margin-bottom: 10px;
+    }
+
+    .mk-stat-card {
+        min-height: 78px;
+
+        padding: 11px;
+
+        gap: 8px;
+    }
+
+    .mk-stat-icon {
+        width: 33px;
+        height: 33px;
+
+        border-radius: 9px;
+
+        font-size: 17px;
+    }
+
+    .mk-stat-icon::before {
+        max-width: 19px;
+        max-height: 19px;
+    }
+
+    .mk-stat-content > span {
+        font-size: 12px;
+    }
+
+    .mk-stat-content > strong {
+        font-size: 26px;
+    }
+
+    .mk-stat-content > small {
+        font-size: 11px;
+    }
+
+    .mk-panel {
+        margin-bottom: 13px;
+
+        border-radius: 12px;
+    }
+
+    .mk-tabs {
+        padding: 7px 9px 0;
+
+        gap: 2px;
+    }
+
+    .mk-tab {
+        min-height: 41px;
+
+        padding: 9px 11px;
+
+        font-size: 13px;
+    }
+
+    .mk-tab-content {
+        padding: 13px;
+    }
+
+    .mk-section-header {
+        flex-direction: column;
+
+        gap: 9px;
+    }
+
+    .mk-section-header h2 {
+        font-size: 18px;
+    }
+
+    .mk-search-form {
+        align-items: stretch;
+        flex-direction: column;
+
+        padding: 11px;
+    }
+
+    .mk-search-box {
+        flex: 0 1 auto;
+
+        width: 100%;
+        min-width: 0;
+    }
+
+    .mk-search-box input {
+        height: 42px;
+        min-height: 42px;
+
+        font-size: 16px;
+    }
+
+    .mk-search-form .mk-button {
+        width: 100%;
+    }
+
+    .mk-add-page-link {
+        min-height: 43px;
+
+        padding: 10px 13px;
+
+        font-size: 14px;
+    }
+
+    .mk-form-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 12px;
+    }
+
+    .mk-field-full {
+        grid-column: auto;
+    }
+
+    .mk-form-actions {
+        flex-direction: column;
+    }
+
+    .mk-form-actions .mk-button {
+        width: 100%;
+    }
+
+    .mk-inline-editor {
+        width: min(480px, 75vw);
+        max-width: 75vw;
+
+        padding: 14px;
+    }
+
+    .mk-table th,
+    .mk-table td {
+        padding: 11px 10px;
+    }
+
+    .mk-success-toast {
+        top: 82px;
+        left: 12px;
+        right: 12px;
+
+        width: auto;
+    }
+
+    .mk-delete-dialog-content {
+        padding: 22px 18px;
+    }
+
+    .mk-status-dialog-content {
+        padding: 18px 16px;
+    }
+
+    .mk-pagination {
+        gap: 7px;
+    }
+
+    .mk-pagination :is(
+        .mk-page-link,
+        .mk-page-disabled
+    ) {
+        padding: 8px 10px;
+
+        font-size: 12px;
+    }
+
+
+    /* FORM TAMBAH DAN EDIT JADWAL */
+
+    #ccFormJadwal {
+        gap: 10px;
+
+        min-height: auto;
+    }
+
+    #ccFormJadwal .cc-jadwal-breadcrumb {
+        font-size: 12px;
+    }
+
+    #ccFormJadwal .cc-jadwal-banner {
+        align-items: flex-start;
+        flex-direction: column;
+
+        gap: 14px;
+
+        min-height: 115px;
+
+        padding: 17px 18px;
+
+        border-radius: 13px;
+    }
+
+    #ccFormJadwal .cc-jadwal-banner h1 {
+        font-size: 24px;
+    }
+
+    #ccFormJadwal .cc-jadwal-banner p {
+        font-size: 13px;
+    }
+
+    #ccFormJadwal .cc-jadwal-back {
+        align-self: flex-end;
+
+        min-height: 36px;
+    }
+
+    #ccFormJadwal .cc-jadwal-card {
+        border-radius: 12px;
+    }
+
+    #ccFormJadwal .cc-jadwal-card-header {
+        min-height: 49px;
+
+        padding: 12px 15px;
+    }
+
+    #ccFormJadwal .cc-jadwal-card-header h2 {
+        font-size: 18px;
+    }
+
+    #ccFormJadwal .cc-jadwal-body {
+        padding: 16px;
+    }
+
+    #ccFormJadwal .cc-jadwal-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 14px;
+    }
+
+    #ccFormJadwal .cc-jadwal-field {
+        gap: 7px;
+    }
+
+    #ccFormJadwal .cc-jadwal-field label {
+        font-size: 14px;
+    }
+
+    #ccFormJadwal
+    .cc-jadwal-field :is(input, select) {
+        min-height: 43px;
+    }
+
+    #ccFormJadwal .cc-jadwal-footer {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 14px;
+
+        padding: 15px 16px;
+    }
+
+    #ccFormJadwal .cc-jadwal-actions {
+        width: 100%;
+    }
+
+    #ccFormJadwal .cc-jadwal-actions :is(a, button) {
+        flex: 1;
+
+        min-width: 0;
+    }
+}
+
+
+/* ============================================================
+   76. RESPONSIVE MOBILE KECIL
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+    body.role-divisi-penanganan:has(
+        .dashboard-main > .mk-hero-compact,
+        .dashboard-main > #ccFormJadwal,
+        .dashboard-main > #ccKelolaStatus
+    ) {
+        --mk-main-padding: 0 12px 20px;
+
+        --mk-navbar-padding: 9px 10px;
+
+        --mk-logo-size: 28px;
+        --mk-brand-font: 16px;
+    }
+
+    body.role-divisi-penanganan:has(
+        .dashboard-main > .mk-hero-compact,
+        .dashboard-main > #ccFormJadwal,
+        .dashboard-main > #ccKelolaStatus
+    )
+    .navbar-brand-area {
+        gap: 6px;
+    }
+
+    body.role-divisi-penanganan:has(
+        .dashboard-main > .mk-hero-compact,
+        .dashboard-main > #ccFormJadwal,
+        .dashboard-main > #ccKelolaStatus
+    )
+    .role-avatar {
+        display: none;
+    }
+
+    .mk-hero.mk-hero-compact h1 {
+        font-size: 23px;
+    }
+}
+
+
+/* ============================================================
+   77. RESPONSIVE HANDPHONE SANGAT KECIL
+   ============================================================ */
+
+@media (max-width: 400px) {
+
+    #ccKelolaStatus .cc-kelola-info-row {
+        grid-template-columns:
+            35px minmax(85px, 105px) minmax(0, 1fr);
+
+        gap: 7px;
+    }
+
+    #ccKelolaStatus .cc-kelola-info-label,
+    #ccKelolaStatus .cc-kelola-info-value {
+        font-size: 13px;
+    }
+
+    #ccKelolaStatus
+    .cc-kelola-history-actions
+    :is(
+        .cc-kelola-history-button,
+        .cc-kelola-history-pdf
+    ) {
+        flex: 1 1 0;
+
+        min-width: 0;
+    }
+
+    .cc-success-popup {
+        padding: 28px 20px;
+    }
+
+    .cc-history-report-document {
+        padding: 13px 10px;
+    }
+
+    .cc-history-report-info-row {
+        grid-template-columns:
+            90px minmax(0, 1fr);
+
+        gap: 7px;
+    }
+
+    .cc-history-report-letterhead {
+        flex-wrap: wrap;
+    }
+
+    .cc-history-report-brand-text strong {
+        font-size: 14px;
+    }
+}
+
+
+@media (max-width: 360px) {
+
+    .mk-stats-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .mk-stat-card {
+        min-height: 72px;
+    }
+
+    .mk-hero.mk-hero-compact h1 {
+        font-size: 22px;
+    }
+
+    .mk-delete-dialog-actions,
+    .mk-status-dialog-actions {
+        flex-direction: column;
+    }
+
+    .mk-delete-dialog-actions button,
+    .mk-status-dialog-actions button {
+        width: 100%;
+    }
+
+    #ccFormJadwal .cc-jadwal-banner h1 {
+        font-size: 22px;
+    }
+}
+
+
+/* ============================================================
+   78. RESPONSIVE LAYAR PENDEK
+   ============================================================ */
+
+@media (max-height: 720px) and (min-width: 901px) {
+
+    #ccFormJadwal {
+        min-height: auto;
+    }
+
+    #ccFormJadwal .cc-jadwal-banner {
+        min-height: 88px;
+
+        padding: 15px 21px;
+    }
+
+    #ccFormJadwal .cc-jadwal-body {
+        justify-content: flex-start;
+
+        padding: 16px 21px;
+    }
+
+    #ccFormJadwal .cc-jadwal-grid {
+        row-gap: 12px;
+    }
+
+    #ccFormJadwal
+    .cc-jadwal-field :is(input, select) {
+        min-height: 40px;
+    }
+
+    #ccFormJadwal .cc-jadwal-field textarea {
+        min-height: 53px;
+        height: 55px;
+    }
+
+    #ccFormJadwal .cc-jadwal-footer {
+        min-height: 63px;
+
+        padding: 10px 18px;
+    }
+}
+
+
+/* ============================================================
+   79. REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mk-stat-card,
+    .mk-button,
+    .mk-tab,
+    .mk-action-button,
+    .mk-add-page-link,
+    .mk-table tbody tr,
+    #ccFormJadwal .cc-jadwal-back,
+    #ccFormJadwal .cc-jadwal-actions button,
+    #ccKelolaStatus .cc-kelola-button,
+    .cc-success-popup,
+    .cc-history-detail-popover:popover-open {
+        transition: none;
+        animation: none;
+    }
+}
+
+/* HASIL PEMERIKSAAN AWAL — khusus halaman Kelola Status */
+#ccKelolaStatus .cc-dass-summary { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+#ccKelolaStatus .cc-dass-icon { display:grid; place-items:center; width:42px; height:42px; flex:none; border-radius:10px; color:var(--mk-primary); background:var(--mk-dominant); }
+#ccKelolaStatus .cc-dass-icon svg { width:24px; height:24px; }
+#ccKelolaStatus .cc-dass-summary-text { flex:1 1 180px; min-width:0; }
+#ccKelolaStatus .cc-dass-summary-text strong { font-size:14px; color:var(--mk-text); }
+#ccKelolaStatus .cc-dass-summary-text p { margin:4px 0 0; color:var(--mk-muted); font-size:13px; }
+#ccKelolaStatus .cc-dass-view { display:inline-flex; align-items:center; justify-content:center; gap:7px; }
+#ccKelolaStatus .cc-dass-view svg { width:16px; height:16px; }
+#ccKelolaStatus .cc-dass-body { padding:20px; overflow:auto; }
+#ccKelolaStatus .cc-dass-body h3 { font-size:14px; margin:0 0 12px; color:var(--mk-text); }
+#ccKelolaStatus .cc-dass-meta { margin:0 0 20px; }
+#ccKelolaStatus .cc-dass-meta div { display:grid; grid-template-columns:minmax(100px, 1fr) 2fr; gap:10px; border-bottom:1px solid var(--mk-row-border); padding:10px 0; font-size:14px; }
+#ccKelolaStatus .cc-dass-meta dt { color:var(--mk-muted); }
+#ccKelolaStatus .cc-dass-meta dd { margin:0; font-weight:600; overflow-wrap:anywhere; }
+#ccKelolaStatus .cc-dass-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:18px; }
+#ccKelolaStatus .cc-dass-score { display:flex; flex-direction:column; align-items:center; gap:8px; border:1px solid var(--mk-border); border-radius:10px; padding:16px 8px; text-align:center; font-size:14px; overflow-wrap:anywhere; }
+#ccKelolaStatus .cc-dass-score strong { font-size:28px; color:var(--mk-text); }
+#ccKelolaStatus .cc-dass-score small { background:var(--mk-dominant); color:var(--mk-navy); border-radius:6px; padding:5px 9px; font-size:13px; }
+#ccKelolaStatus .cc-dass-readonly { margin:0; padding:10px; border:1px solid var(--mk-border); border-radius:8px; white-space:pre-line; overflow-wrap:anywhere; font-family:inherit; font-size:14px; font-weight:400; line-height:1.5; }
+@media (max-width:540px) { #ccKelolaStatus .cc-dass-grid { grid-template-columns:1fr; } #ccKelolaStatus .cc-dass-view { width:100%; } }
+
+/* Dokumen hasil pemeriksaan awal — format referensi dua halaman */
+#ccKelolaStatus #ccDassDetail {width:min(1000px,calc(100vw - 32px));max-width:1000px;height:auto;max-height:90dvh;}
+#ccKelolaStatus #ccDassDetail .cc-pa-scroll {background:#eef3f9;padding:16px;min-height:0;flex:1 1 auto;overflow:auto;}
+#ccDassDetail .cc-pa-sheet {background:#fff;color:#08183f;border:1px solid #d4e6fa;padding:24px 25px 0;margin:0 auto 16px;max-width:880px;font:14px/1.55 "DM Sans",Arial,sans-serif;overflow-wrap:anywhere;}
+#ccDassDetail .cc-pa-letterhead {display:flex;align-items:center;gap:10px;border-bottom:2px solid #0067c1;padding-bottom:10px;}
+#ccDassDetail .cc-pa-letterhead img {width:48px;height:48px;object-fit:contain;}
+#ccDassDetail .cc-pa-letterhead strong {display:block;font-size:24px;line-height:1.2;}
+#ccDassDetail .cc-pa-letterhead span {display:block;font-size:13px;}
+#ccDassDetail .cc-pa-title {text-align:center;margin:14px 0 18px;}
+#ccDassDetail .cc-pa-title h3 {font-size:clamp(19px,2vw,25px);font-weight:800;margin:0 0 5px;}
+#ccDassDetail .cc-pa-title p {margin:0;font-size:14px;}
+#ccDassDetail .cc-pa-info {display:flex;align-items:center;gap:18px;border:1px solid #b8d9f8;border-radius:10px;background:#f5f9fd;padding:12px;}
+#ccDassDetail .cc-pa-clipboard {background:#eaf4ff;color:#0067c1;border-radius:8px;padding:12px;flex:none;}
+#ccDassDetail .cc-pa-clipboard svg {width:50px;height:58px;display:block;}
+#ccDassDetail .cc-pa-info dl {margin:0;flex:1;}
+#ccDassDetail .cc-pa-info dl div {display:grid;grid-template-columns:minmax(120px, 36%) 1fr;gap:10px;padding:3px 0;}
+#ccDassDetail .cc-pa-info dt {font-weight:700;} #ccDassDetail .cc-pa-info dd {margin:0;} #ccDassDetail .cc-pa-info dd::before {content:': ';}
+#ccDassDetail .cc-pa-section {background:#d6eafe;border-radius:7px;padding:6px 12px;margin:14px 0 8px;font-size:14px;font-weight:800;display:flex;gap:10px;align-items:center;}
+#ccDassDetail .cc-pa-section span {color:#0067c1;font-size:20px;line-height:1;}
+#ccDassDetail .cc-pa-table-wrap {overflow-x:auto;}
+#ccDassDetail .cc-pa-table {width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;}
+#ccDassDetail .cc-pa-table th,#ccDassDetail .cc-pa-table td {border:1px solid #d4e6fa;padding:8px;vertical-align:middle;}
+#ccDassDetail .cc-pa-table thead th {background:#0067c1;color:white;text-align:center;font-weight:700;}
+#ccDassDetail .cc-pa-table tbody tr:nth-child(even) {background:#f3f7fb;}
+#ccDassDetail .cc-pa-results tbody th {text-align:left;width:17%;}
+#ccDassDetail .cc-pa-results td:nth-child(2),#ccDassDetail .cc-pa-results td:nth-child(3) {text-align:center;width:17%;}
+#ccDassDetail .cc-pa-category {display:block;border-radius:7px;padding:5px;font-weight:700;white-space:nowrap;}
+#ccDassDetail .cc-pa-chart-grid {display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:20px;align-items:center;margin:12px 0 18px;}
+#ccDassDetail .cc-pa-chart {padding:10px 12px 0 0;}
+#ccDassDetail .cc-pa-chart-row {display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:8px;}
+#ccDassDetail .cc-pa-chart-row>strong {text-align:right;font-size:13px;}
+#ccDassDetail .cc-pa-track {display:flex;align-items:center;height:43px;background:repeating-linear-gradient(to right,#dbe5ef 0,#dbe5ef 1px,transparent 1px,transparent calc(100% / 7));border-right:1px solid #dbe5ef;}
+#ccDassDetail .cc-pa-bar {height:22px;flex:none;} #ccDassDetail .cc-pa-track span {font-weight:700;padding-left:6px;}
+#ccDassDetail .cc-pa-axis {display:flex;justify-content:space-between;margin-left:108px;font-size:12px;}
+#ccDassDetail .cc-pa-axis-label {text-align:center;margin:8px 0 0 108px;font-weight:700;}
+#ccDassDetail .cc-pa-legend {border:1px solid #b8d9f8;border-radius:10px;overflow:hidden;}
+#ccDassDetail .cc-pa-legend h5 {background:#0067c1;color:#fff;text-align:center;margin:0;padding:8px;font-size:13px;}
+#ccDassDetail .cc-pa-legend>div {display:flex;align-items:center;gap:8px;padding:6px 12px;font-size:12px;}
+#ccDassDetail .cc-pa-legend i {width:18px;height:18px;border-radius:4px;flex:none;}
+#ccDassDetail .cc-pa-legend>div span:last-child {margin-left:auto;white-space:nowrap;}
+#ccDassDetail .cc-pa-paragraph {margin:8px 8px 22px;font-size:13px;}
+#ccDassDetail .cc-pa-recommend {list-style:none;padding:0 8px;margin:8px 0 25px;font-size:13px;}
+#ccDassDetail .cc-pa-recommend li {position:relative;padding-left:25px;margin:5px 0;}
+#ccDassDetail .cc-pa-recommend li::before {content:'✓';position:absolute;left:4px;color:#0067c1;font-weight:800;}
+#ccDassDetail .cc-pa-note {background:#eaf4ff;border:1px solid #b8d9f8;border-radius:10px;padding:13px;margin:20px 0 16px;}
+#ccDassDetail .cc-pa-note strong {font-size:14px;} #ccDassDetail .cc-pa-note p {margin:6px 0 0;font-size:13px;}
+#ccDassDetail .cc-pa-footer {display:flex;justify-content:space-between;gap:8px;background:#00315b;color:white;margin:24px -25px 0;padding:13px 25px;font-size:12px;}
+#ccDassDetail .cc-pa-compact-meta {display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#f5f9fd;border:1px solid #b8d9f8;border-radius:9px;padding:12px;margin-bottom:20px;font-size:13px;}
+#ccDassDetail .cc-pa-answers td {padding:5px 8px;} #ccDassDetail .cc-pa-answers td:not(:nth-child(2)) {text-align:center;width:6%;} #ccDassDetail .cc-pa-check {color:#0067c1;font-weight:800;font-size:20px;line-height:1;}
+#ccDassDetail .cc-pa-bottom-grid {display:grid;grid-template-columns: 2fr 3fr;gap:20px;margin:25px 0;}
+#ccDassDetail .cc-pa-scale {border:1px solid #b8d9f8;border-radius:10px;background:#f5f9fd;overflow:hidden;}
+#ccDassDetail .cc-pa-scale h5 {background:#d6eafe;margin:0;padding:10px 14px;font-size:14px;}
+#ccDassDetail .cc-pa-scale>div {padding:10px 14px;} #ccDassDetail .cc-pa-scale p {margin:6px 0;font-size:13px;}
+@media(max-width:640px){#ccKelolaStatus #ccDassDetail .cc-pa-scroll{padding:8px;} #ccDassDetail .cc-pa-sheet{padding:14px 12px 0;} #ccDassDetail .cc-pa-footer{margin-left:-12px;margin-right:-12px;padding:10px 12px;} #ccDassDetail .cc-pa-chart-grid,#ccDassDetail .cc-pa-bottom-grid{grid-template-columns:1fr;} #ccDassDetail .cc-pa-info{gap:8px;align-items:flex-start;} #ccDassDetail .cc-pa-clipboard{display:none;} #ccDassDetail .cc-pa-info dl div{grid-template-columns:1fr;gap:2px;} #ccDassDetail .cc-pa-table{min-width:500px;} }
+
+/* ============================================================
+   REVISI TERBATAS: FOTO ANGGOTA TIM DAN IDENTITAS LAPORAN
+   ============================================================ */
+
+/* Foto anggota pada tabel Data Tim Konseling. */
+body.role-divisi-penanganan:has(.dashboard-main > .mk-hero-compact)
+.mk-member-avatar {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    overflow: hidden;
+    background: #EAF4FF;
+    border: 1px solid #B8D9F8;
+    border-radius: 50%;
+}
+
+body.role-divisi-penanganan:has(.dashboard-main > .mk-hero-compact)
+.mk-member-avatar-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+}
+
+body.role-divisi-penanganan:has(.dashboard-main > .mk-hero-compact)
+.mk-member-avatar-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: #0067C1;
+    background: #EAF4FF;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+body.role-divisi-penanganan:has(.dashboard-main > .mk-hero-compact)
+.mk-member-avatar-fallback[hidden] {
+    display: none !important;
+}
+
+/* Paksa seluruh dokumen laporan memakai identitas biru CampusCare,
+   terlepas dari style lain yang mungkin memengaruhi modal. */
+body.role-divisi-penanganan .cc-history-report-modal
+.cc-history-report-document {
+    --mk-primary: #0067C1;
+    --mk-primary-hover: #003F7E;
+    --mk-navy: #00315B;
+    --mk-text: #08183F;
+    --mk-text-secondary: #193654;
+    --mk-muted: #647D99;
+    --mk-dominant: #EAF4FF;
+    --mk-border: #D4E6FA;
+    --mk-row-border: #E3EDF8;
+    background: #FFFFFF !important;
+    color: #08183F !important;
+    border: 1px solid #D4E6FA !important;
+}
+
+body.role-divisi-penanganan .cc-history-report-modal
+.cc-history-report-brand-text strong,
+body.role-divisi-penanganan .cc-history-report-modal
+.cc-history-report-title h3,
+body.role-divisi-penanganan .cc-history-report-modal
+.cc-history-report-title strong {
+    color: #00315B !important;
+}
+
+body.role-divisi-penanganan .cc-history-report-modal
+.cc-history-report-confidential {
+    color: #0067C1 !important;
+}
+
+body.role-divisi-penanganan .cc-history-report-modal
+.cc-history-report-rule {
+    height: 3px;
+    background: linear-gradient(90deg, #0067C1 0%, #00315B 100%) !important;
+}
+
+body.role-divisi-penanganan .cc-history-report-modal
+.cc-history-report-section-title {
+    background: #EAF4FF !important;
+    color: #00315B !important;
+    border: 1px solid #B8D9F8 !important;
+}
+
+body.role-divisi-penanganan .cc-history-report-modal
+.cc-history-report-info-row dt {
+    color: #647D99 !important;
+}
+
+body.role-divisi-penanganan .cc-history-report-modal
+.cc-history-report-info-row dd {
+    color: #193654 !important;
+}
+
+body.role-divisi-penanganan .cc-history-report-modal
+.cc-history-report-value,
+body.role-divisi-penanganan .cc-history-report-modal
+.cc-history-report-field > p {
+    background: #F7FAFE !important;
+    color: #193654 !important;
+    border: 1px solid #D4E6FA !important;
+}
+
+body.role-divisi-penanganan .cc-history-report-modal
+.cc-history-report-privacy {
+    background: #EAF4FF !important;
+    color: #193654 !important;
+    border: 1px solid #D4E6FA !important;
+}
+
+body.role-divisi-penanganan .cc-history-report-modal
+.cc-history-report-page-footer {
+    color: #647D99 !important;
+    border-top: 1px solid #D4E6FA !important;
+}
+
+/* Foto pendamping pada informasi laporan. */
+.cc-history-report-companion {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.cc-history-report-modal .cc-history-report-companion-avatar {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #EAF4FF;
+    border: 1px solid #B8D9F8;
+    border-radius: 50%;
+    vertical-align: middle;
+    box-sizing: border-box;
+}
+
+.cc-history-report-modal .cc-history-report-companion-avatar > img {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border-radius: 50% !important;
+    box-sizing: border-box !important;
+}
+
+.cc-history-report-modal .cc-history-report-companion-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    color: #0067C1;
+    background: #EAF4FF;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.cc-history-report-companion-fallback[hidden] {
+    display: none !important;
+}
+
+.cc-history-report-companion > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Penyesuaian keterbacaan tanpa mengubah struktur halaman. */
+.mk-table td { overflow-wrap: anywhere; }
+.mk-stat-content { min-width: 0; overflow-wrap: anywhere; }
+.mk-table .mk-row-actions { gap: 6px; }
+#ccDassDetail .cc-pa-category { white-space: normal; }
+#ccDassDetail .cc-pa-info dl { min-width: 0; }
+@media (max-width: 900px) {
+    .mk-field :is(input, select, textarea),
+    #ccFormJadwal .cc-jadwal-field :is(input, select, textarea),
+    #ccKelolaStatus .cc-kelola-form-control { font-size: 16px; }
+}
+
+/* Standar tipografi sidebar lintas halaman. */
+body.role-divisi-penanganan:has(.dashboard-main > .mk-hero-compact, .dashboard-main > #ccFormJadwal, .dashboard-main > #ccKelolaStatus) .sidebar-link { box-sizing: border-box; }
+body.role-divisi-penanganan:has(.dashboard-main > .mk-hero-compact, .dashboard-main > #ccFormJadwal, .dashboard-main > #ccKelolaStatus) .sidebar-link > span:last-child { font-size: inherit; line-height: inherit; font-weight: inherit; letter-spacing: normal; }
+
+/* Standar dimensi banner lintas halaman (acuan Dashboard Penanganan). */
+body.role-divisi-penanganan:has(:is(.mk-hero-compact,#ccFormJadwal,#ccKelolaStatus)) { --cc-banner-height: 128px; --cc-banner-padding: 22px 26px; --cc-banner-radius: 17px; --cc-banner-title: 28px; --cc-content-gutter: 27px; --cc-sidebar-width: 16%; }
+body.role-divisi-penanganan:has(:is(.mk-hero-compact,#ccFormJadwal,#ccKelolaStatus)) .dashboard-main { box-sizing: border-box; margin-top: 0 !important; padding: 0 var(--cc-content-gutter) 22px !important; min-width: 0; }
+body.role-divisi-penanganan:has(:is(.mk-hero-compact,#ccFormJadwal,#ccKelolaStatus)) :is(.mk-hero.mk-hero-compact,#ccFormJadwal .cc-jadwal-banner,#ccKelolaStatus .cc-kelola-banner) { box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; height: auto; min-height: var(--cc-banner-height) !important; padding: var(--cc-banner-padding) !important; margin: 0 !important; border: none; border-radius: var(--cc-banner-radius) !important; }
+body.role-divisi-penanganan:has(:is(.mk-hero-compact,#ccFormJadwal,#ccKelolaStatus)) :is(.mk-hero.mk-hero-compact,#ccFormJadwal .cc-jadwal-banner,#ccKelolaStatus .cc-kelola-banner) h1 { font-size: var(--cc-banner-title) !important; line-height: 1.25; margin: 0 0 7px; }
+body.role-divisi-penanganan:has(:is(.mk-hero-compact,#ccFormJadwal,#ccKelolaStatus)) :is(.mk-hero.mk-hero-compact,#ccFormJadwal .cc-jadwal-banner,#ccKelolaStatus .cc-kelola-banner) p { font-size: 14px !important; line-height: 1.6; margin: 0; }
+body.role-divisi-penanganan:has(:is(.mk-hero-compact,#ccFormJadwal,#ccKelolaStatus)) :is(.mk-hero.mk-hero-compact,#ccFormJadwal .cc-jadwal-banner,#ccKelolaStatus .cc-kelola-banner) .mk-hero-label { font-size: 11px; line-height: 1.5; }
+@media (min-width: 1025px) {
+    body.role-divisi-penanganan:has(:is(.mk-hero-compact,#ccFormJadwal,#ccKelolaStatus)) .dashboard-sidebar { box-sizing: border-box; flex: 0 0 var(--cc-sidebar-width) !important; width: var(--cc-sidebar-width) !important; min-width: 0; }
+    body.role-divisi-penanganan:has(:is(.mk-hero-compact,#ccFormJadwal,#ccKelolaStatus)) .dashboard-main { flex: 1 1 0; width: auto; max-width: calc(100% - var(--cc-sidebar-width)) !important; }
+}
+@media (min-width: 1025px) and (max-width: 1366px) { body.role-divisi-penanganan:has(:is(.mk-hero-compact,#ccFormJadwal,#ccKelolaStatus)) { --cc-sidebar-width: max(220px, 16%); --cc-content-gutter: 20px; } }
+@media (max-width: 1024px) { body.role-divisi-penanganan:has(:is(.mk-hero-compact,#ccFormJadwal,#ccKelolaStatus)) { --cc-content-gutter: 16px; } }
+@media (max-width: 768px) { body.role-divisi-penanganan:has(:is(.mk-hero-compact,#ccFormJadwal,#ccKelolaStatus)) { --cc-content-gutter: 14px; --cc-banner-height: 115px; --cc-banner-padding: 18px 20px; --cc-banner-title: 25px; --cc-banner-radius: 13px; } }
+@media (max-width: 480px) { body.role-divisi-penanganan:has(:is(.mk-hero-compact,#ccFormJadwal,#ccKelolaStatus)) { --cc-content-gutter: 12px; --cc-banner-height: 110px; --cc-banner-padding: 17px 18px; --cc-banner-title: 22px; } }
+
+body.role-divisi-penanganan:has(:is(.mk-hero-compact,#ccFormJadwal,#ccKelolaStatus)) :is(.mk-hero.mk-hero-compact,#ccFormJadwal .cc-jadwal-banner,#ccKelolaStatus .cc-kelola-banner).mk-hero-compact { margin-bottom: 24px !important; }
+body.role-divisi-penanganan:has(:is(.mk-hero-compact,#ccFormJadwal,#ccKelolaStatus)) :is(#ccFormJadwal,#ccKelolaStatus) { gap: 12px; }

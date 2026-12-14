@@ -1,0 +1,654 @@
+/* ============================================================
+   CAMPUSCARE - GLOBAL USER LAYOUT
+   ============================================================ */
+
+
+/* ============================================================
+   1. GLOBAL USER LAYOUT VARIABLES
+   ============================================================ */
+
+/* Menjaga posisi container saat scrollbar vertikal muncul atau hilang.
+   Hanya berlaku pada halaman pengguna yang memakai navbar CampusCare. */
+html:has(body #campuscareNavbar) {
+    scrollbar-gutter: stable both-edges;
+}
+
+@supports not (scrollbar-gutter: stable both-edges) {
+    html:has(body #campuscareNavbar) {
+        overflow-y: scroll;
+    }
+}
+
+
+body:has(#campuscareNavbar) {
+
+    --cc-user-max-width: 1430px;
+
+    --cc-user-gutter: 32px;
+
+    --cc-user-available-width: calc(
+        100% -
+        var(--cc-user-gutter) -
+        var(--cc-user-gutter)
+    );
+
+    --cc-user-container-width: min(
+        var(--cc-user-max-width),
+        var(--cc-user-available-width)
+    );
+}
+
+
+/* ============================================================
+   2. SHARED CONTAINER SYSTEM
+   ============================================================ */
+
+body:has(#campuscareNavbar)
+    :is(
+        .beranda-section-container,
+        .dass-main,
+        .dass-main-wide,
+        .hasil-page-container,
+        .konsultasi-hero,
+        .konsultasi-hero-aligned,
+        .konsultasi-main,
+        .konsultasi-main-compact,
+        .tracking-hero,
+        .tracking-hero-aligned,
+        .tracking-page,
+        .tracking-page-aligned
+    ),
+
+body.campuscare-pengaduan:has(#campuscareNavbar)
+    :is(
+        .hero-section,
+        main.main-content,
+        main.pengaduan-main-wide
+    ),
+
+body:has(#campuscareNavbar):has(.dass-main)
+    > .hero-section,
+
+body:has(#campuscareNavbar)
+    #campuscareNavbar .cc-navbar-container {
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    max-width: var(--cc-user-container-width);
+
+    min-width: 0;
+
+    margin-inline: auto;
+}
+
+
+/* ============================================================
+   3. GLOBAL NAVBAR ALIGNMENT
+   ============================================================ */
+
+body:has(#campuscareNavbar)
+    #campuscareNavbar {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    box-sizing: border-box;
+}
+
+
+body:has(#campuscareNavbar)
+    #campuscareNavbar .cc-navbar-container {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding-inline: 0;
+}
+
+
+/* ============================================================
+   4. BERANDA
+   ============================================================ */
+
+body.campuscare-beranda:has(#campuscareNavbar)
+    .beranda-main {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    min-width: 0;
+}
+
+
+body.campuscare-beranda:has(#campuscareNavbar)
+    .beranda-section-container {
+
+    padding-inline: 0;
+}
+
+
+body.campuscare-beranda:has(#campuscareNavbar)
+    .beranda-hero-inner {
+
+    min-width: 0;
+}
+
+
+/* ============================================================
+   5. PENGADUAN
+   ============================================================ */
+
+body.campuscare-pengaduan:has(#campuscareNavbar)
+    main:is(
+        .main-content,
+        .pengaduan-main-wide
+    ) {
+
+    padding-inline: 0;
+}
+
+
+body.campuscare-pengaduan:has(#campuscareNavbar)
+    .pengaduan-layout {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    min-width: 0;
+}
+
+
+body.campuscare-pengaduan:has(#campuscareNavbar)
+    .pengaduan-layout > * {
+
+    min-width: 0;
+}
+
+
+/* ============================================================
+   6. PEMERIKSAAN AWAL - MAIN CONTAINER
+   ============================================================ */
+
+body:has(#campuscareNavbar)
+    :is(
+        .dass-main,
+        .dass-main-wide
+    ) {
+
+    padding-inline: 0;
+}
+
+
+body:has(#campuscareNavbar)
+    .dass-main
+    :is(
+        .dass-card,
+        .dass-card-wide
+    ) {
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    max-width: 100%;
+
+    min-width: 0;
+
+    margin-inline: auto;
+}
+
+
+/* ============================================================
+   7. HASIL PEMERIKSAAN AWAL - MAIN CONTAINER
+   ============================================================ */
+
+body.hasil-body-override:has(#campuscareNavbar)
+    .hasil-page-container {
+
+    padding-inline: 0;
+}
+
+
+/* ============================================================
+   8. KONSULTASI
+   ============================================================ */
+
+body:has(#campuscareNavbar)
+    :is(
+        .konsultasi-main,
+        .konsultasi-main-compact
+    ) {
+
+    padding-inline: 0;
+}
+
+
+body:has(#campuscareNavbar)
+    .konsultasi-main
+    :is(
+        .konsultasi-panel,
+        .konsultasi-panel-compact
+    ) {
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    max-width: 100%;
+
+    min-width: 0;
+}
+
+
+/* ============================================================
+   9. TRACKING
+   ============================================================ */
+
+body:has(#campuscareNavbar)
+    :is(
+        .tracking-page,
+        .tracking-page-aligned
+    ) {
+
+    padding-inline: 0;
+}
+
+
+body:has(#campuscareNavbar)
+    .tracking-page .tracking-content {
+
+    min-width: 0;
+}
+
+
+body:has(#campuscareNavbar)
+    .tracking-content > * {
+
+    min-width: 0;
+}
+
+
+/* ============================================================
+   10. RESPONSIVE TABLE WRAPPER
+   ============================================================ */
+
+body:has(#campuscareNavbar)
+    main :is(
+        .table-responsive,
+        .table-wrapper,
+        .table-wrap,
+        [class$="-table-wrapper"],
+        [class$="-table-wrap"]
+    ) {
+
+    box-sizing: border-box;
+
+    max-width: 100%;
+
+    min-width: 0;
+
+    overflow-x: auto;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+
+/* ============================================================
+   11. GLOBAL CONTAINER - TABLET
+   ============================================================ */
+
+@media (max-width: 1024px) {
+
+    body:has(#campuscareNavbar) {
+
+        --cc-user-gutter: 24px;
+    }
+}
+
+
+/* ============================================================
+   12. GLOBAL CONTAINER - MOBILE
+   ============================================================ */
+
+@media (max-width: 767px) {
+
+    body:has(#campuscareNavbar) {
+
+        --cc-user-gutter: 16px;
+    }
+}
+
+
+/* ============================================================
+   13. SHARED BANNER DESIGN
+
+   Referensi:
+   resources/css/konsultasi.css
+
+   Khusus halaman Pemeriksaan Awal dan
+   Hasil Pemeriksaan Awal.
+   ============================================================ */
+
+body:is(
+    .campuscare-dass21,
+    .campuscare-hasil-dass
+):has(#campuscareNavbar) {
+
+    --cc-assessment-banner-height: 120px;
+
+    --cc-assessment-banner-padding: 16px 24px;
+
+    --cc-assessment-banner-radius: 13px;
+
+    --cc-assessment-banner-background: linear-gradient(
+        110deg,
+        #0067C1 0%,
+        #00549E 55%,
+        #00315B 100%
+    );
+}
+
+
+/* ============================================================
+   14. SHARED BANNER APPEARANCE
+
+   Tidak mengubah ukuran font, isi teks,
+   warna teks, maupun font-weight existing.
+   ============================================================ */
+
+body.campuscare-dass21:has(#campuscareNavbar)
+    > section.hero-section.hero-section-compact[
+        aria-labelledby="dassHeroTitle"
+    ],
+
+body.campuscare-hasil-dass:has(#campuscareNavbar)
+    .hasil-page-container
+    > section.hasil-banner[
+        aria-labelledby="hasilBannerTitle"
+    ] {
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    height: auto;
+
+    min-height: var(--cc-assessment-banner-height);
+
+    max-height: none;
+
+    min-width: 0;
+
+    background: var(--cc-assessment-banner-background);
+
+    border: 1px solid rgba(0, 49, 91, 0.08);
+
+    border-top: none;
+
+    border-radius:
+        0
+        0
+        var(--cc-assessment-banner-radius)
+        var(--cc-assessment-banner-radius);
+
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   15. BANNER PEMERIKSAAN AWAL
+
+   Tepat di bawah navbar.
+   Lebar mengikuti global user container.
+   ============================================================ */
+
+body.campuscare-dass21:has(#campuscareNavbar)
+    > section.hero-section.hero-section-compact[
+        aria-labelledby="dassHeroTitle"
+    ] {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    width: 100%;
+
+    max-width: var(--cc-user-container-width);
+
+    margin: 0 auto;
+
+    padding: 0;
+}
+
+
+/* ============================================================
+   16. BANNER PEMERIKSAAN AWAL - INNER CONTAINER
+   ============================================================ */
+
+body.campuscare-dass21:has(#campuscareNavbar)
+    .hero-section[aria-labelledby="dassHeroTitle"]
+    > .hero-container {
+
+    position: relative;
+
+    z-index: 1;
+
+    box-sizing: border-box;
+
+    display: block;
+
+    width: 100%;
+
+    max-width: none;
+
+    min-width: 0;
+
+    margin: 0;
+
+    padding: var(--cc-assessment-banner-padding);
+}
+
+
+body.campuscare-dass21:has(#campuscareNavbar)
+    .hero-section[aria-labelledby="dassHeroTitle"]
+    .hero-content {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 100%;
+
+    min-width: 0;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+
+/* ============================================================
+   17. BANNER HASIL PEMERIKSAAN AWAL
+
+   Banner sudah berada di dalam hasil-page-container.
+   Tidak memberikan gutter horizontal tambahan.
+   ============================================================ */
+
+body.campuscare-hasil-dass:has(#campuscareNavbar)
+    .hasil-page-container
+    > section.hasil-banner[
+        aria-labelledby="hasilBannerTitle"
+    ] {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    width: 100%;
+
+    max-width: 100%;
+
+    margin: 0 auto 13px;
+
+    padding: var(--cc-assessment-banner-padding);
+}
+
+
+/* ============================================================
+   18. BANNER LABEL SPACING
+
+   Menyamakan jarak label dengan judul.
+   Ukuran font existing tetap dipertahankan.
+   ============================================================ */
+
+body.campuscare-dass21:has(#campuscareNavbar)
+    .hero-section[aria-labelledby="dassHeroTitle"]
+    .hero-label,
+
+body.campuscare-hasil-dass:has(#campuscareNavbar)
+    .hasil-banner[aria-labelledby="hasilBannerTitle"]
+    .hasil-eyebrow {
+
+    display: block;
+
+    width: fit-content;
+
+    max-width: 100%;
+
+    margin: 0 0 8px;
+
+    padding: 0;
+}
+
+
+/* ============================================================
+   19. BANNER TITLE SPACING
+   ============================================================ */
+
+body.campuscare-dass21:has(#campuscareNavbar)
+    .hero-section[aria-labelledby="dassHeroTitle"]
+    .hero-title,
+
+body.campuscare-hasil-dass:has(#campuscareNavbar)
+    .hasil-banner[aria-labelledby="hasilBannerTitle"]
+    h1 {
+
+    margin: 0 0 8px;
+}
+
+
+/* ============================================================
+   20. BANNER DESCRIPTION
+
+   Memberikan ruang yang cukup untuk teks desktop.
+   Teks tetap dapat membungkus pada layar kecil.
+   ============================================================ */
+
+body.campuscare-dass21:has(#campuscareNavbar)
+    .hero-section[aria-labelledby="dassHeroTitle"]
+    .hero-description,
+
+body.campuscare-hasil-dass:has(#campuscareNavbar)
+    .hasil-banner[aria-labelledby="hasilBannerTitle"]
+    p {
+
+    max-width: 100%;
+
+    margin: 0;
+
+    white-space: normal;
+
+    overflow-wrap: break-word;
+}
+
+
+/* ============================================================
+   21. BANNER DECORATION
+
+   Mempertahankan banner polos seperti Konsultasi.
+   ============================================================ */
+
+body.campuscare-dass21:has(#campuscareNavbar)
+    .hero-section[aria-labelledby="dassHeroTitle"]::before,
+
+body.campuscare-dass21:has(#campuscareNavbar)
+    .hero-section[aria-labelledby="dassHeroTitle"]::after,
+
+body.campuscare-hasil-dass:has(#campuscareNavbar)
+    .hasil-banner[aria-labelledby="hasilBannerTitle"]::before,
+
+body.campuscare-hasil-dass:has(#campuscareNavbar)
+    .hasil-banner[aria-labelledby="hasilBannerTitle"]::after {
+
+    content: none;
+
+    display: none;
+}
+
+
+/* ============================================================
+   22. RESPONSIVE BANNER - TABLET
+
+   Mengikuti breakpoint banner Konsultasi.
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+    body:is(
+        .campuscare-dass21,
+        .campuscare-hasil-dass
+    ):has(#campuscareNavbar) {
+
+        --cc-assessment-banner-height: 120px;
+
+        --cc-assessment-banner-padding: 16px 20px;
+
+        --cc-assessment-banner-radius: 13px;
+    }
+}
+
+
+/* ============================================================
+   23. RESPONSIVE BANNER - MOBILE
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    body:is(
+        .campuscare-dass21,
+        .campuscare-hasil-dass
+    ):has(#campuscareNavbar) {
+
+        --cc-assessment-banner-height: 125px;
+
+        --cc-assessment-banner-padding: 18px;
+
+        --cc-assessment-banner-radius: 12px;
+    }
+
+
+    body.campuscare-dass21:has(#campuscareNavbar)
+        .hero-section[aria-labelledby="dassHeroTitle"]
+        .hero-label,
+
+    body.campuscare-hasil-dass:has(#campuscareNavbar)
+        .hasil-banner[aria-labelledby="hasilBannerTitle"]
+        .hasil-eyebrow {
+
+        margin-bottom: 7px;
+    }
+}

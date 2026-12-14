@@ -1,0 +1,3462 @@
+/* =========================================================
+   CAMPUSCARE - MANAJEMEN AKUN
+   FINAL CSS ADMINISTRATOR
+   File: resources/css/manajemenAkun.css
+   ========================================================= */
+
+
+/* =========================================================
+   1. DESIGN SYSTEM
+   ========================================================= */
+
+body.role-admin:has(.ma-page) {
+    --ma-primary: #0067C1;
+    --ma-primary-dark: #003F7E;
+    --ma-primary-soft: #EAF4FF;
+
+
+    --ma-border: #CFE2F7;
+    --ma-input-border: #CFE2F7;
+
+    --ma-title: #08183F;
+    --ma-text: #193654;
+    --ma-muted: #647D99;
+    --ma-white: #FFFFFF;
+
+    --ma-hero-bg: linear-gradient(
+        90deg,
+        #0067C1 0%,
+        #00315B 100%
+    );
+
+    --ma-sidebar-bg: linear-gradient(
+        110deg,
+        #0067C1 25%,
+        #00315B 100%
+    );
+
+    --ma-hero-title: #FFFFFF;
+    --ma-hero-eyebrow: #FFFFFF;
+    --ma-hero-description: #FFFFFF;
+
+    --ma-badge-bg: #EAF4FF;
+    --ma-badge-text: #0067C1;
+    --ma-badge-border: #A9CFFF;
+
+    --ma-soft: #EAF4FF;
+    --ma-hover: #EAF4FF;
+    --ma-active: #D6EAFE;
+
+    --ma-table-header: linear-gradient(
+        180deg,
+        #C1EBFF 0%,
+        #9DDEFA 100%
+    );
+
+    --ma-row-even: #F7FAFE;
+    --ma-row-hover: #EDF6FF;
+    --ma-row-border: #E3EDF8;
+
+    --ma-focus-ring: rgba(0, 103, 193, .13);
+
+    --ma-shadow:
+        0 3px 14px rgba(0, 49, 91, .045);
+
+    background: #FFFFFF;
+
+    --ma-success-bg: #E8F7EF;
+    --ma-success-text: #237B51;
+    --ma-success-border: #C5E8D1;
+    --ma-danger: #B42318;
+    --ma-danger-dark: #912018;
+    --ma-danger-bg: #FFF5F4;
+    --ma-danger-border: #EBC5C1;
+    --ma-disabled-bg: #F1F5F9;
+    --ma-disabled-text: #94A3B8;
+    --ma-navbar-height: 70px;
+    --ma-sidebar-width: 16%;
+    --ma-main-padding: 0 27px 22px;
+    --ma-navbar-padding: 10px 28px;
+    --ma-logo-size: 36px;
+    --ma-brand-font: 22px;
+    --ma-avatar-size: 38px;
+    --ma-avatar-font: 16px;
+    --ma-sidebar-padding: 26px 15px 28px;
+    --ma-menu-height: 46px;
+    --ma-menu-gap: 7px;
+    --ma-menu-font: 14px;
+    --ma-menu-icon-size: 19px;
+    --ma-card-radius: 13px;
+    --ma-button-radius: 9px;
+}
+
+
+/* =========================================================
+   2. OUTLINE ICONS
+   ========================================================= */
+
+body.role-admin:has(.ma-page) {
+    --ma-icon-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 11 10-9 10 9M5 10v11h5v-7h4v7h5V10'/%3E%3C/svg%3E");
+
+    --ma-icon-users: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M2 21v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3zM17 3a4 4 0 0 1 0 8M19 14a5 5 0 0 1 3 4v3h-3'/%3E%3C/svg%3E");
+
+    --ma-icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6'/%3E%3C/svg%3E");
+
+    --ma-icon-lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10' width='16' height='12' rx='3'/%3E%3Cpath d='M8 10V6a4 4 0 0 1 8 0v4M12 15v3'/%3E%3C/svg%3E");
+
+    --ma-icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230067C1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+
+/* =========================================================
+   3. RESET HALAMAN
+   ========================================================= */
+
+body.role-admin .ma-page {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    margin: 0;
+    padding: 0 0 16px;
+
+    color: var(--ma-text);
+    font-family: inherit;
+}
+
+.ma-page,
+.ma-page *,
+.ma-page *::before,
+.ma-page *::after {
+    box-sizing: border-box;
+}
+
+.ma-page button,
+.ma-page input,
+.ma-page select {
+    font-family: inherit;
+}
+
+.ma-page button {
+    cursor: pointer;
+}
+
+.ma-page button:disabled {
+    cursor: not-allowed;
+    opacity: .6;
+}
+
+.ma-page [hidden] {
+    display: none !important;
+}
+
+
+/* =========================================================
+   4. LAYOUT DASHBOARD
+   ========================================================= */
+
+body.role-admin:has(.ma-page) .dashboard-container {
+    width: 100%;
+    min-width: 0;
+    background: #FFFFFF;
+}
+
+body.role-admin .dashboard-main:has(.ma-page) {
+    min-width: 0;
+    margin-top: 0;
+    padding: var(--ma-main-padding);
+    background: #FFFFFF;
+}
+
+@media (min-width: 1025px) {
+
+    body.role-admin:has(.ma-page) .dashboard-container {
+        display: flex;
+        align-items: stretch;
+        min-height: calc(
+            100dvh - var(--ma-navbar-height)
+        );
+    }
+
+    body.role-admin:has(.ma-page) .dashboard-sidebar {
+        width: var(--ma-sidebar-width);
+        flex: 0 0 var(--ma-sidebar-width);
+        min-width: 0;
+
+        min-height: calc(
+            100dvh - var(--ma-navbar-height)
+        );
+    }
+
+    body.role-admin .dashboard-main:has(.ma-page) {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+
+        max-width: calc(
+            100% - var(--ma-sidebar-width)
+        );
+    }
+}
+
+
+/* =========================================================
+   5. NAVBAR ADMINISTRATOR
+   ========================================================= */
+
+body.role-admin:has(.ma-page) .dashboard-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    width: 100%;
+    height: var(--ma-navbar-height);
+    min-height: var(--ma-navbar-height);
+
+    padding: var(--ma-navbar-padding);
+
+    background: #FFFFFF;
+    border-bottom: 1px solid #DCEAF9;
+    box-shadow: none;
+
+    box-sizing: border-box;
+}
+
+body.role-admin:has(.ma-page)
+:is(.navbar-brand-area, .dashboard-brand) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+body.role-admin:has(.ma-page) .dashboard-brand {
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body.role-admin:has(.ma-page) .dashboard-logo {
+    width: var(--ma-logo-size);
+    height: var(--ma-logo-size);
+
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+body.role-admin:has(.ma-page) .dashboard-brand > span {
+    background: linear-gradient(
+        90deg,
+        #0067C1,
+        #00315B
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    color: #00315B;
+
+    font-size: var(--ma-brand-font);
+    font-weight: 800;
+    letter-spacing: -.6px;
+    line-height: 1.2;
+}
+
+body.role-admin:has(.ma-page)
+.dashboard-brand .brand-dot {
+    display: none;
+}
+
+
+/* =========================================================
+   6. PROFIL ADMINISTRATOR
+   ========================================================= */
+
+body.role-admin:has(.ma-page) .navbar-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 20px;
+    min-width: 0;
+}
+
+body.role-admin:has(.ma-page) .navbar-role {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+    min-width: 0;
+}
+
+body.role-admin:has(.ma-page) .role-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--ma-avatar-size);
+    height: var(--ma-avatar-size);
+
+    flex-shrink: 0;
+
+    background: #0067C1;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: var(--ma-avatar-font);
+    font-weight: 700;
+}
+
+body.role-admin:has(.ma-page) .navbar-role strong {
+    display: block;
+    margin: 0;
+
+    color: #08183F;
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+body.role-admin:has(.ma-page) .navbar-role small {
+    display: block;
+
+    margin-top: 2px;
+
+    color: #647D99;
+
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+body.role-admin:has(.ma-page) .navbar-right form {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   7. TOMBOL KELUAR
+   ========================================================= */
+
+body.role-admin:has(.ma-page) .logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-width: 88px;
+    min-height: 40px;
+
+    padding: 8px 15px;
+
+    background: #0067C1;
+    color: #FFFFFF;
+
+    border: 1px solid #0067C1;
+    border-radius: 11px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+    box-shadow: none;
+
+    transition:
+        background-color .2s ease,
+        border-color .2s ease;
+}
+
+body.role-admin:has(.ma-page)
+.logout-button:not(:has(svg))::after {
+    content: "";
+
+    display: block;
+
+    width: 15px;
+    height: 15px;
+
+    position: static;
+    flex-shrink: 0;
+
+    background-color: currentColor;
+
+    -webkit-mask:
+        var(--ma-icon-arrow) center / contain no-repeat;
+
+    mask:
+        var(--ma-icon-arrow) center / contain no-repeat;
+
+    pointer-events: none;
+}
+
+body.role-admin:has(.ma-page) .logout-button svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+body.role-admin:has(.ma-page) .logout-button:hover {
+    background: #003F7E;
+    border-color: #003F7E;
+    color: #FFFFFF;
+}
+
+
+/* =========================================================
+   8. SIDEBAR ADMINISTRATOR
+   ========================================================= */
+
+body.role-admin:has(.ma-page) .dashboard-sidebar {
+    display: flex;
+    flex-direction: column;
+
+    padding: var(--ma-sidebar-padding);
+
+    background: var(--ma-sidebar-bg);
+
+    border: none;
+    border-radius: 0 18px 0 0;
+
+    color: #FFFFFF;
+
+    box-sizing: border-box;
+}
+
+body.role-admin:has(.ma-page) .sidebar-label {
+    margin: 0 0 18px;
+    padding: 0 14px;
+
+    color: #FFFFFF;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.5;
+
+    text-transform: uppercase;
+}
+
+body.role-admin:has(.ma-page) .sidebar-menu {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--ma-menu-gap);
+
+    width: 100%;
+    min-width: 0;
+}
+
+body.role-admin:has(.ma-page) .sidebar-link {
+    --ma-menu-icon: var(--ma-icon-users);
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: var(--ma-menu-height);
+
+    padding: 10px 14px;
+
+    background: transparent;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: var(--ma-menu-font);
+    font-weight: 600;
+    line-height: 1.5;
+
+    text-decoration: none;
+
+    transition:
+        background-color .2s ease,
+        color .2s ease;
+}
+
+body.role-admin:has(.ma-page) .sidebar-link > span {
+    color: inherit;
+}
+
+body.role-admin:has(.ma-page)
+.sidebar-link > span:last-child {
+    min-width: 0;
+    white-space: normal;
+}
+
+
+/* =========================================================
+   9. ACTIVE DAN HOVER SIDEBAR
+   ========================================================= */
+
+body.role-admin:has(.ma-page)
+.sidebar-link:not(.active):is(
+    :hover,
+    :active,
+    :focus-visible
+) {
+    background: #EAF4FF;
+    color: #0067C1;
+}
+
+body.role-admin:has(.ma-page)
+.sidebar-link:is(
+    .active,
+    [aria-current="page"],
+    [href*="/manajemen-akun"]
+) {
+    background: #D6EAFE;
+    color: #0067C1;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 2px 8px rgba(0, 49, 91, .08);
+}
+
+body.role-admin:has(.ma-page)
+.sidebar-link:is(
+    .active,
+    [aria-current="page"],
+    [href*="/manajemen-akun"]
+):is(:hover, :active, :focus-visible) {
+    background: #D6EAFE;
+    color: #0067C1;
+}
+
+body.role-admin:has(.ma-page)
+.sidebar-link.active::before {
+    display: none;
+    content: none;
+}
+
+
+/* =========================================================
+   10. IKON SIDEBAR ADMINISTRATOR
+   ========================================================= */
+
+body.role-admin:has(.ma-page)
+.sidebar-link[href$="/dashboard"] {
+    --ma-menu-icon: var(--ma-icon-home);
+}
+
+body.role-admin:has(.ma-page)
+.sidebar-link[href*="/manajemen-akun"] {
+    --ma-menu-icon: var(--ma-icon-users);
+}
+
+body.role-admin:has(.ma-page)
+.sidebar-link .sidebar-icon {
+    display: none;
+}
+
+body.role-admin:has(.ma-page)
+.sidebar-link::after {
+    content: "";
+
+    display: block;
+    position: static;
+
+    order: -1;
+
+    width: var(--ma-menu-icon-size);
+    height: var(--ma-menu-icon-size);
+
+    flex-shrink: 0;
+
+    background-color: currentColor;
+
+    -webkit-mask:
+        var(--ma-menu-icon) center / contain no-repeat;
+
+    mask:
+        var(--ma-menu-icon) center / contain no-repeat;
+
+    pointer-events: none;
+    transform: none;
+}
+
+
+/* =========================================================
+   11. FOOTER SIDEBAR
+   ========================================================= */
+
+body.role-admin:has(.ma-page) .sidebar-bottom {
+    margin-top: auto;
+    padding: 24px 13px 0;
+
+    color: #FFFFFF;
+}
+
+body.role-admin:has(.ma-page) .sidebar-bottom p {
+    max-width: 100%;
+    margin: 0 0 15px;
+
+    color: #FFFFFF;
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.75;
+}
+
+body.role-admin:has(.ma-page) .sidebar-small-line {
+    width: 35px;
+    height: 3px;
+
+    background: #FFFFFF;
+    border-radius: 999px;
+}
+
+body.role-admin:has(.ma-page) .sidebar-heart,
+body.role-admin:has(.ma-page) .dashboard-sidebar::before,
+body.role-admin:has(.ma-page) .dashboard-sidebar::after {
+    display: none;
+    content: none;
+}
+
+
+/* =========================================================
+   12. BANNER MANAJEMEN AKUN
+   ========================================================= */
+
+body.role-admin .ma-page .ma-hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 128px;
+
+    margin: 0 0 12px;
+    padding: 22px 26px;
+
+    overflow: hidden;
+
+    background: var(--ma-hero-bg);
+
+    border: none;
+    border-radius: 17px;
+
+    box-shadow: none;
+
+    color: var(--ma-hero-title);
+}
+
+body.role-admin .ma-page .ma-hero {
+    background: linear-gradient(
+        90deg,
+        #0067C1 0%,
+        #00315B 100%
+    ) !important;
+
+    color: #FFFFFF !important;
+}
+
+.ma-page .ma-hero::before,
+.ma-page .ma-hero::after {
+    display: none;
+    content: none;
+}
+
+.ma-page .ma-hero-content {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0;
+    padding: 0;
+}
+
+.ma-page .ma-hero .hero-eyebrow {
+    display: block;
+    width: fit-content;
+
+    margin: 0 0 8px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+
+    color: var(--ma-hero-eyebrow);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    line-height: 1.5;
+}
+
+.ma-page .ma-hero h1 {
+    margin: 0 0 7px;
+    padding: 0;
+
+    color: var(--ma-hero-title);
+
+    font-size: clamp(23px, 2.2vw, 30px);
+    font-weight: 800;
+    letter-spacing: -.6px;
+    line-height: 1.25;
+}
+
+.ma-page .ma-hero p {
+    max-width: 100%;
+    margin: 0;
+
+    color: var(--ma-hero-description);
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+body.role-admin .ma-page .ma-hero
+:is(.hero-eyebrow, h1, p) {
+    color: #FFFFFF !important;
+}
+
+
+/* =========================================================
+   13. INFORMASI PENGELOLAAN PENGGUNA
+   ========================================================= */
+
+.ma-page .ma-role-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    width: 100%;
+    min-height: 58px;
+
+    margin: 0 0 12px;
+    padding: 11px 17px;
+
+    background: var(--ma-soft);
+
+    border: 1px solid var(--ma-border);
+    border-radius: 12px;
+
+    box-shadow: var(--ma-shadow);
+}
+
+body.role-admin .ma-page .ma-role-banner {
+    background: #EAF4FF;
+    border-color: #CFE2F7;
+}
+
+body.role-admin .ma-page .ma-role-banner::before {
+    content: "";
+
+    display: block;
+    position: static;
+
+    width: 34px;
+    height: 34px;
+
+    flex: 0 0 34px;
+
+    background-color: #0067C1;
+
+    -webkit-mask:
+        var(--ma-icon-users) center / 21px no-repeat;
+
+    mask:
+        var(--ma-icon-users) center / 21px no-repeat;
+
+    pointer-events: none;
+}
+
+body.role-admin .ma-page .role-banner-text {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.ma-page .ma-role-banner .role-banner-text strong {
+    display: block;
+
+    margin: 0 0 3px;
+
+    color: var(--ma-title);
+
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.ma-page .ma-role-banner .role-banner-text p {
+    margin: 0;
+
+    color: var(--ma-muted);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+body.role-admin .ma-page
+.ma-role-banner .role-banner-text p {
+    color: #193654;
+}
+
+
+/* =========================================================
+   14. BADGE ADMINISTRATOR
+   ========================================================= */
+
+body.role-admin
+.ma-page .ma-role-banner .role-banner-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    gap: 7px;
+
+    padding: 7px 12px;
+
+    background: var(--ma-badge-bg);
+
+    border: 1px solid var(--ma-badge-border);
+    border-radius: 9px;
+
+    color: var(--ma-badge-text);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    white-space: nowrap;
+
+    cursor: default;
+    pointer-events: none;
+
+    text-decoration: none;
+    box-shadow: none;
+    transition: none;
+}
+
+body.role-admin .ma-page .role-banner-badge::before {
+    content: "";
+
+    display: block;
+
+    width: 13px;
+    height: 13px;
+
+    flex-shrink: 0;
+
+    background-color: currentColor;
+
+    -webkit-mask:
+        var(--ma-icon-lock) center / contain no-repeat;
+
+    mask:
+        var(--ma-icon-lock) center / contain no-repeat;
+}
+
+
+/* =========================================================
+   15. CARD STATISTIK
+   ========================================================= */
+
+.ma-page .ma-stats-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 12px;
+
+    width: 100%;
+
+    margin: 0 0 13px;
+}
+
+.ma-page .ma-stat-card {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+    min-height: 88px;
+
+    margin: 0;
+    padding: 13px 17px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--ma-border);
+    border-radius: 13px;
+
+    box-shadow: var(--ma-shadow);
+}
+
+.ma-page .ma-stat-card .stat-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 3px;
+}
+
+.ma-page .ma-stat-label {
+    color: var(--ma-title);
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.ma-page .ma-stat-value {
+    color: var(--ma-title);
+
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -.6px;
+    line-height: 1.2;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.ma-page .ma-stat-description {
+    color: var(--ma-muted);
+
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   16. PANEL DAFTAR PENGGUNA
+   ========================================================= */
+
+.ma-page .ma-main-section {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.ma-page .ma-user-panel {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 19px 20px 16px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--ma-border);
+    border-radius: 17px;
+
+    box-shadow: var(--ma-shadow);
+}
+
+.ma-page .ma-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    margin: 0 0 17px;
+    padding: 0;
+}
+
+.ma-page .ma-panel-title {
+    min-width: 0;
+}
+
+.ma-page .ma-panel-title h2 {
+    margin: 0 0 4px;
+
+    color: var(--ma-title);
+
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.35px;
+    line-height: 1.4;
+}
+
+.ma-page .ma-panel-title p {
+    margin: 0;
+
+    color: var(--ma-muted);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   17. TOMBOL UTAMA
+   ========================================================= */
+
+body.role-admin
+.ma-page .ma-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: 36px;
+
+    padding: 9px 13px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.35;
+
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+        background-color .2s ease,
+        border-color .2s ease,
+        color .2s ease,
+        box-shadow .2s ease;
+}
+
+body.role-admin
+.ma-page :is(.ma-btn-primary, .ma-btn-filter) {
+    background: var(--ma-primary);
+    border-color: var(--ma-primary);
+    color: #FFFFFF;
+}
+
+body.role-admin
+.ma-page :is(.ma-btn-primary, .ma-btn-filter):hover {
+    background: var(--ma-primary-dark);
+    border-color: var(--ma-primary-dark);
+    color: #FFFFFF;
+}
+
+.ma-page .ma-btn-plus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 17px;
+    font-weight: 600;
+    line-height: .8;
+}
+
+body.role-admin
+.ma-page :is(.ma-btn-secondary, .ma-btn-reset) {
+    background: #FFFFFF;
+    border-color: var(--ma-input-border);
+    color: var(--ma-primary);
+}
+
+body.role-admin
+.ma-page :is(.ma-btn-secondary, .ma-btn-reset):hover {
+    background: var(--ma-hover);
+    border-color: var(--ma-primary);
+    color: var(--ma-primary);
+}
+
+body.role-admin
+.ma-page .ma-btn-danger {
+    background: var(--ma-danger);
+    border-color: var(--ma-danger);
+    color: #FFFFFF;
+}
+
+body.role-admin
+.ma-page .ma-btn-danger:hover {
+    background: var(--ma-danger-dark);
+    border-color: var(--ma-danger-dark);
+    color: #FFFFFF;
+}
+
+.ma-page .ma-btn-loading {
+    opacity: .7;
+}
+
+
+/* =========================================================
+   18. FORM FILTER
+   ========================================================= */
+
+body.role-admin
+.ma-page .ma-filter-form {
+    display: grid;
+
+    grid-template-columns:
+        minmax(190px, 1.65fr)
+        minmax(130px, .85fr)
+        minmax(125px, .8fr)
+        auto;
+
+    align-items: end;
+
+    gap: 11px;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 0 15px;
+    padding: 13px 14px;
+
+    background: var(--ma-soft);
+
+    border: 1px solid var(--ma-border);
+    border-radius: 12px;
+}
+
+.ma-page .ma-search-group,
+.ma-page .ma-filter-group {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 6px;
+}
+
+.ma-page .ma-field-label {
+    color: var(--ma-title);
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.ma-page .ma-search-wrapper {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.ma-page .ma-search-icon {
+    position: absolute;
+
+    top: 50%;
+    left: 11px;
+
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 17px;
+    height: 17px;
+
+    transform: translateY(-50%);
+
+    color: var(--ma-primary);
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   19. INPUT DAN SELECT
+   ========================================================= */
+
+.ma-page .ma-input,
+.ma-page .ma-select {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    height: 37px;
+
+    margin: 0;
+    padding: 0 11px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--ma-input-border);
+    border-radius: 9px;
+
+    color: var(--ma-title);
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: normal;
+
+    outline: none;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.ma-page .ma-input.ma-search-input {
+    padding-left: 36px;
+}
+
+.ma-page .ma-input::placeholder {
+    color: var(--ma-muted);
+    opacity: 1;
+}
+
+.ma-page .ma-input:hover,
+.ma-page .ma-select:hover {
+    border-color: var(--ma-primary);
+}
+
+.ma-page .ma-input:focus,
+.ma-page .ma-select:focus {
+    border-color: var(--ma-primary);
+
+    box-shadow:
+        0 0 0 3px var(--ma-focus-ring);
+}
+
+.ma-page .ma-input[readonly] {
+    background: var(--ma-disabled-bg);
+    color: var(--ma-muted);
+}
+
+.ma-page .ma-select {
+    padding-right: 25px;
+    cursor: pointer;
+}
+
+body.role-admin .ma-page .ma-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    padding-right: 30px;
+
+    background-image: var(--ma-icon-chevron);
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 13px;
+}
+
+.ma-page .ma-filter-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+}
+
+.ma-page .ma-filter-actions .ma-btn {
+    min-height: 37px;
+}
+
+
+/* =========================================================
+   20. INFORMASI HASIL PENCARIAN
+   ========================================================= */
+
+.ma-page .ma-table-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    min-height: 28px;
+
+    margin: 0 0 9px;
+}
+
+.ma-page .ma-table-summary {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+    color: var(--ma-muted);
+
+    font-size: 13px;
+}
+
+.ma-page .ma-table-summary strong {
+    color: var(--ma-primary);
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.ma-page .ma-filter-active {
+    display: inline-flex;
+
+    margin-left: 5px;
+    padding: 4px 7px;
+
+    background: var(--ma-primary-soft);
+
+    border-radius: 6px;
+
+    color: var(--ma-primary);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ma-page .ma-table-page-info {
+    color: var(--ma-muted);
+
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: right;
+}
+
+
+/* =========================================================
+   21. KONTAINER TABEL
+   ========================================================= */
+
+.ma-page .ma-table-responsive {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    overflow-y: auto;
+
+    border: 1px solid var(--ma-border);
+    border-radius: 11px;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        var(--ma-input-border) transparent;
+}
+
+.ma-page .ma-table-responsive::-webkit-scrollbar {
+    height: 6px;
+}
+
+.ma-page .ma-table-responsive::-webkit-scrollbar-thumb {
+    background: var(--ma-input-border);
+    border-radius: 99px;
+}
+
+
+/* =========================================================
+   22. TABEL DAFTAR PENGGUNA
+   ========================================================= */
+
+.ma-page .ma-user-table {
+    width: 100%;
+    min-width: 960px;
+
+    margin: 0;
+
+    border: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+
+    table-layout: auto;
+}
+
+.ma-page .ma-user-table thead {
+    background: var(--ma-table-header);
+}
+
+.ma-page .ma-user-table thead th {
+    padding: 12px 13px;
+
+    background: transparent;
+
+    border: 0;
+    border-bottom: 1px solid var(--ma-border);
+
+    color: var(--ma-title);
+
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    text-align: left;
+    white-space: nowrap;
+}
+
+.ma-page .ma-user-table tbody tr {
+    background: #FFFFFF;
+
+    transition:
+        background-color .16s ease;
+}
+
+.ma-page .ma-user-table tbody tr:nth-child(even) {
+    background: var(--ma-row-even);
+}
+
+.ma-page .ma-user-table tbody tr:hover {
+    background: var(--ma-row-hover);
+}
+
+.ma-page .ma-user-table tbody td {
+    padding: 9px 13px;
+
+    background: transparent;
+
+    border: 0;
+    border-bottom: 1px solid var(--ma-row-border);
+
+    color: var(--ma-text);
+
+    font-size: 13px;
+    line-height: 1.45;
+
+    text-align: left;
+    vertical-align: middle;
+}
+
+.ma-page .ma-user-table th,
+.ma-page .ma-user-table td {
+    vertical-align: middle;
+}
+
+.ma-page .ma-user-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ma-page .ma-user-table thead th:last-child,
+.ma-page .ma-user-table tbody td:last-child {
+    min-width: 238px;
+    text-align: center;
+}
+
+
+/* =========================================================
+   23. IDENTITAS PENGGUNA
+   ========================================================= */
+
+.ma-page .ma-user-identity {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    min-width: 175px;
+}
+
+.ma-page .ma-user-avatar {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 31px;
+    height: 31px;
+
+    background: var(--ma-active);
+
+    border: 1px solid var(--ma-border);
+    border-radius: 9px;
+
+    color: var(--ma-primary);
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.ma-page .ma-user-info {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 2px;
+}
+
+.ma-page .ma-user-info strong {
+    color: var(--ma-title);
+
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.ma-page .ma-user-info small {
+    color: var(--ma-muted);
+
+    font-size: 12px;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.ma-page .ma-self-label {
+    width: fit-content;
+
+    color: var(--ma-primary);
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.ma-page .ma-identity-number,
+.ma-page .ma-date-text {
+    color: var(--ma-text);
+
+    font-size: 13px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   24. BADGE ROLE
+   ========================================================= */
+
+.ma-page .ma-role-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    max-width: 160px;
+
+    padding: 6px 9px;
+
+    background: var(--ma-primary-soft);
+
+    border-radius: 7px;
+
+    color: var(--ma-primary);
+
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    text-align: center;
+    white-space: normal;
+}
+
+body.role-admin .ma-page .ma-role-pengguna {
+    background: #EAF4FF;
+    color: #0067C1;
+}
+
+body.role-admin .ma-page .ma-role-admin {
+    background: #D6EAFE;
+    color: #00549E;
+}
+
+body.role-admin .ma-page .ma-role-divisi-penanganan {
+    background: #E0EEFC;
+    color: #0067C1;
+}
+
+.ma-page .ma-role-unknown {
+    background: #EEF2F7;
+    color: #647D99;
+}
+
+
+/* =========================================================
+   25. STATUS AKUN
+   ========================================================= */
+
+.ma-page .ma-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    min-width: 72px;
+
+    padding: 6px 9px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    white-space: nowrap;
+}
+
+.ma-page .ma-status-active {
+    background: #E8F7EF;
+    color: #237B51;
+}
+
+.ma-page .ma-status-inactive {
+    background: #FFF0F0;
+    color: #B14C55;
+}
+
+.ma-page .ma-status-dot {
+    flex-shrink: 0;
+
+    width: 6px;
+    height: 6px;
+
+    background: currentColor;
+
+    border-radius: 50%;
+}
+
+
+/* =========================================================
+   26. TOMBOL AKSI TABEL
+   ========================================================= */
+
+.ma-page .ma-action-cell {
+    position: relative;
+
+    width: auto;
+    min-width: 238px;
+}
+
+.ma-page .ma-direct-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+
+    gap: 7px;
+
+    width: max-content;
+    max-width: none;
+}
+
+.ma-page .ma-direct-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    gap: 6px;
+
+    min-height: 36px;
+
+    padding: 7px 10px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--ma-input-border);
+    border-radius: 8px;
+
+    color: var(--ma-primary);
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.35;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color .2s ease,
+        border-color .2s ease,
+        color .2s ease,
+        box-shadow .2s ease;
+}
+
+.ma-page .ma-direct-btn svg {
+    display: block;
+    flex-shrink: 0;
+
+    width: 14px;
+    height: 14px;
+}
+
+.ma-page .ma-direct-btn:hover {
+    background: var(--ma-hover);
+    border-color: var(--ma-primary);
+    color: var(--ma-primary);
+
+    text-decoration: none;
+}
+
+
+/* Edit Akun */
+
+.ma-page .ma-direct-edit {
+    background: #FFFFFF;
+
+    border-color: var(--ma-badge-border);
+
+    color: var(--ma-primary);
+}
+
+.ma-page .ma-direct-edit:hover {
+    background: var(--ma-primary-soft);
+
+    border-color: var(--ma-primary);
+
+    color: var(--ma-primary-dark);
+}
+
+
+/* Nonaktifkan Akun */
+
+.ma-page .ma-direct-deactivate {
+    background: #FFFFFF;
+
+    border-color: var(--ma-danger-border);
+
+    color: var(--ma-danger);
+}
+
+.ma-page .ma-direct-deactivate:hover {
+    background: var(--ma-danger-bg);
+
+    border-color: var(--ma-danger);
+
+    color: var(--ma-danger-dark);
+}
+
+
+/* Aktifkan Akun */
+
+.ma-page .ma-direct-activate {
+    background: #ECF9F0;
+
+    border-color: #C5E8D1;
+
+    color: #217649;
+}
+
+.ma-page .ma-direct-activate:hover {
+    background: #D9F2E2;
+
+    border-color: #9ED2B0;
+
+    color: #185F39;
+}
+
+
+/* Akun sendiri dan akses terbatas */
+
+.ma-page .ma-direct-self {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 33px;
+
+    padding: 7px 11px;
+
+    background: #F1F5F9;
+
+    border: 1px solid var(--ma-border);
+    border-radius: 8px;
+
+    color: var(--ma-muted);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   27. MENU AKSI KOMPATIBILITAS
+   ========================================================= */
+
+.ma-page .ma-action-container {
+    position: static;
+
+    display: flex;
+    justify-content: center;
+}
+
+.ma-page .ma-action-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    padding: 0;
+
+    background: var(--ma-primary-soft);
+
+    border: 1px solid var(--ma-border);
+    border-radius: 8px;
+
+    color: var(--ma-primary);
+}
+
+.ma-page .ma-action-trigger:hover,
+.ma-page .ma-action-trigger[aria-expanded="true"] {
+    background: var(--ma-active);
+
+    border-color: var(--ma-primary);
+
+    color: var(--ma-primary);
+}
+
+.ma-page .ma-action-menu {
+    position: absolute;
+
+    top: calc(100% - 6px);
+    right: 12px;
+
+    z-index: 80;
+
+    width: 166px;
+
+    padding: 5px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--ma-border);
+    border-radius: 10px;
+
+    box-shadow:
+        0 9px 25px rgba(0, 49, 91, .13);
+}
+
+.ma-page .ma-action-menu[hidden] {
+    display: none !important;
+}
+
+.ma-page .ma-action-option {
+    display: block;
+
+    width: 100%;
+    min-height: 32px;
+
+    padding: 8px 10px;
+
+    background: transparent;
+
+    border: 0;
+    border-radius: 6px;
+
+    color: var(--ma-text);
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    text-align: left;
+}
+
+.ma-page .ma-action-option:hover {
+    background: var(--ma-hover);
+    color: var(--ma-primary);
+}
+
+.ma-page .ma-action-divider {
+    height: 1px;
+
+    margin: 4px 3px;
+
+    background: var(--ma-border);
+}
+
+.ma-page .ma-action-danger {
+    color: var(--ma-danger);
+}
+
+.ma-page .ma-action-danger:hover {
+    background: var(--ma-danger-bg);
+    color: var(--ma-danger-dark);
+}
+
+.ma-page .ma-action-success {
+    color: #24754E;
+}
+
+.ma-page .ma-action-success:hover {
+    background: #EDF8F1;
+    color: #16643D;
+}
+
+
+/* =========================================================
+   28. EMPTY STATE
+   ========================================================= */
+
+.ma-page .ma-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 27px 16px;
+
+    text-align: center;
+}
+
+.ma-page .ma-empty-icon {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    background: var(--ma-primary-soft);
+
+    border-radius: 13px;
+
+    color: var(--ma-primary);
+}
+
+.ma-page .ma-empty-state strong {
+    color: var(--ma-title);
+
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.ma-page .ma-empty-state p {
+    max-width: 320px;
+
+    margin: 0;
+
+    color: var(--ma-muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   29. PAGINATION LARAVEL
+   ========================================================= */
+
+.ma-page .ma-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+
+    margin-top: 12px;
+    padding-top: 11px;
+
+    border-top: 1px solid var(--ma-border);
+}
+
+.ma-page .ma-pagination-info {
+    color: var(--ma-muted);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ma-page .ma-pagination-info strong {
+    color: var(--ma-title);
+
+    font-weight: 800;
+}
+
+.ma-page .ma-pagination-links {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.ma-page .ma-pagination-links nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 7px;
+}
+
+.ma-page .ma-pagination-links nav > div {
+    max-width: 100%;
+}
+
+.ma-page .ma-pagination-links a,
+.ma-page .ma-pagination-links span {
+    font-size: 13px;
+}
+
+.ma-page .ma-pagination-links a {
+    color: var(--ma-primary);
+
+    background: #FFFFFF;
+
+    border-color: var(--ma-border);
+
+    text-decoration: none;
+}
+
+.ma-page .ma-pagination-links a:hover {
+    color: var(--ma-primary-dark);
+
+    background: var(--ma-hover);
+
+    border-color: var(--ma-primary);
+}
+
+.ma-page .ma-pagination-links svg {
+    width: 15px;
+    height: 15px;
+}
+
+.ma-page .ma-pagination-links [aria-current="page"] > span {
+    background: var(--ma-primary);
+
+    border-color: var(--ma-primary);
+
+    color: #FFFFFF;
+}
+
+.ma-page .ma-pagination-links [aria-disabled="true"] {
+    color: var(--ma-disabled-text);
+
+    cursor: not-allowed;
+}
+
+.ma-page .ma-pagination-links
+[aria-disabled="true"] > span {
+    background: var(--ma-disabled-bg);
+
+    border-color: var(--ma-border);
+
+    color: var(--ma-disabled-text);
+}
+
+
+/* =========================================================
+   30. PAGINATION MODEL DATA PENGADUAN
+
+   Digunakan apabila Blade memakai pagination custom
+   Sebelumnya - Halaman X dari Y - Selanjutnya.
+   ========================================================= */
+
+.ma-page .ma-pagination.ma-pagination-custom {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+}
+
+.ma-page .ma-pagination-link,
+.ma-page .ma-pagination-disabled {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    min-height: 32px;
+
+    padding: 7px 11px;
+
+    border: 1px solid var(--ma-border);
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.ma-page .ma-pagination-link {
+    background: #FFFFFF;
+
+    color: var(--ma-primary);
+
+    transition:
+        background-color .2s ease,
+        border-color .2s ease,
+        color .2s ease;
+}
+
+.ma-page .ma-pagination-link:hover {
+    background: var(--ma-hover);
+
+    border-color: var(--ma-primary);
+
+    color: var(--ma-primary);
+}
+
+.ma-page .ma-pagination-disabled {
+    background: var(--ma-disabled-bg);
+
+    color: var(--ma-disabled-text);
+
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.ma-page .ma-pagination-information {
+    color: var(--ma-muted);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-align: center;
+    white-space: nowrap;
+}
+
+.ma-page .ma-pagination-custom > :first-child {
+    justify-self: start;
+}
+
+.ma-page .ma-pagination-custom > :last-child {
+    justify-self: end;
+}
+
+.ma-page .ma-pagination-single {
+    justify-content: center;
+}
+
+
+/* =========================================================
+   31. NOTIFIKASI SISTEM
+   ========================================================= */
+
+.ma-page .ma-alert {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 11px;
+
+    margin: 0 0 12px;
+    padding: 11px 13px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+}
+
+.ma-page .ma-alert-success {
+    background: #EFFAF3;
+
+    border-color: #D4EDDD;
+
+    color: #286B47;
+}
+
+.ma-page .ma-alert-error {
+    background: #FFF2F3;
+
+    border-color: #F4D4D9;
+
+    color: #9C3246;
+}
+
+.ma-page .ma-alert-symbol {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 21px;
+    height: 21px;
+
+    background: rgba(255, 255, 255, .75);
+
+    border-radius: 50%;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.ma-page .ma-alert-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.ma-page .ma-alert-content strong {
+    display: block;
+
+    margin-bottom: 3px;
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.ma-page .ma-alert-content p,
+.ma-page .ma-alert-content li {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ma-page .ma-alert-content ul {
+    margin: 4px 0 0;
+    padding-left: 16px;
+}
+
+.ma-page .ma-alert-close {
+    display: grid;
+    place-items: center;
+
+    width: 23px;
+    height: 23px;
+
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+
+    color: inherit;
+
+    font-size: 19px;
+}
+
+.ma-page .ma-alert[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================================
+   32. MODAL KONFIRMASI STATUS
+   ========================================================= */
+
+.ma-confirm-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(8, 24, 63, .48);
+
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+
+    overflow-y: auto;
+}
+
+.ma-confirm-overlay[hidden] {
+    display: none !important;
+}
+
+.ma-confirm-dialog {
+    width: 100%;
+    max-width: 425px;
+
+    margin: auto;
+    padding: 26px 25px 21px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--ma-border, #CFE2F7);
+    border-radius: 17px;
+
+    box-shadow:
+        0 24px 65px rgba(0, 49, 91, .20);
+
+    text-align: center;
+
+    outline: none;
+}
+
+.ma-confirm-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 56px;
+    height: 56px;
+
+    margin: 0 auto 15px;
+
+    background: #FFF5F4;
+
+    border: 1px solid #EBC5C1;
+    border-radius: 15px;
+
+    color: #B42318;
+}
+
+.ma-confirm-icon.is-activate {
+    background: #E9F8EF;
+
+    border-color: #D0EAD8;
+
+    color: #237B4C;
+}
+
+.ma-confirm-dialog h2 {
+    margin: 0 0 10px;
+
+    color: var(--ma-title, #08183F);
+
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.ma-confirm-description {
+    max-width: 355px;
+
+    margin: 0 auto 17px;
+
+    color: var(--ma-text, #193654);
+
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.ma-confirm-user {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 5px;
+
+    width: 100%;
+
+    padding: 13px 15px;
+
+    background: var(--ma-primary-soft, #EAF4FF);
+
+    border: 1px solid var(--ma-border, #CFE2F7);
+    border-radius: 10px;
+}
+
+.ma-confirm-user > span {
+    color: var(--ma-muted, #647D99);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ma-confirm-user > strong {
+    color: var(--ma-title, #08183F);
+
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.ma-confirm-note {
+    margin: 13px 0 20px;
+
+    color: var(--ma-muted, #647D99);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ma-confirm-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+}
+
+.ma-confirm-cancel,
+.ma-confirm-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+
+    min-height: 40px;
+
+    padding: 10px 14px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        background-color .2s ease,
+        border-color .2s ease,
+        color .2s ease;
+}
+
+.ma-confirm-cancel {
+    background: #FFFFFF;
+
+    border-color: var(--ma-border, #CFE2F7);
+
+    color: var(--ma-primary, #0067C1);
+}
+
+.ma-confirm-cancel:hover {
+    background: var(--ma-hover, #EAF4FF);
+
+    border-color: var(--ma-primary, #0067C1);
+}
+
+.ma-confirm-submit {
+    background: var(--ma-primary, #0067C1);
+
+    border-color: var(--ma-primary, #0067C1);
+
+    color: #FFFFFF;
+}
+
+.ma-confirm-submit:hover {
+    background: var(--ma-primary-dark, #003F7E);
+
+    border-color: var(--ma-primary-dark, #003F7E);
+}
+
+.ma-confirm-submit.is-activate {
+    background: #21804E;
+
+    border-color: #21804E;
+}
+
+.ma-confirm-submit.is-activate:hover {
+    background: #18663E;
+
+    border-color: #18663E;
+}
+
+.ma-confirm-submit:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+body.ma-confirm-open,
+body.ma-modal-open {
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   33. MODAL UTAMA
+   ========================================================= */
+
+.ma-modal-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 3000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100dvh;
+
+    padding: 16px;
+
+    background: rgba(8, 24, 63, .48);
+
+    backdrop-filter: blur(3px);
+
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.ma-modal-overlay[hidden] {
+    display: none !important;
+}
+
+.ma-modal {
+    display: flex;
+    flex-direction: column;
+
+    width: min(100%, 500px);
+
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+
+    overflow: hidden;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--ma-border, #CFE2F7);
+    border-radius: 16px;
+
+    box-shadow:
+        0 18px 65px rgba(0, 49, 91, .20);
+
+    outline: none;
+}
+
+.ma-modal-large {
+    width: min(100%, 620px);
+}
+
+.ma-modal-small {
+    width: min(100%, 430px);
+}
+
+.ma-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 14px;
+
+    flex-shrink: 0;
+
+    padding: 17px 20px 14px;
+
+    background: var(--ma-primary-soft, #EAF4FF);
+
+    border-bottom: 1px solid var(--ma-border, #CFE2F7);
+}
+
+.ma-modal-header > div {
+    min-width: 0;
+}
+
+.ma-modal-eyebrow {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--ma-primary, #0067C1);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .9px;
+    line-height: 1.4;
+}
+
+.ma-modal-header h2 {
+    margin: 0 0 5px;
+
+    color: var(--ma-title, #08183F);
+
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.3px;
+    line-height: 1.35;
+}
+
+.ma-modal-header p {
+    margin: 0;
+
+    color: var(--ma-muted, #647D99);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ma-modal-close {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 28px;
+    height: 28px;
+
+    padding: 0;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--ma-border, #CFE2F7);
+    border-radius: 8px;
+
+    color: var(--ma-primary, #0067C1);
+
+    font-size: 20px;
+    line-height: 1;
+}
+
+.ma-modal-close:hover {
+    background: var(--ma-active, #D6EAFE);
+
+    color: var(--ma-primary, #0067C1);
+}
+
+.ma-modal-body {
+    flex: 1;
+    min-height: 0;
+
+    padding: 18px 20px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+}
+
+.ma-modal-form {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-height: 0;
+
+    margin: 0;
+}
+
+.ma-modal-form .ma-modal-body {
+    flex: 1;
+}
+
+
+/* =========================================================
+   34. FORM MODAL
+   ========================================================= */
+
+.ma-form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 13px 15px;
+}
+
+.ma-form-group {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 6px;
+
+    margin: 0 0 12px;
+}
+
+.ma-form-grid .ma-form-group {
+    margin: 0;
+}
+
+.ma-form-full {
+    grid-column: 1 / -1;
+}
+
+.ma-form-group label {
+    color: var(--ma-title, #08183F);
+
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.ma-form-group .ma-input,
+.ma-form-group .ma-select {
+    height: 39px;
+
+    font-size: 14px;
+}
+
+.ma-required {
+    color: #B42318;
+}
+
+.ma-field-help {
+    color: var(--ma-muted, #647D99);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ma-form-note {
+    margin-top: 14px;
+    padding: 10px 12px;
+
+    background: var(--ma-primary-soft, #EAF4FF);
+
+    border: 1px solid var(--ma-border, #CFE2F7);
+    border-radius: 8px;
+
+    color: var(--ma-text, #193654);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ma-form-note strong {
+    color: var(--ma-primary, #0067C1);
+}
+
+.ma-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 9px;
+
+    flex-shrink: 0;
+
+    padding: 12px 20px;
+
+    background: #FFFFFF;
+
+    border-top: 1px solid var(--ma-border, #CFE2F7);
+}
+
+.ma-modal-footer .ma-btn {
+    min-height: 36px;
+
+    padding: 9px 15px;
+}
+
+
+/* =========================================================
+   35. DETAIL PROFIL
+   ========================================================= */
+
+.ma-detail-profile {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 16px;
+    padding: 13px 14px;
+
+    background: var(--ma-primary-soft, #EAF4FF);
+
+    border: 1px solid var(--ma-border, #CFE2F7);
+    border-radius: 10px;
+}
+
+.ma-detail-avatar {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 43px;
+    height: 43px;
+
+    background: var(--ma-active, #D6EAFE);
+
+    border-radius: 12px;
+
+    color: var(--ma-primary, #0067C1);
+
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.ma-detail-profile-text {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 4px;
+}
+
+.ma-detail-profile-text strong {
+    color: var(--ma-title, #08183F);
+
+    font-size: 15px;
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+}
+
+.ma-detail-profile-text span {
+    color: var(--ma-muted, #647D99);
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+.ma-detail-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+.ma-detail-item {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 5px;
+
+    padding: 11px 12px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--ma-border, #CFE2F7);
+    border-radius: 9px;
+}
+
+.ma-detail-item > span {
+    color: var(--ma-muted, #647D99);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ma-detail-item > strong {
+    color: var(--ma-title, #08183F);
+
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   36. INFORMASI ROLE PENGGUNA
+   ========================================================= */
+
+.ma-role-user-info {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    margin: 0 0 15px;
+    padding: 12px 13px;
+
+    background: var(--ma-primary-soft, #EAF4FF);
+
+    border: 1px solid var(--ma-border, #CFE2F7);
+    border-radius: 9px;
+}
+
+.ma-role-user-info > span {
+    color: var(--ma-muted, #647D99);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ma-role-user-info > strong {
+    color: var(--ma-title, #08183F);
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.ma-role-user-info > small {
+    color: var(--ma-muted, #647D99);
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   37. PERINGATAN
+   ========================================================= */
+
+.ma-warning-box {
+    margin-top: 12px;
+    padding: 11px 13px;
+
+    background: #FFF7E8;
+
+    border: 1px solid #F2DFB4;
+    border-radius: 9px;
+}
+
+.ma-warning-box strong {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #94651E;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.ma-warning-box p {
+    margin: 0;
+
+    color: #856C42;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ma-status-message {
+    margin: 0 0 12px;
+
+    color: var(--ma-text, #193654);
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   38. AKSESIBILITAS
+   ========================================================= */
+
+.ma-page button:focus-visible,
+.ma-page a:focus-visible,
+.ma-page input:focus-visible,
+.ma-page select:focus-visible {
+    outline: 2px solid var(--ma-primary);
+    outline-offset: 2px;
+}
+
+.ma-direct-btn:focus-visible,
+.ma-confirm-cancel:focus-visible,
+.ma-confirm-submit:focus-visible {
+    outline: 3px solid
+        var(--ma-focus-ring, rgba(0, 103, 193, .20));
+
+    outline-offset: 2px;
+}
+
+body.role-admin:has(.ma-page)
+:is(.sidebar-link, .logout-button, .sidebar-toggle):focus-visible {
+    outline: 3px solid #80BFFF;
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   39. RESPONSIVE LAPTOP
+   ========================================================= */
+
+@media (min-width: 1025px) and (max-width: 1366px) {
+
+    body.role-admin:has(.ma-page) {
+        --ma-sidebar-width: max(220px, 16%);
+
+        --ma-main-padding: 0 20px 22px;
+
+        --ma-sidebar-padding: 26px 12px 28px;
+
+        --ma-menu-font: 13px;
+    }
+
+    body.role-admin:has(.ma-page) .sidebar-link {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 1250px) {
+
+    body.role-admin
+    .ma-page .ma-filter-form {
+        grid-template-columns:
+            minmax(170px, 1.3fr)
+            minmax(120px, .9fr)
+            minmax(110px, .85fr);
+    }
+
+    .ma-page .ma-filter-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+    }
+
+    .ma-page .ma-stats-grid {
+        gap: 10px;
+    }
+
+    .ma-page .ma-stat-card {
+        padding: 12px 14px;
+    }
+}
+
+
+/* =========================================================
+   40. RESPONSIVE TABEL
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .ma-page .ma-user-table {
+        min-width: 900px;
+    }
+
+    .ma-page .ma-table-responsive {
+        overflow-x: auto;
+    }
+}
+
+
+/* =========================================================
+   41. RESPONSIVE TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+
+    body.role-admin:has(.ma-page) {
+        --ma-main-padding: 0 16px 20px;
+
+        --ma-navbar-padding: 10px 18px;
+    }
+
+    body.role-admin:has(.ma-page) .navbar-right {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 900px) {
+
+    body.role-admin
+    .ma-page .ma-hero {
+        min-height: 128px;
+
+        padding: 22px 26px;
+    }
+
+    .ma-page .ma-stats-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    body.role-admin
+    .ma-page .ma-filter-form {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    .ma-page .ma-search-group {
+        grid-column: 1 / -1;
+    }
+
+    .ma-page .ma-filter-actions {
+        grid-column: 1 / -1;
+
+        justify-content: flex-start;
+    }
+
+    .ma-page .ma-panel-heading {
+        align-items: flex-start;
+    }
+}
+
+
+/* =========================================================
+   42. RESPONSIVE NAVBAR MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    body.role-admin:has(.ma-page) {
+        --ma-navbar-height: 64px;
+
+        --ma-navbar-padding: 10px 12px;
+
+        --ma-main-padding: 0 14px 20px;
+
+        --ma-logo-size: 32px;
+        --ma-brand-font: 19px;
+
+        --ma-avatar-size: 34px;
+        --ma-avatar-font: 14px;
+    }
+
+    body.role-admin:has(.ma-page) .dashboard-navbar {
+        gap: 9px;
+    }
+
+    body.role-admin:has(.ma-page) .dashboard-brand {
+        gap: 7px;
+    }
+
+    body.role-admin:has(.ma-page) .navbar-right {
+        gap: 8px;
+    }
+
+    body.role-admin:has(.ma-page)
+    .navbar-role > div:not(.role-avatar) {
+        display: none;
+    }
+
+    body.role-admin:has(.ma-page) .logout-button {
+        min-width: 0;
+        min-height: 34px;
+
+        padding: 7px 10px;
+    }
+
+    body.role-admin:has(.ma-page) .dashboard-sidebar {
+        border-radius: 0;
+    }
+
+    body.role-admin:has(.ma-page) .sidebar-toggle {
+        background: #EAF4FF;
+
+        color: #0067C1;
+
+        border-color: #CFE2F7;
+    }
+}
+
+
+/* =========================================================
+   43. RESPONSIVE MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .ma-page {
+        padding-bottom: 12px;
+    }
+
+    body.role-admin
+    .ma-page .ma-hero {
+        min-height: 112px;
+
+        margin-bottom: 10px;
+        padding: 17px 18px;
+
+        border-radius: 13px;
+    }
+
+    .ma-page .ma-hero .hero-eyebrow {
+        font-size: 10px;
+    }
+
+    .ma-page .ma-hero h1 {
+        font-size: 23px;
+    }
+
+    .ma-page .ma-hero p {
+        font-size: 13px;
+    }
+
+    .ma-page .ma-role-banner {
+        align-items: flex-start;
+        flex-wrap: wrap;
+
+        min-height: auto;
+
+        margin-bottom: 10px;
+        padding: 11px 13px;
+    }
+
+    body.role-admin .ma-page .ma-role-banner::before {
+        width: 30px;
+        height: 30px;
+
+        flex-basis: 30px;
+    }
+
+    .ma-page .ma-role-banner .role-banner-text {
+        flex: 1 1 70%;
+    }
+
+    .ma-page .ma-stats-grid {
+        gap: 9px;
+        margin-bottom: 10px;
+    }
+
+    .ma-page .ma-stat-card {
+        min-height: 78px;
+
+        padding: 11px 12px;
+
+        border-radius: 11px;
+    }
+
+    .ma-page .ma-stat-value {
+        font-size: 26px;
+    }
+
+    .ma-page .ma-stat-description {
+        font-size: 12px;
+    }
+
+    .ma-page .ma-user-panel {
+        padding: 14px 12px;
+
+        border-radius: 13px;
+    }
+
+    .ma-page .ma-panel-heading {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 12px;
+
+        margin-bottom: 13px;
+    }
+
+    .ma-page .ma-panel-title h2 {
+        font-size: 18px;
+    }
+
+    .ma-page .ma-panel-heading > .ma-btn {
+        align-self: flex-start;
+    }
+
+    body.role-admin
+    .ma-page .ma-filter-form {
+        padding: 11px;
+
+        gap: 9px;
+    }
+
+    .ma-page .ma-table-page-info {
+        display: none;
+    }
+
+    .ma-page .ma-pagination {
+        align-items: center;
+
+        gap: 8px;
+    }
+
+    .ma-page .ma-pagination.ma-pagination-custom {
+        grid-template-columns:
+            minmax(0, 1fr)
+            auto
+            minmax(0, 1fr);
+
+        gap: 6px;
+    }
+
+    .ma-page .ma-pagination-link,
+    .ma-page .ma-pagination-disabled {
+        min-height: 30px;
+
+        padding: 6px 8px;
+
+        font-size: 13px;
+    }
+
+    .ma-page .ma-pagination-information {
+        font-size: 13px;
+    }
+
+    .ma-modal-overlay {
+        padding: 10px;
+    }
+
+    .ma-modal {
+        max-height: calc(100dvh - 20px);
+
+        border-radius: 13px;
+    }
+
+    .ma-modal-header {
+        padding: 14px 15px;
+    }
+
+    .ma-modal-body {
+        padding: 14px 15px;
+    }
+
+    .ma-modal-footer {
+        padding: 11px 15px;
+    }
+
+    .ma-form-grid {
+        grid-template-columns: 1fr;
+
+        gap: 11px;
+    }
+
+    .ma-form-full {
+        grid-column: auto;
+    }
+
+    .ma-detail-grid {
+        gap: 8px;
+    }
+
+    .ma-confirm-overlay {
+        padding: 15px;
+    }
+
+    .ma-confirm-dialog {
+        padding: 22px 18px 18px;
+
+        border-radius: 14px;
+    }
+
+    .ma-confirm-dialog h2 {
+        font-size: 18px;
+    }
+
+    .ma-confirm-description {
+        font-size: 14px;
+    }
+
+    .ma-confirm-footer {
+        gap: 8px;
+    }
+
+    .ma-confirm-cancel,
+    .ma-confirm-submit {
+        min-height: 39px;
+
+        padding: 9px 11px;
+
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================================
+   44. RESPONSIVE MOBILE KECIL
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    body.role-admin:has(.ma-page) {
+        --ma-main-padding: 0 12px 20px;
+
+        --ma-navbar-padding: 9px 10px;
+
+        --ma-logo-size: 28px;
+        --ma-brand-font: 16px;
+    }
+
+    body.role-admin:has(.ma-page) .role-avatar {
+        display: none;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .ma-page .ma-hero h1 {
+        font-size: 23px;
+    }
+
+    body.role-admin
+    .ma-page .ma-filter-form {
+        grid-template-columns: 1fr;
+    }
+
+    .ma-page .ma-search-group,
+    .ma-page .ma-filter-actions {
+        grid-column: auto;
+    }
+
+    .ma-page .ma-filter-actions {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .ma-page .ma-filter-actions .ma-btn {
+        width: 100%;
+    }
+
+    .ma-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ma-modal-header h2 {
+        font-size: 18px;
+    }
+
+    .ma-modal-footer {
+        gap: 7px;
+    }
+
+    .ma-modal-footer .ma-btn {
+        flex: 1;
+        min-width: 0;
+
+        padding: 9px 10px;
+    }
+
+    .ma-page .ma-pagination.ma-pagination-custom {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+    }
+
+    .ma-page .ma-pagination-information {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .ma-page .ma-pagination-custom > :first-child {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .ma-page .ma-pagination-custom > :last-child {
+        grid-column: 2;
+        grid-row: 2;
+    }
+}
+
+
+/* =========================================================
+   45. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ma-page *,
+    .ma-page *::before,
+    .ma-page *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    body.role-admin:has(.ma-page)
+    :is(.sidebar-link, .logout-button) {
+        transition: none;
+    }
+}
+
+
+/* =========================================================
+   46. HILANGKAN IKON PADA TOMBOL AKSI AKUN
+   ========================================================= */
+
+/* Edit Akun dan Nonaktifkan/Aktifkan Akun tetap menggunakan teks. */
+.ma-page .ma-direct-edit svg,
+.ma-page .ma-direct-deactivate svg,
+.ma-page .ma-direct-activate svg {
+    display: none !important;
+}

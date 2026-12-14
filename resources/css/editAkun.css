@@ -1,0 +1,939 @@
+/* ========================================================
+   CAMPUSCARE - EDIT AKUN PENGGUNA
+   ======================================================== */
+
+/* ==========================================
+   1. DESIGN SYSTEM
+   ========================================== */
+
+.ea-page {
+    --ea-primary: #0067C1;
+    --ea-dark: #00315B;
+    --ea-border: #D4E6FA;
+    --ea-text: #08183F;
+
+    width: 100%;
+    min-width: 0;
+
+    color: var(--ea-text);
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+.ea-page,
+.ea-page *,
+.ea-page *::before,
+.ea-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* ==========================================
+   2. BREADCRUMB
+   ========================================== */
+
+.ea-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    min-height: 19px;
+    margin: 0 0 9px;
+
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.ea-breadcrumb a {
+    color: #647D99;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ea-breadcrumb a:hover {
+    color: #0067C1;
+}
+
+.ea-breadcrumb span {
+    color: #8095AD;
+}
+
+.ea-breadcrumb strong {
+    color: #0067C1;
+    font-weight: 800;
+}
+
+
+/* ==========================================
+   3. HEADER BIRU
+   ========================================== */
+
+.ea-hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 12px;
+
+    min-height: 145px;
+    margin-bottom: 13px;
+
+    padding: 16px 24px;
+
+    background: linear-gradient(90deg, #0067C1 0%, #00315B 100%);
+
+    border-radius: 16px;
+    color: #ffffff;
+}
+
+.ea-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+
+    gap: 7px;
+
+    min-height: 29px;
+    padding: 6px 12px;
+
+    background: rgba(255, 255, 255, 0.13);
+
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-radius: 8px;
+
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+
+    text-decoration: none;
+}
+
+.ea-back:hover {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.ea-back span {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.ea-hero-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+    min-width: 0;
+}
+
+.ea-hero-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 45px;
+    height: 45px;
+
+    background: rgba(255, 255, 255, 0.14);
+
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 11px;
+
+    color: #ffffff;
+}
+
+.ea-hero-text {
+    min-width: 0;
+}
+
+.ea-eyebrow {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #EAF4FF;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+}
+
+.ea-hero-text h1 {
+    margin: 0 0 8px;
+
+    color: #ffffff;
+
+    font-size: clamp(21px, 2vw, 26px);
+    font-weight: 800;
+    line-height: 1.25;
+
+    letter-spacing: -0.5px;
+}
+
+.ea-hero-text p {
+    margin: 0;
+
+    color: #F5FAFF;
+
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+
+/* ==========================================
+   4. NOTIFIKASI DAN ALERT
+   ========================================== */
+
+.ea-alert {
+    margin-bottom: 11px;
+    padding: 10px 13px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.ea-alert-success {
+    background: #e9f8ef;
+    border-color: #cce9d7;
+    color: #28734a;
+}
+
+.ea-alert-error {
+    background: #fff0f3;
+    border-color: #f0cbd5;
+    color: #a13652;
+}
+
+.ea-alert ul {
+    margin: 5px 0 0;
+    padding-left: 18px;
+}
+
+.ea-alert[hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   5. LAYOUT DUA KOLOM
+   ========================================== */
+
+.ea-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.85fr)
+        minmax(285px, 0.95fr);
+
+    align-items: stretch;
+    gap: 13px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.ea-main-card,
+.ea-profile-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    background: #ffffff;
+
+    border: 1px solid #D4E6FA;
+    border-radius: 14px;
+
+    box-shadow:
+        0 4px 16px rgba(0, 49, 91, 0.04);
+
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   6. HEADER KARTU
+   ========================================== */
+
+.ea-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 10px;
+
+    min-height: 54px;
+    padding: 11px 17px;
+
+    background: linear-gradient(
+        100deg,
+        #F5FAFF 0%,
+        #F5FAFF 100%
+    );
+
+    border-bottom: 1px solid #EAF4FF;
+}
+
+.ea-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ea-small-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    background: #EAF4FF;
+
+    border: 1px solid #D4E6FA;
+    border-radius: 8px;
+
+    color: #0067C1;
+}
+
+.ea-card-heading h2 {
+    margin: 0;
+
+    color: #08183F;
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.ea-required-note {
+    color: #647D99;
+    font-size: 9px;
+}
+
+.ea-required-note b,
+.ea-field label span {
+    color: #c33353;
+}
+
+
+/* ==========================================
+   7. FORM EDIT AKUN
+   ========================================== */
+
+.ea-form {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-height: 0;
+}
+
+.ea-form-body {
+    flex: 1;
+    padding: 17px;
+}
+
+.ea-fields-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 13px 15px;
+}
+
+.ea-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+    min-width: 0;
+}
+
+.ea-field-full {
+    grid-column: 1 / -1;
+}
+
+.ea-field label {
+    color: #00315B;
+
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.ea-field input,
+.ea-field select {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    height: 39px;
+    min-height: 39px;
+
+    margin: 0;
+    padding: 8px 11px;
+
+    background: #ffffff;
+
+    border: 1px solid #D4E6FA;
+    border-radius: 9px;
+
+    color: #08183F;
+
+    font: 500 11px "DM Sans", Arial, sans-serif;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.ea-field input:focus,
+.ea-field select:focus {
+    border-color: #0067C1;
+
+    box-shadow:
+        0 0 0 3px rgba(0, 103, 193, 0.1);
+}
+
+.ea-field select {
+    cursor: pointer;
+}
+
+.ea-field select:disabled {
+    background: #EAF4FF;
+    color: #647D99;
+    cursor: not-allowed;
+}
+
+.ea-field [aria-invalid="true"] {
+    border-color: #c3425e;
+}
+
+.ea-field-help {
+    color: #647D99;
+
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.ea-error {
+    color: #b23850;
+    font-size: 10px;
+}
+
+
+/* ==========================================
+   8. INFORMASI STATUS AKUN
+   ========================================== */
+
+.ea-info-note {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-top: 16px;
+    padding: 10px 12px;
+
+    background: #F5FAFF;
+
+    border: 1px solid #EAF4FF;
+    border-radius: 9px;
+
+    color: #647D99;
+}
+
+.ea-info-note > span {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.ea-info-note p {
+    margin: 0;
+
+    font-size: 10px;
+    line-height: 1.55;
+}
+
+
+/* ==========================================
+   9. FOOTER DAN TOMBOL AKSI
+   ========================================== */
+
+.ea-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 9px;
+
+    min-height: 59px;
+    padding: 10px 17px;
+
+    border-top: 1px solid #EAF4FF;
+
+    background: linear-gradient(
+        100deg,
+        #F5FAFF 0%,
+        #ffffff 50%
+    );
+}
+
+.ea-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: 36px;
+    padding: 8px 14px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font: 800 10px "DM Sans", Arial, sans-serif;
+
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.ea-btn-cancel {
+    background: #ffffff;
+    border-color: #D4E6FA;
+    color: #0067C1;
+}
+
+.ea-btn-cancel:hover {
+    background: #F5FAFF;
+    color: #0067C1;
+}
+
+.ea-btn-save {
+    background: #0067C1;
+    border-color: #0067C1;
+    color: #ffffff;
+}
+
+.ea-btn-save:hover {
+    background: #00315B;
+    color: #ffffff;
+}
+
+.ea-btn-save:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+
+/* ==========================================
+   10. PROFIL PENGGUNA
+   ========================================== */
+
+.ea-profile-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    padding: 16px 19px;
+}
+
+.ea-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+
+    width: 66px;
+    height: 66px;
+
+    margin-bottom: 9px;
+
+    background: linear-gradient(
+        145deg,
+        #78B7F5,
+        #0067C1
+    );
+
+    border: 2px solid #F5FAFF;
+    border-radius: 16px;
+
+    color: #ffffff;
+
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.ea-profile-identity {
+    padding-bottom: 13px;
+    margin-bottom: 7px;
+
+    border-bottom: 1px solid #EAF4FF;
+
+    text-align: center;
+}
+
+.ea-profile-identity h3 {
+    margin: 0 0 4px;
+
+    color: #08183F;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+}
+
+.ea-profile-identity p {
+    margin: 0 0 8px;
+
+    color: #647D99;
+
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+.ea-role-badge {
+    display: inline-flex;
+    align-items: center;
+
+    min-height: 23px;
+    padding: 4px 10px;
+
+    background: #EAF4FF;
+
+    border: 1px solid #D4E6FA;
+    border-radius: 20px;
+
+    color: #0067C1;
+
+    font-size: 9px;
+    font-weight: 800;
+}
+
+
+/* ==========================================
+   11. DETAIL PROFIL
+   ========================================== */
+
+.ea-profile-details {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0;
+
+    margin: 0;
+    padding: 0;
+}
+
+.ea-profile-details > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid #EAF4FF;
+}
+
+.ea-profile-details > div:last-child {
+    border-bottom: none;
+}
+
+.ea-profile-details dt {
+    color: #647D99;
+
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.ea-profile-details dd {
+    max-width: 58%;
+    margin: 0;
+
+    color: #08183F;
+
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   12. BADGE STATUS AKUN
+   ========================================== */
+
+.ea-status {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 10px;
+
+    border-radius: 7px;
+
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.ea-status-active {
+    background: #e6f6ed;
+    color: #28774b;
+}
+
+.ea-status-inactive {
+    background: #fff0f2;
+    color: #a13d51;
+}
+
+
+/* ==========================================
+   13. FIT SCREEN DESKTOP
+   ========================================== */
+
+@media (min-width: 1001px) and (min-height: 780px) {
+
+    .ea-layout {
+        min-height: max(
+            500px,
+            calc(100dvh - 270px)
+        );
+    }
+
+}
+
+
+@media (min-width: 1001px) and (max-height: 850px) {
+
+    .ea-breadcrumb {
+        margin-bottom: 6px;
+    }
+
+    .ea-hero {
+        min-height: 119px;
+        margin-bottom: 10px;
+
+        padding: 12px 20px;
+        gap: 9px;
+    }
+
+    .ea-back {
+        min-height: 26px;
+    }
+
+    .ea-hero-icon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .ea-eyebrow {
+        margin-bottom: 5px;
+    }
+
+    .ea-hero-text h1 {
+        margin-bottom: 5px;
+        font-size: 22px;
+    }
+
+    .ea-card-header {
+        min-height: 46px;
+        padding: 9px 14px;
+    }
+
+    .ea-form-body {
+        padding: 12px 14px;
+    }
+
+    .ea-fields-grid {
+        gap: 10px 13px;
+    }
+
+    .ea-field input,
+    .ea-field select {
+        height: 35px;
+        min-height: 35px;
+    }
+
+    .ea-info-note {
+        margin-top: 11px;
+    }
+
+    .ea-profile-body {
+        padding: 12px 15px;
+    }
+
+    .ea-profile-details > div {
+        padding: 7px 0;
+    }
+
+    .ea-avatar {
+        width: 55px;
+        height: 55px;
+        font-size: 22px;
+    }
+
+}
+
+
+/* ==========================================
+   14. RESPONSIVE TABLET
+   ========================================== */
+
+@media (max-width: 1000px) {
+
+    .ea-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ea-main-card,
+    .ea-profile-card {
+        height: auto;
+    }
+
+    .ea-profile-details {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        column-gap: 18px;
+    }
+
+}
+
+
+/* ==========================================
+   15. RESPONSIVE MOBILE
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    .ea-hero {
+        min-height: 0;
+        padding: 17px 15px;
+
+        gap: 12px;
+        border-radius: 13px;
+    }
+
+    .ea-hero-heading {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .ea-hero-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .ea-hero-text h1 {
+        font-size: 19px;
+    }
+
+    .ea-hero-text p {
+        font-size: 10px;
+    }
+
+    .ea-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+
+        padding: 12px 14px;
+    }
+
+    .ea-form-body {
+        padding: 14px;
+    }
+
+    .ea-fields-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .ea-field-full {
+        grid-column: auto;
+    }
+
+    .ea-form-footer {
+        padding: 12px 14px;
+    }
+
+    .ea-btn-cancel {
+        flex: 1;
+    }
+
+    .ea-btn-save {
+        flex: 1.5;
+    }
+
+    .ea-profile-details {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .ea-profile-body {
+        padding: 15px;
+    }
+
+}
+
+
+/* ==========================================
+   16. RESPONSIVE MOBILE KECIL
+   ========================================== */
+
+@media (max-width: 370px) {
+
+    .ea-hero-text h1 {
+        font-size: 17px;
+    }
+
+    .ea-form-footer {
+        flex-direction: column;
+    }
+
+    .ea-btn {
+        width: 100%;
+    }
+
+}
+
+
+/* ==========================================
+   17. AKSESIBILITAS
+   ========================================== */
+
+.ea-page a:focus-visible,
+.ea-page button:focus-visible {
+    outline: 3px solid rgba(0, 103, 193, 0.25);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ea-page *,
+    .ea-page *::before,
+    .ea-page *::after {
+        transition: none !important;
+    }
+
+}

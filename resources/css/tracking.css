@@ -1,0 +1,1426 @@
+/* ============================================================
+   CAMPUSCARE - TRACKING PENGADUAN
+   ============================================================ */
+
+/* ============================================================
+   1. VARIABEL DAN RESET
+   ============================================================ */
+
+:root {
+    --primary: #0067c1;
+    --primary-dark: #00315b;
+    --primary-hover: #0055a5;
+
+    --dark: #082b4d;
+    --muted: #526579;
+
+    --border: #c8ddf5;
+    --bg: #ffffff;
+    --soft: #eaf3ff;
+    --soft-hover: #dcebfa;
+
+    --green: #187745;
+
+    --tracking-width: var(--cc-user-max-width, 1400px);
+    --tracking-shadow: 0 8px 28px rgba(0, 49, 91, 0.055);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--dark);
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ============================================================
+   2. BANNER TRACKING
+   ============================================================ */
+
+.tracking-hero,
+.tracking-hero-aligned {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: var(
+        --cc-user-container-width,
+        min(calc(100% - 64px), var(--tracking-width))
+    );
+    min-height: 120px;
+    margin: 0 auto;
+    overflow: hidden;
+
+    background: linear-gradient(110deg, #0067c1 0%, #00569f 52%, #00315b 100%);
+
+    border: 1px solid rgba(0, 49, 91, 0.08);
+    border-top: none;
+    border-radius: 0 0 13px 13px;
+}
+
+.tracking-hero::before,
+.tracking-hero::after {
+    content: none;
+    display: none;
+}
+
+/* ============================================================
+   3. KONTEN BANNER
+   ============================================================ */
+
+.tracking-hero-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 16px 24px;
+}
+
+.tracking-hero-eyebrow {
+    display: block;
+    width: fit-content;
+    margin: 0 0 8px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+
+    color: #eaf3ff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    line-height: 1.5;
+}
+
+.tracking-hero h1 {
+    max-width: 930px;
+    margin: 0 0 8px;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    line-height: 1.25;
+}
+
+.tracking-hero.tracking-hero-aligned p {
+    max-width: 1050px;
+    margin: 0;
+    color: #eaf3ff;
+    font-size: 14px !important;
+    font-weight: 400;
+    line-height: 1.65;
+}
+
+/* ============================================================
+   4. HALAMAN TRACKING
+   ============================================================ */
+
+.tracking-page,
+.tracking-page-aligned {
+    width: var(
+        --cc-user-container-width,
+        min(calc(100% - 64px), var(--tracking-width))
+    );
+    max-width: var(--tracking-width);
+    margin: 13px auto 45px;
+    padding: 0;
+}
+
+/* ============================================================
+   5. HEADER PILIH LAPORAN
+   ============================================================ */
+
+.tracking-header,
+.tracking-header-below-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    width: 100%;
+    margin: 0 0 13px;
+    padding: 16px 18px;
+
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    box-shadow: var(--tracking-shadow);
+}
+
+/* ============================================================
+   6. JUDUL PILIH LAPORAN
+   ============================================================ */
+
+.tracking-heading,
+.tracking-heading-compact {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.tracking-heading .heading-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+
+    background: var(--soft);
+    border: 1px solid #dcebfa;
+    border-radius: 12px;
+
+    color: var(--primary);
+    font-size: 21px;
+}
+
+.tracking-heading h2 {
+    margin: 0 0 5px;
+    color: var(--dark);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.45px;
+    line-height: 1.4;
+}
+
+.tracking-page .tracking-heading p {
+    max-width: 570px;
+    margin: 0;
+    color: #43566a;
+    font-size: 14px !important;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   7. FORM PILIH LAPORAN
+   ============================================================ */
+
+.tracking-search {
+    flex: 0 1 570px;
+    width: 570px;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.tracking-page .tracking-search > label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.search-controls,
+.tracking-search .search-controls {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* ============================================================
+   8. DROPDOWN LAPORAN
+   ============================================================ */
+
+.tracking-select-wrapper {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.tracking-report-select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0 39px 0 13px;
+
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    background-color: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    color: var(--dark);
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    outline: none;
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.tracking-report-select:hover {
+    border-color: #8eb9e3;
+}
+
+.tracking-report-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 103, 193, 0.1);
+}
+
+.tracking-report-select:disabled {
+    background: #f5f8fc;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.tracking-select-arrow {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-50%);
+    color: var(--primary);
+    pointer-events: none;
+}
+
+.tracking-select-arrow svg {
+    display: block;
+}
+
+/* ============================================================
+   9. INPUT PENCARIAN
+   ============================================================ */
+
+.tracking-search .search-controls input {
+    min-width: 0;
+    flex: 1;
+    height: 44px;
+    padding: 0 13px;
+
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    color: var(--dark);
+    font-size: 14px;
+    outline: none;
+}
+
+.tracking-search .search-controls input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 103, 193, 0.1);
+}
+
+/* ============================================================
+   10. TOMBOL LIHAT LAPORAN
+   ============================================================ */
+
+.btn-search,
+.tracking-search .btn-search {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 18px;
+    min-width: 145px;
+
+    background: linear-gradient(110deg, #0067c1, #00315b);
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.4;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.btn-search:hover {
+    background: linear-gradient(110deg, #0055a5, #002746);
+    color: #ffffff;
+    box-shadow: 0 5px 13px rgba(0, 49, 91, 0.16);
+}
+
+.btn-search:active {
+    transform: translateY(1px);
+}
+
+.btn-search:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* ============================================================
+   11. KARTU UTAMA TRACKING
+   ============================================================ */
+
+.tracking-card {
+    width: 100%;
+    margin: 0 auto;
+    padding: 18px;
+
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--tracking-shadow);
+}
+
+/* ============================================================
+   12. LAYOUT DUA KOLOM
+   ============================================================ */
+
+.tracking-content {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.7fr)
+        minmax(280px, 1fr);
+    gap: 20px;
+    align-items: start;
+    width: 100%;
+}
+
+.tracking-main {
+    min-width: 0;
+}
+
+.tracking-sidebar {
+    min-width: 0;
+    padding-left: 20px;
+    border-left: 1px solid var(--border);
+}
+
+/* ============================================================
+   13. DETAIL LAPORAN
+   ============================================================ */
+
+.report-summary {
+    padding: 17px;
+
+    background: linear-gradient(115deg, #f4f9ff, #ffffff);
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+/* ============================================================
+   14. JUDUL DETAIL DAN RIWAYAT
+   ============================================================ */
+
+.summary-heading,
+.activity-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 17px;
+}
+
+.summary-heading h2,
+.activity-heading h2 {
+    margin: 0;
+    color: var(--dark);
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.mini-icon,
+.activity-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 33px;
+    height: 33px;
+
+    background: var(--soft);
+    border: 1px solid #dcebfa;
+    border-radius: 10px;
+
+    color: var(--primary);
+    font-size: 16px;
+}
+
+/* ============================================================
+   15. GRID DETAIL LAPORAN
+   ============================================================ */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 10px;
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.summary-item + .summary-item {
+    padding-left: 12px;
+    border-left: 1px solid var(--border);
+}
+
+.summary-label {
+    color: #43566a;
+    font-size: 13px !important;
+    line-height: 1.5;
+}
+
+.tracking-page .summary-item strong {
+    color: var(--dark);
+    font-size: 14px !important;
+    font-weight: 800;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.tracking-number {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* ============================================================
+   16. STATUS LAPORAN
+   ============================================================ */
+
+.tracking-page .summary-item .status-pill {
+    font-size: 12px !important;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    padding: 5px 9px;
+
+    background: #eaf3ff;
+    border: 1px solid #d4e6f8;
+    border-radius: 10px;
+
+    color: #0055a5;
+    font-size: 12px !important;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+/* ============================================================
+   17. PROGRES DELAPAN TAHAP
+   ============================================================ */
+
+.progress-section {
+    margin: 20px 0;
+}
+
+.section-title h2 {
+    margin: 0 0 5px;
+    color: var(--dark);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.tracking-page .section-title p {
+    margin: 0 0 14px;
+    color: #43566a;
+    font-size: 14px !important;
+    line-height: 1.5;
+}
+
+/* ============================================================
+   18. AREA SCROLL PROGRES
+   ============================================================ */
+
+.progress-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 8px 0 18px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #c8ddf5 transparent;
+    -webkit-overflow-scrolling: touch;
+}
+
+.progress-track {
+    position: relative;
+    display: flex;
+    width: 100%;
+    min-width: 800px;
+}
+
+.progress-track::before {
+    content: "";
+    position: absolute;
+    top: 19px;
+    left: 6.25%;
+    right: 6.25%;
+    height: 3px;
+    background: #dce6f0;
+}
+
+/* ============================================================
+   19. SETIAP TAHAP PROGRES
+   ============================================================ */
+
+.progress-step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    gap: 9px;
+    padding: 0 4px;
+}
+
+.tracking-page .progress-node {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+
+    background: #f5f8fc;
+    border: 2px solid #c8ddf5;
+    border-radius: 50%;
+
+    color: #526579;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.tracking-page .progress-label {
+    max-width: 112px;
+    overflow-wrap: normal;
+    color: #43566a;
+    font-size: 13px !important;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* Tahap selesai */
+
+.progress-step.completed .progress-node {
+    background: var(--green);
+    border-color: var(--green);
+    color: #ffffff;
+}
+
+.progress-step.completed .progress-label {
+    color: #375e48;
+}
+
+/* Tahap aktif */
+
+.progress-step.current .progress-node {
+    background: var(--primary);
+    border: 3px solid #ffffff;
+    outline: 3px solid #8abce9;
+    color: #ffffff;
+    box-shadow: 0 0 0 7px #eaf3ff;
+}
+
+.progress-step.current .progress-label {
+    color: var(--primary);
+    font-weight: 800;
+}
+
+/* ============================================================
+   20. TAHAP SAAT INI
+   ============================================================ */
+
+.current-status,
+.current-status-compact {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 12px 14px;
+
+    background: linear-gradient(125deg, #eaf3ff, #ffffff);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.current-illustration,
+.current-illustration-compact {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 44px;
+
+    background: #dcebfa;
+    border: 1px solid #c8ddf5;
+    border-radius: 12px;
+
+    color: var(--primary);
+    font-size: 29px;
+    line-height: 1;
+}
+
+.current-illustration span {
+    display: block;
+    line-height: 1;
+}
+
+.current-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.status-eyebrow {
+    display: inline-block;
+    margin-bottom: 5px;
+    padding: 4px 9px;
+
+    background: #dcebfa;
+    border-radius: 20px;
+
+    color: #0055a5;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.current-details h2 {
+    margin: 0 0 4px;
+    color: var(--dark);
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.tracking-page .current-details p {
+    margin: 0;
+    color: #43566a;
+    font-size: 14px !important;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   21. INFORMASI PENTING
+   ============================================================ */
+
+.tracking-note,
+.tracking-note-compact {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+
+    background: #eaf3ff;
+    border: 1px solid #dcebfa;
+    border-radius: 12px;
+}
+
+.note-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 23px;
+    height: 23px;
+
+    color: var(--primary);
+    font-size: 17px;
+    line-height: 1;
+}
+
+.tracking-note-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.tracking-note h3 {
+    margin: 0 0 5px;
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.tracking-page .tracking-note p {
+    margin: 0 0 5px;
+    color: #43566a;
+    font-size: 14px !important;
+    line-height: 1.6;
+}
+
+.tracking-note p:last-child {
+    margin-bottom: 0;
+}
+
+/* ============================================================
+   22. RIWAYAT AKTIVITAS
+   ============================================================ */
+
+.activity-timeline {
+    padding: 4px 0 0 7px;
+}
+
+.activity-item {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    padding-bottom: 16px;
+}
+
+.activity-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    width: 2px;
+    top: 24px;
+    bottom: -3px;
+    left: 11px;
+    background: #c8ddf5;
+}
+
+.activity-marker {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+
+    background: var(--green);
+    border-radius: 50%;
+
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.activity-item.latest .activity-marker {
+    background: var(--primary);
+    box-shadow: 0 0 0 5px #eaf3ff;
+}
+
+.activity-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.tracking-page .activity-content h3 {
+    margin: 1px 0 6px;
+    color: var(--dark);
+    font-size: 15px !important;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.tracking-page .activity-content p {
+    margin: 0 0 7px;
+    color: #43566a;
+    font-size: 14px !important;
+    line-height: 1.65;
+}
+
+.tracking-page .activity-content time {
+    color: #43566a;
+    font-size: 12px !important;
+    line-height: 1.5;
+}
+
+.activity-item.latest .activity-content {
+    margin-top: -10px;
+    padding: 14px;
+
+    background: #eaf3ff;
+    border: 1px solid #dcebfa;
+    border-radius: 11px;
+}
+
+.empty-activity {
+    padding: 18px;
+
+    background: #f8fbff;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   24. LAPORAN TIDAK DITEMUKAN
+   ============================================================ */
+
+.tracking-alert,
+.empty-tracking {
+    padding: 25px;
+
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.tracking-alert p {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.tracking-alert-reset {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 10px;
+
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.tracking-alert-reset:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+.tracking-validation-alert {
+    margin: 12px 0;
+    padding: 11px 14px;
+
+    background: #eaf3ff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    color: #0055a5;
+    font-size: 14px;
+}
+
+/* ============================================================
+   25. BELUM ADA PENGADUAN
+   ============================================================ */
+
+.empty-tracking {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    color: var(--primary);
+    font-size: 40px;
+}
+
+.empty-tracking h2 {
+    margin: 14px 0 8px;
+    color: var(--dark);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.empty-tracking p {
+    max-width: 500px;
+    margin: 0 auto;
+
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.empty-tracking a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 15px;
+    padding: 12px 21px;
+
+    background: linear-gradient(110deg, #0067c1, #00315b);
+
+    border-radius: 10px;
+
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.empty-tracking a:hover {
+    background: linear-gradient(110deg, #0055a5, #002746);
+
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 5px 13px rgba(0, 49, 91, 0.16);
+}
+
+/* ============================================================
+   26. AKSESIBILITAS
+   ============================================================ */
+
+.tracking-page button:focus-visible,
+.tracking-page input:focus-visible,
+.tracking-page select:focus-visible,
+.tracking-page a:focus-visible {
+    outline: 2px solid rgba(0, 103, 193, 0.55);
+    outline-offset: 3px;
+}
+
+/* ============================================================
+   27. RESPONSIVE LAPTOP
+   ============================================================ */
+
+@media (max-width: 1200px) {
+    .tracking-header {
+        gap: 18px;
+    }
+
+    .tracking-search {
+        flex-basis: 570px;
+        width: 570px;
+    }
+
+    .tracking-content {
+        grid-template-columns:
+            minmax(0, 1.6fr)
+            minmax(270px, 1fr);
+    }
+}
+
+/* ============================================================
+   28. RESPONSIVE TABLET
+   ============================================================ */
+
+@media (max-width: 900px) {
+    .tracking-hero,
+    .tracking-hero-aligned,
+    .tracking-page,
+    .tracking-page-aligned {
+        width: var(
+            --cc-user-container-width,
+            min(calc(100% - 48px), var(--tracking-width))
+        );
+    }
+
+    .tracking-hero-inner {
+        padding: 16px 20px;
+    }
+
+    .tracking-header,
+    .tracking-header-below-hero {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 17px;
+        padding: 18px;
+    }
+
+    .tracking-search {
+        flex: none;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .tracking-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .tracking-sidebar {
+        padding: 22px 0 0;
+        border-left: none;
+        border-top: 1px solid var(--border);
+    }
+}
+
+/* ============================================================
+   29. RESPONSIVE MOBILE
+   ============================================================ */
+
+@media (max-width: 600px) {
+    .tracking-hero,
+    .tracking-hero-aligned {
+        width: var(--cc-user-container-width, calc(100% - 32px));
+        min-height: 125px;
+        border-radius: 0 0 12px 12px;
+    }
+
+    .tracking-hero-inner {
+        padding: 18px;
+    }
+
+    .tracking-hero-eyebrow {
+        margin-bottom: 7px;
+        font-size: 11px;
+        letter-spacing: 1.2px;
+    }
+
+    .tracking-hero h1 {
+        margin-bottom: 8px;
+        font-size: 24px;
+        letter-spacing: -0.7px;
+    }
+
+    .tracking-hero.tracking-hero-aligned p {
+        max-width: 100%;
+        font-size: 14px !important;
+        line-height: 1.6;
+    }
+
+    .tracking-page,
+    .tracking-page-aligned {
+        width: var(--cc-user-container-width, calc(100% - 32px));
+        margin: 12px auto 45px;
+        padding: 0;
+    }
+
+    .tracking-header,
+    .tracking-header-below-hero {
+        gap: 16px;
+        margin-bottom: 13px;
+        padding: 16px 14px;
+        border-radius: 15px;
+    }
+
+    .tracking-heading,
+    .tracking-heading-compact {
+        align-items: flex-start;
+        gap: 11px;
+    }
+
+    .tracking-heading .heading-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 19px;
+        border-radius: 12px;
+    }
+
+    .tracking-heading h2 {
+        font-size: 20px;
+    }
+
+    .tracking-page .tracking-heading p {
+        font-size: 14px !important;
+        line-height: 1.6;
+    }
+
+    .tracking-search {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .tracking-page .tracking-search > label {
+        font-size: 14px;
+    }
+
+    .tracking-search .search-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .tracking-select-wrapper {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .tracking-report-select {
+        width: 100%;
+        height: 44px;
+        padding: 0 36px 0 12px;
+        font-size: 14px;
+    }
+
+    .tracking-search .btn-search {
+        width: 100%;
+        min-height: 44px;
+        font-size: 14px;
+    }
+
+    .tracking-card {
+        padding: 17px;
+        border-radius: 16px;
+    }
+
+    .report-summary {
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    .summary-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .summary-item {
+        gap: 5px;
+    }
+
+    .summary-item + .summary-item {
+        margin-top: 12px;
+        padding: 12px 0 0;
+        border-left: none;
+        border-top: 1px solid var(--border);
+    }
+
+    .tracking-page .summary-item strong {
+        font-size: 14px !important;
+    }
+
+    .progress-section {
+        margin: 22px 0;
+    }
+
+    .progress-scroll {
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .progress-track {
+        min-width: 800px;
+    }
+
+    .current-status,
+    .current-status-compact {
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .current-illustration,
+    .current-illustration-compact {
+        width: 43px;
+        height: 44px;
+        border-radius: 11px;
+        font-size: 24px;
+    }
+
+    .current-details h2 {
+        font-size: 18px;
+    }
+
+    .tracking-page .current-details p {
+        font-size: 14px !important;
+    }
+
+    .tracking-note,
+    .tracking-note-compact {
+        padding: 12px;
+        gap: 9px;
+    }
+
+    .activity-heading h2 {
+        font-size: 18px;
+    }
+}
+
+/* ============================================================
+   30. RESPONSIVE IPHONE DAN HP KECIL
+   ============================================================ */
+
+@media (max-width: 440px) {
+    .tracking-hero h1 {
+        font-size: 24px;
+    }
+
+    .tracking-heading h2 {
+        font-size: 20px;
+    }
+
+    .tracking-page .tracking-heading p {
+        font-size: 14px !important;
+    }
+
+    .tracking-report-select {
+        height: 44px;
+        font-size: 14px;
+    }
+
+    .tracking-card {
+        padding: 15px;
+    }
+
+    .report-summary {
+        padding: 13px;
+    }
+
+    .current-status,
+    .current-status-compact {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .current-illustration,
+    .current-illustration-compact {
+        width: 40px;
+        height: 40px;
+        font-size: 24px;
+    }
+
+    .tracking-page .tracking-note p {
+        font-size: 14px !important;
+    }
+}
+
+/* ============================================================
+   31. RESPONSIVE MOBILE SANGAT KECIL
+   ============================================================ */
+
+@media (max-width: 380px) {
+    .tracking-hero h1 {
+        font-size: 24px;
+    }
+
+    .tracking-heading h2 {
+        font-size: 20px;
+    }
+
+    .tracking-card {
+        padding: 13px;
+    }
+
+    .tracking-report-select {
+        font-size: 14px;
+    }
+}
+
+/* ============================================================
+   32. RESPONSIVE DI BAWAH 350PX
+   ============================================================ */
+
+@media (max-width: 350px) {
+    .tracking-hero-inner {
+        padding: 15px;
+    }
+
+    .tracking-hero h1 {
+        font-size: 24px;
+    }
+
+    .tracking-heading .heading-icon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .tracking-header {
+        padding: 13px 11px;
+    }
+
+    .tracking-card {
+        padding: 12px;
+    }
+}
+
+/* ============================================================
+   33. PENGURANGAN ANIMASI
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .btn-search,
+    .tracking-report-select,
+    .empty-tracking a {
+        transition: none;
+    }
+}
+
+/* 34. Penyesuaian keterbacaan dan proporsi */
+.tracking-page .tracking-alert strong {
+    font-size: 18px;
+}
+.tracking-page .tracking-alert-reset {
+    min-height: 44px;
+}
+.tracking-page .empty-tracking a {
+    min-height: 44px;
+    min-width: 145px;
+}
+.tracking-page .activity-content {
+    overflow-wrap: anywhere;
+}
+.tracking-page .progress-scroll {
+    padding-top: 12px;
+}
+@media (max-width: 1100px) {
+    .tracking-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .tracking-search {
+        flex: none;
+        width: 100%;
+    }
+    .tracking-content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .tracking-sidebar {
+        padding: 22px 0 0;
+        border-left: none;
+        border-top: 1px solid var(--border);
+    }
+}
+@media (max-width: 600px) {
+    .tracking-hero h1 {
+        font-size: 24px;
+    }
+    .tracking-heading h2 {
+        font-size: 20px;
+    }
+    .tracking-page .tracking-report-select {
+        font-size: 16px;
+        height: 44px;
+    }
+    .tracking-page .tracking-search .btn-search {
+        min-height: 44px;
+    }
+}

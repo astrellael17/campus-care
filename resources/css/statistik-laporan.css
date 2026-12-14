@@ -1,0 +1,2477 @@
+
+/* =========================================================
+   CAMPUSCARE — STATISTIK LAPORAN
+   FINAL CSS
+   Fokus: clean white, compact dashboard, responsive layout
+   ========================================================= */
+
+/* =========================================================
+   1. DESIGN SYSTEM
+   ========================================================= */
+
+#statistikLaporanPage {
+    --sl-bg: #FFFFFF;
+    --sl-white: #FFFFFF;
+    --sl-card: #FFFFFF;
+
+    --sl-primary: #0067C1;
+    --sl-primary-hover: #003F7E;
+    --sl-primary-dark: #00315B;
+    --sl-accent-soft: #78B7F5;
+    --sl-secondary: #EAF4FF;
+
+    --sl-border: #D4E6FA;
+    --sl-sanction-border: #D4E6FA;
+    --sl-track: #EEF2F7;
+
+    --sl-text: #08183F;
+    --sl-text-secondary: #193654;
+    --sl-muted: #526B85;
+
+    --sl-green: #A9D9B0;
+    --sl-yellow: #F3D98C;
+    --sl-red: #78B7F5;
+    --sl-gray: #D1D5DB;
+
+    --sl-category-mental: #B4E2B6;
+    --sl-category-physical: #FFE39A;
+    --sl-category-bullying: #78B7F5;
+    --sl-category-discrimination: #CDC9D7;
+    --sl-category-policy: #D9EDD0;
+    --sl-category-sexual: #78B7F5;
+    --sl-category-psychological: #D9C4E8;
+
+    --sl-level-light: #A9D9B0;
+    --sl-level-medium: #F3D98C;
+    --sl-level-heavy: #78B7F5;
+
+    --sl-radius: 11px;
+    --sl-gap: 12px;
+    --sl-transition: 0.2s ease;
+
+    container: sl-statistics / inline-size;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--sl-gap);
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 100%;
+
+    margin: 0;
+    padding: 0 0 18px;
+
+    background: #FFFFFF;
+    color: var(--sl-text);
+
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+body:is(.role-divisi-penanganan, .role-divisi-riset) #statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"]) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    --sl-blue-alpha: rgba(120, 183, 245, .15);
+    --sl-annual-chart-color: #78B7F5;
+    --sl-radius: 15px;
+    padding-bottom: 0;
+}
+
+#statistikLaporanPage,
+#statistikLaporanPage *,
+#statistikLaporanPage *::before,
+#statistikLaporanPage *::after {
+    box-sizing: border-box;
+}
+
+#statistikLaporanPage [hidden] {
+    display: none !important;
+}
+
+#statistikLaporanPage button,
+#statistikLaporanPage select {
+    font-family: inherit;
+}
+
+#statistikLaporanPage button:focus-visible,
+#statistikLaporanPage select:focus-visible,
+#statistikLaporanPage [tabindex="0"]:focus-visible {
+    outline: 2px solid var(--sl-primary-dark);
+    outline-offset: 3px;
+}
+
+#statistikLaporanPage h1,
+#statistikLaporanPage h2,
+#statistikLaporanPage h3,
+#statistikLaporanPage h4,
+#statistikLaporanPage h5 {
+    color: var(--sl-text);
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   2. BANNER
+   ========================================================= */
+
+#statistikLaporanPage .sl-hero {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 17px 21px;
+
+    border: 1px solid #D4E6FA;
+    border-radius: 11px;
+
+    background: #EAF4FF;
+    color: var(--sl-text);
+
+    overflow: hidden;
+}
+
+#statistikLaporanPage .sl-hero::before,
+#statistikLaporanPage .sl-hero::after {
+    display: none;
+    content: none;
+}
+
+#statistikLaporanPage .sl-hero h1 {
+    margin: 0 0 4px;
+
+    color: var(--sl-text);
+    font-size: clamp(26px, 2.2vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    line-height: 1.25;
+}
+
+#statistikLaporanPage .sl-hero p {
+    max-width: 850px;
+    margin: 0;
+
+    color: var(--sl-text-secondary);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+body:is(.role-divisi-penanganan, .role-divisi-riset) #statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"]) .sl-hero {
+    display: flex; flex-direction: column; justify-content: center;
+    min-height: 128px; padding: 22px 26px; margin: 0;
+    border: 1px solid transparent; border-radius: 17px;
+    background: linear-gradient(90deg, #0067C1 0%, #00315B 100%) !important;
+    color: #FFFFFF !important;
+}
+body:is(.role-divisi-penanganan, .role-divisi-riset) #statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"]) .sl-hero h1 { color: #FFFFFF !important; font-size: 30px; font-weight: 800; margin: 0 0 8px; }
+body:is(.role-divisi-penanganan, .role-divisi-riset) #statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"]) .sl-hero p { color: #FFFFFF !important; font-size: 14px; font-weight: 500; line-height: 1.6; max-width: 1000px; }
+
+/* =========================================================
+   3. FILTER TAHUN AKADEMIK
+   ========================================================= */
+
+#statistikLaporanPage .sl-period {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 10px 14px;
+
+    border: 1px solid var(--sl-border);
+    border-radius: 10px;
+
+    background: #FFFFFF;
+}
+
+#statistikLaporanPage .sl-period-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+#statistikLaporanPage .sl-period h2 {
+    margin: 0 0 2px;
+
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+#statistikLaporanPage .sl-period p {
+    margin: 0;
+
+    color: var(--sl-muted);
+    font-size: 14px;
+}
+
+#statistikLaporanPage .sl-period-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin: 0;
+}
+
+#statistikLaporanPage .sl-period-form label {
+    color: var(--sl-text-secondary);
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#statistikLaporanPage .sl-period-form select {
+    min-width: 135px;
+    min-height: 34px;
+
+    padding: 6px 11px;
+
+    border: 1px solid var(--sl-border);
+    border-radius: 7px;
+
+    background: #FFFFFF;
+    color: var(--sl-text);
+
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: border-color var(--sl-transition);
+}
+
+#statistikLaporanPage .sl-period-form select:hover,
+#statistikLaporanPage .sl-period-form select:focus {
+    border-color: var(--sl-primary);
+}
+
+#statistikLaporanPage .sl-period-form select:focus {
+    box-shadow: 0 0 0 3px var(--sl-blue-alpha, rgba(120, 183, 245, 0.12));
+}
+
+#statistikLaporanPage .sl-period-form[aria-busy="true"],
+#statistikLaporanPage .sl-period-form[aria-busy="true"] select {
+    cursor: progress;
+}
+
+#statistikLaporanPage .sl-period-form[aria-busy="true"] select {
+    opacity: 0.75;
+}
+
+#statistikLaporanPage .sl-filter-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 34px;
+    padding: 7px 13px;
+
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    background: var(--sl-primary);
+    color: #FFFFFF;
+
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: background var(--sl-transition);
+}
+
+#statistikLaporanPage .sl-filter-button:hover {
+    background: var(--sl-primary-hover);
+}
+
+/* =========================================================
+   4. KPI UTAMA
+   ========================================================= */
+
+#statistikLaporanPage .sl-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+
+    width: 100%;
+}
+
+#statistikLaporanPage .sl-kpi {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 82px;
+
+    padding: 11px 14px;
+
+    border: 1px solid var(--sl-border);
+    border-radius: 10px;
+
+    background: #FFFFFF;
+}
+
+#statistikLaporanPage .sl-kpi-label {
+    display: block;
+
+    color: var(--sl-text-secondary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#statistikLaporanPage .sl-kpi-value {
+    display: block;
+    margin: 4px 0;
+
+    color: var(--sl-text);
+    font-size: clamp(26px, 2.2vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+#statistikLaporanPage .sl-kpi-description {
+    display: block;
+    margin-top: auto;
+
+    color: var(--sl-muted);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* =========================================================
+   5. GRID DAN CARD UMUM
+   ========================================================= */
+
+#statistikLaporanPage .sl-grid-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+
+    width: 100%;
+    min-width: 0;
+    gap: var(--sl-gap);
+}
+
+#statistikLaporanPage .sl-grid-two > article {
+    min-width: 0;
+}
+
+#statistikLaporanPage .sl-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    padding: 15px 16px;
+
+    border: 1px solid var(--sl-border);
+    border-radius: var(--sl-radius);
+
+    background: #FFFFFF;
+    box-shadow: none;
+}
+
+#statistikLaporanPage .sl-card-heading {
+    min-width: 0;
+    margin-bottom: 12px;
+}
+
+#statistikLaporanPage .sl-card-heading h2,
+#statistikLaporanPage .sl-card-heading h3 {
+    margin: 0 0 3px;
+
+    color: var(--sl-text);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    line-height: 1.4;
+}
+
+#statistikLaporanPage .sl-card-heading p {
+    margin: 0;
+
+    color: var(--sl-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   6. LAPORAN TAHUNAN
+   ========================================================= */
+
+#statistikLaporanPage .sl-annual-card,
+#statistikLaporanPage .sl-category-card {
+    min-height: 220px;
+}
+
+#statistikLaporanPage .sl-annual-card .sl-bar-list {
+    gap: 17px;
+    padding-top: 3px;
+}
+
+#statistikLaporanPage .sl-bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+
+    min-width: 0;
+}
+
+#statistikLaporanPage .sl-bar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    min-width: 0;
+}
+
+#statistikLaporanPage .sl-bar-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    color: var(--sl-text);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+#statistikLaporanPage .sl-bar-label > span {
+    min-width: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#statistikLaporanPage .sl-bar-label strong {
+    flex-shrink: 0;
+
+    color: var(--sl-text);
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+#statistikLaporanPage .sl-track {
+    width: 100%;
+    height: 8px;
+
+    border-radius: 999px;
+    background: var(--sl-track);
+    overflow: hidden;
+}
+
+#statistikLaporanPage .sl-fill {
+    display: block;
+
+    width: 0;
+    max-width: 100%;
+    height: 100%;
+
+    border-radius: inherit;
+    background: var(--sl-primary);
+
+    transition: width 0.35s ease;
+}
+
+#statistikLaporanPage .sl-annual-fill {
+    background: var(--sl-accent-soft);
+}
+
+#statistikLaporanPage .sl-annual-fill[data-selected="true"] {
+    background: var(--sl-primary);
+}
+
+/* =========================================================
+   7. JENIS PENGADUAN
+   ========================================================= */
+
+#statistikLaporanPage .sl-category-list {
+    gap: 9px;
+}
+
+#statistikLaporanPage .sl-category-list .sl-bar-item {
+    gap: 4px;
+}
+
+#statistikLaporanPage .sl-category-list .sl-track {
+    height: 7px;
+}
+
+#statistikLaporanPage .sl-category-fill {
+    background: var(--sl-gray);
+}
+
+#statistikLaporanPage [data-category="mental-health"] .sl-category-fill {
+    background: var(--sl-category-mental);
+}
+
+#statistikLaporanPage [data-category="physical"] .sl-category-fill {
+    background: var(--sl-category-physical);
+}
+
+#statistikLaporanPage [data-category="bullying"] .sl-category-fill {
+    background: var(--sl-category-bullying);
+}
+
+#statistikLaporanPage [data-category="discrimination"] .sl-category-fill {
+    background: var(--sl-category-discrimination);
+}
+
+#statistikLaporanPage [data-category="policy"] .sl-category-fill {
+    background: var(--sl-category-policy);
+}
+
+#statistikLaporanPage [data-category="sexual"] .sl-category-fill {
+    background: var(--sl-category-sexual);
+}
+
+#statistikLaporanPage [data-category="psychological"] .sl-category-fill {
+    background: var(--sl-category-psychological);
+}
+
+#statistikLaporanPage [data-category="other"] .sl-category-fill {
+    background: var(--sl-gray);
+}
+
+/* =========================================================
+   8. LAPORAN PER BULAN
+   ========================================================= */
+
+#statistikLaporanPage .sl-month-section {
+    width: 100%;
+    min-width: 0;
+}
+
+#statistikLaporanPage .sl-month-section .sl-card-heading {
+    margin-bottom: 9px;
+}
+
+#statistikLaporanPage .sl-month-scroll {
+    width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--sl-accent-soft) var(--sl-track);
+}
+
+#statistikLaporanPage .sl-month-chart {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: end;
+
+    width: 100%;
+    min-width: 540px;
+    gap: 8px;
+
+    padding: 0 5px 4px;
+}
+
+#statistikLaporanPage .sl-month-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+}
+
+#statistikLaporanPage .sl-month-plot {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+
+    width: 100%;
+    height: 125px;
+    padding-top: 20px;
+
+    border-bottom: 1px solid var(--sl-border);
+}
+
+#statistikLaporanPage .sl-month-count {
+    display: block;
+    flex-shrink: 0;
+
+    margin-bottom: 4px;
+
+    color: var(--sl-text);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+}
+
+#statistikLaporanPage .sl-month-bar {
+    flex-shrink: 1;
+
+    width: min(65%, 40px);
+    height: 0;
+    min-height: 0;
+
+    border-radius: 6px 6px 0 0;
+    background: var(--sl-accent-soft);
+
+    transition: height 0.35s ease;
+}
+
+#statistikLaporanPage [data-month="9"] .sl-month-bar {
+    background: #78B7F5;
+}
+
+#statistikLaporanPage [data-month="10"] .sl-month-bar {
+    background: var(--sl-green);
+}
+
+#statistikLaporanPage [data-month="11"] .sl-month-bar {
+    background: var(--sl-annual-chart-color, var(--sl-primary));
+}
+
+#statistikLaporanPage [data-month="12"] .sl-month-bar {
+    background: var(--sl-yellow);
+}
+
+#statistikLaporanPage [data-month="1"] .sl-month-bar {
+    background: #D9C4E8;
+}
+
+#statistikLaporanPage [data-month="2"] .sl-month-bar {
+    background: #78B7F5;
+}
+
+#statistikLaporanPage [data-month="3"] .sl-month-bar {
+    background: #B4E2B6;
+}
+
+#statistikLaporanPage [data-month="4"] .sl-month-bar {
+    background: #C9DBF0;
+}
+
+#statistikLaporanPage [data-month="5"] .sl-month-bar {
+    background: #FFE39A;
+}
+
+#statistikLaporanPage [data-month="6"] .sl-month-bar {
+    background: #CDC9D7;
+}
+
+#statistikLaporanPage [data-month="7"] .sl-month-bar {
+    background: #78B7F5;
+}
+
+#statistikLaporanPage [data-month="8"] .sl-month-bar {
+    background: #D9EDD0;
+}
+
+#statistikLaporanPage .sl-month-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 25px;
+
+    color: var(--sl-text-secondary);
+    font-size: 13px;
+}
+
+#statistikLaporanPage .sl-month-scroll::-webkit-scrollbar {
+    height: 5px;
+}
+
+#statistikLaporanPage .sl-month-scroll::-webkit-scrollbar-track {
+    border-radius: 999px;
+    background: var(--sl-track);
+}
+
+#statistikLaporanPage .sl-month-scroll::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--sl-accent-soft);
+}
+
+/* =========================================================
+   9. STATISTIK DEMOGRAFI
+   ========================================================= */
+
+#statistikLaporanPage .sl-demographic-grid {
+    align-items: stretch;
+}
+
+#statistikLaporanPage .sl-demographic-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+#statistikLaporanPage .sl-demographic-card .sl-card-heading {
+    margin-bottom: 12px;
+}
+
+#statistikLaporanPage .sl-demographic-section {
+    min-width: 0;
+    margin: 0;
+}
+
+#statistikLaporanPage .sl-demographic-section + .sl-demographic-section {
+    margin-top: 15px;
+}
+
+#statistikLaporanPage .sl-demographic-heading {
+    margin: 0 0 7px;
+
+    color: var(--sl-text);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   10. GRAFIK JENIS KELAMIN
+   ========================================================= */
+
+#statistikLaporanPage .sl-gender-bar {
+    display: flex;
+
+    width: 100%;
+    height: 16px;
+
+    border-radius: 6px;
+    background: var(--sl-track);
+    overflow: hidden;
+}
+
+#statistikLaporanPage .sl-gender-segment {
+    flex-grow: 0;
+    flex-shrink: 1;
+
+    width: 0;
+    min-width: 0;
+    height: 100%;
+
+    background: var(--sl-gray);
+    transition: width 0.35s ease;
+}
+
+#statistikLaporanPage .sl-gender-segment[data-gender="female"],
+#statistikLaporanPage [data-gender="female"] .sl-legend-dot {
+    background: var(--sl-green);
+}
+
+#statistikLaporanPage .sl-gender-segment[data-gender="male"],
+#statistikLaporanPage [data-gender="male"] .sl-legend-dot {
+    background: var(--sl-yellow);
+}
+
+#statistikLaporanPage .sl-gender-segment[data-gender="other"],
+#statistikLaporanPage [data-gender="other"] .sl-legend-dot {
+    background: var(--sl-gray);
+}
+
+#statistikLaporanPage .sl-gender-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px 13px;
+
+    margin-top: 8px;
+}
+
+#statistikLaporanPage .sl-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: var(--sl-text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#statistikLaporanPage .sl-legend-dot {
+    display: block;
+    flex-shrink: 0;
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 3px;
+    background: var(--sl-gray);
+}
+
+/* =========================================================
+   11. GRAFIK STATUS CIVITAS
+   ========================================================= */
+
+#statistikLaporanPage .sl-demographic-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+#statistikLaporanPage .sl-demographic-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    min-width: 0;
+}
+
+#statistikLaporanPage .sl-demographic-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    color: var(--sl-text);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+#statistikLaporanPage .sl-demographic-label > span {
+    min-width: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#statistikLaporanPage .sl-demographic-number {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 10px;
+
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+#statistikLaporanPage .sl-demographic-number small {
+    color: var(--sl-muted);
+    font-size: 13px;
+}
+
+#statistikLaporanPage .sl-demographic-number strong {
+    min-width: 16px;
+
+    color: var(--sl-text);
+    font-size: 14px;
+    font-weight: 800;
+    text-align: right;
+}
+
+#statistikLaporanPage .sl-demographic-track {
+    width: 100%;
+    height: 7px;
+
+    border-radius: 999px;
+    background: var(--sl-track);
+    overflow: hidden;
+}
+
+#statistikLaporanPage .sl-demographic-fill {
+    display: block;
+
+    width: 0;
+    max-width: 100%;
+    height: 100%;
+
+    border-radius: inherit;
+    background: var(--sl-gray);
+    transition: width 0.35s ease;
+}
+
+#statistikLaporanPage [data-civitas-status="student"] .sl-demographic-fill {
+    background: var(--sl-green);
+}
+
+#statistikLaporanPage [data-civitas-status="lecturer"] .sl-demographic-fill {
+    background: var(--sl-red);
+}
+
+#statistikLaporanPage [data-civitas-status="staff"] .sl-demographic-fill {
+    background: var(--sl-yellow);
+}
+
+#statistikLaporanPage [data-civitas-status="other"] .sl-demographic-fill {
+    background: var(--sl-gray);
+}
+
+/* =========================================================
+   12. CATATAN DAN EMPTY STATE
+   ========================================================= */
+
+#statistikLaporanPage .sl-data-note {
+    margin: 9px 0 0;
+
+    color: var(--sl-muted);
+    font-size: 13px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+#statistikLaporanPage .sl-demographic-card > .sl-data-note {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+#statistikLaporanPage .sl-empty,
+#statistikLaporanPage .sl-demographic-empty {
+    min-width: 0;
+    margin: 0;
+    padding: 11px 12px;
+
+    border: 1px dashed var(--sl-border);
+    border-radius: 8px;
+
+    background: #FFFFFF;
+    color: var(--sl-muted);
+
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+#statistikLaporanPage .sl-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 75px;
+    text-align: center;
+}
+
+#statistikLaporanPage .sl-demographic-empty > strong {
+    display: block;
+    margin-bottom: 4px;
+
+    color: var(--sl-text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   13. SECTION REKOMENDASI SANKSI
+   ========================================================= */
+
+#statistikLaporanPage .sl-sanction-section {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 13px;
+
+    border: 1px solid var(--sl-border);
+    border-radius: 11px;
+
+    background: #FFFFFF;
+    box-shadow: none;
+}
+
+#statistikLaporanPage .sl-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    min-width: 0;
+}
+
+#statistikLaporanPage .sl-section-heading > div {
+    min-width: 0;
+}
+
+#statistikLaporanPage .sl-section-heading h2 {
+    margin: 0 0 3px;
+
+    color: var(--sl-text);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    line-height: 1.4;
+}
+
+#statistikLaporanPage .sl-section-heading p {
+    margin: 0;
+
+    color: var(--sl-muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   14. BARIS PERTAMA DAN KEDUA
+   ========================================================= */
+
+#statistikLaporanPage .sl-sanction-trend-grid,
+#statistikLaporanPage .sl-sanction-distribution-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+
+    width: 100%;
+    min-width: 0;
+    gap: 11px;
+}
+
+#statistikLaporanPage .sl-sanction-trend-card,
+#statistikLaporanPage .sl-sanction-distribution-card,
+#statistikLaporanPage .sl-sanction-detail-card {
+    min-width: 0;
+
+    border: 1px solid var(--sl-sanction-border);
+    border-radius: 10px;
+
+    background: #FFFFFF;
+    box-shadow: none;
+}
+
+#statistikLaporanPage .sl-sanction-trend-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    padding: 13px;
+}
+
+#statistikLaporanPage .sl-sanction-trend-card .sl-card-heading {
+    min-height: 0;
+    margin-bottom: 9px;
+}
+
+#statistikLaporanPage .sl-sanction-trend-card .sl-card-heading h3 {
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+#statistikLaporanPage .sl-sanction-trend-card .sl-card-heading p {
+    color: var(--sl-muted);
+    font-size: 13px;
+}
+
+/* =========================================================
+   15. KPI KECIL DI DALAM CARD GRAFIK
+   ========================================================= */
+
+#statistikLaporanPage .sl-sanction-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 7px;
+
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 8px;
+}
+
+#statistikLaporanPage .sl-sanction-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    min-width: 0;
+    min-height: 69px;
+
+    padding: 8px 9px;
+
+    border: 1px solid var(--sl-sanction-border);
+    border-radius: 8px;
+
+    background: #FFFFFF;
+}
+
+#statistikLaporanPage .sl-sanction-kpi-label {
+    display: block;
+
+    color: var(--sl-text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+#statistikLaporanPage .sl-sanction-kpi-value {
+    display: block;
+    margin-top: auto;
+
+    color: var(--sl-text);
+    font-size: clamp(20px, 1.6vw, 25px);
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+#statistikLaporanPage .sl-sanction-kpi small {
+    display: block;
+
+    color: var(--sl-muted);
+    font-size: 12px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+#statistikLaporanPage .sl-sanction-kpi[data-change="naik"] {
+    background: #F5FBF6;
+    border-color: #D3EAD8;
+}
+
+#statistikLaporanPage .sl-sanction-kpi[data-change="naik"] .sl-sanction-kpi-value {
+    color: #28633C;
+}
+
+#statistikLaporanPage .sl-sanction-kpi[data-change="turun"] {
+    background: #EAF4FF;
+    border-color: #D4E6FA;
+}
+
+#statistikLaporanPage .sl-sanction-kpi[data-change="turun"] .sl-sanction-kpi-value {
+    color: #0067C1;
+}
+
+#statistikLaporanPage .sl-sanction-kpi[data-change="tetap"],
+#statistikLaporanPage .sl-sanction-kpi[data-change="basis_nol"],
+#statistikLaporanPage .sl-sanction-kpi[data-change="tanpa_pembanding"] {
+    background: #FFFFFF;
+    border-color: var(--sl-sanction-border);
+}
+
+/* =========================================================
+   16. SVG LINE CHART
+   ========================================================= */
+
+#statistikLaporanPage .sl-sanction-chart-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    margin-top: 0;
+}
+
+#statistikLaporanPage .sl-sanction-line-chart {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    overflow: visible;
+}
+
+#statistikLaporanPage .sl-sanction-chart-gridline {
+    fill: none;
+    stroke: #DCE9F8;
+    stroke-width: 1;
+    stroke-dasharray: 4 5;
+}
+
+#statistikLaporanPage .sl-sanction-chart-axis {
+    fill: var(--sl-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    pointer-events: none;
+}
+
+/* Mahasiswa */
+
+#statistikLaporanPage .sl-sanction-chart-line[data-civitas="mahasiswa"] {
+    stroke: #78B7F5;
+}
+
+#statistikLaporanPage .sl-sanction-chart-area[data-civitas="mahasiswa"] {
+    fill: var(--sl-blue-alpha, rgba(120, 183, 245, 0.12));
+}
+
+#statistikLaporanPage .sl-sanction-chart-point[data-civitas="mahasiswa"] {
+    fill: #78B7F5;
+}
+
+/* Dosen dan Tendik */
+
+#statistikLaporanPage .sl-sanction-chart-line[data-civitas="dosen_tendik"] {
+    stroke: #B682B8;
+}
+
+#statistikLaporanPage .sl-sanction-chart-area[data-civitas="dosen_tendik"] {
+    fill: rgba(182, 130, 184, 0.12);
+}
+
+#statistikLaporanPage .sl-sanction-chart-point[data-civitas="dosen_tendik"] {
+    fill: #B682B8;
+}
+
+/* Pengaturan umum grafik */
+
+#statistikLaporanPage .sl-sanction-chart-line {
+    fill: none;
+
+    stroke-width: 2.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    vector-effect: non-scaling-stroke;
+    transition: opacity var(--sl-transition);
+}
+
+#statistikLaporanPage .sl-sanction-chart-area {
+    stroke: none;
+    pointer-events: none;
+}
+
+#statistikLaporanPage .sl-sanction-chart-point {
+    stroke: #FFFFFF;
+    stroke-width: 2;
+    cursor: default;
+
+    vector-effect: non-scaling-stroke;
+
+    transition:
+        r var(--sl-transition),
+        opacity var(--sl-transition);
+}
+
+#statistikLaporanPage .sl-sanction-chart-point:hover {
+    r: 6;
+}
+
+#statistikLaporanPage .sl-sanction-trend-note {
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+#statistikLaporanPage .sl-sanction-change-note {
+    margin-top: 4px;
+    font-size: 12px;
+}
+
+/* =========================================================
+   17. DISTRIBUSI TINGKAT SANKSI
+   ========================================================= */
+
+#statistikLaporanPage .sl-sanction-distribution-card {
+    display: flex;
+    flex-direction: column;
+    padding: 13px;
+}
+
+#statistikLaporanPage .sl-sanction-distribution-card .sl-card-heading {
+    min-height: 0;
+    margin-bottom: 9px;
+}
+
+#statistikLaporanPage .sl-sanction-distribution-card .sl-card-heading h3 {
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+#statistikLaporanPage .sl-sanction-distribution-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    margin-bottom: 11px;
+    padding: 8px 10px;
+
+    border: 1px solid var(--sl-sanction-border);
+    border-radius: 8px;
+
+    background: #FFFFFF;
+}
+
+#statistikLaporanPage .sl-sanction-distribution-total span {
+    min-width: 0;
+
+    color: var(--sl-text-secondary);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+#statistikLaporanPage .sl-sanction-distribution-total strong {
+    color: var(--sl-text);
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   18. WARNA SEMANTIK TINGKAT SANKSI
+   ========================================================= */
+
+#statistikLaporanPage [data-level="ringan"] {
+    --sl-level-color: #A9D9B0;
+    --sl-level-bg: #E8F5EB;
+    --sl-level-border: #CBE8D0;
+    --sl-level-text: #285E37;
+}
+
+#statistikLaporanPage [data-level="sedang"] {
+    --sl-level-color: #F3D98C;
+    --sl-level-bg: #FFF7DA;
+    --sl-level-border: #F0E1AD;
+    --sl-level-text: #795B20;
+}
+
+#statistikLaporanPage [data-level="berat"] {
+    --sl-level-color: #78B7F5;
+    --sl-level-bg: #FFF3E8;
+    --sl-level-border: #EBC9B0;
+    --sl-level-text: #9B3D25;
+}
+
+/* =========================================================
+   19. PROGRESS BAR TINGKAT SANKSI
+   ========================================================= */
+
+#statistikLaporanPage .sl-sanction-level-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+#statistikLaporanPage .sl-sanction-level-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    min-width: 0;
+}
+
+#statistikLaporanPage .sl-sanction-level-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+}
+
+#statistikLaporanPage .sl-sanction-level-name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    min-width: 0;
+
+    color: var(--sl-text);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+#statistikLaporanPage .sl-sanction-level-dot {
+    display: inline-block;
+    flex-shrink: 0;
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 3px;
+    background: var(--sl-level-color, var(--sl-gray));
+}
+
+#statistikLaporanPage .sl-sanction-level-value {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 9px;
+
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+#statistikLaporanPage .sl-sanction-level-value small {
+    color: var(--sl-muted);
+    font-size: 13px;
+}
+
+#statistikLaporanPage .sl-sanction-level-value strong {
+    min-width: 16px;
+
+    color: var(--sl-text);
+    font-size: 14px;
+    font-weight: 800;
+    text-align: right;
+}
+
+#statistikLaporanPage .sl-sanction-track {
+    width: 100%;
+    height: 8px;
+
+    border-radius: 999px;
+    background: #EEF2F7;
+    overflow: hidden;
+}
+
+#statistikLaporanPage .sl-sanction-fill {
+    display: block;
+
+    width: 0;
+    max-width: 100%;
+    height: 100%;
+
+    border-radius: inherit;
+    background: var(--sl-level-color, var(--sl-gray));
+
+    transition: width 0.35s ease;
+}
+
+/* =========================================================
+   20. BARIS KETIGA — DETAIL SANKSI
+   ========================================================= */
+
+#statistikLaporanPage .sl-sanction-detail-card {
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+}
+
+#statistikLaporanPage .sl-sanction-detail-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 10px;
+}
+
+#statistikLaporanPage .sl-sanction-detail-heading .sl-card-heading {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+}
+
+#statistikLaporanPage .sl-sanction-detail-heading .sl-card-heading h3 {
+    margin: 0 0 3px;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+#statistikLaporanPage .sl-sanction-detail-heading .sl-card-heading p {
+    color: var(--sl-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   21. TAB MAHASISWA DAN DOSEN/TENDIK
+   ========================================================= */
+
+#statistikLaporanPage .sl-sanction-tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    min-width: 0;
+}
+
+#statistikLaporanPage .sl-sanction-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+    padding: 7px 12px;
+
+    border: 1px solid var(--sl-sanction-border);
+    border-radius: 7px;
+
+    background: #FFFFFF;
+    color: var(--sl-text-secondary);
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background var(--sl-transition),
+        border-color var(--sl-transition),
+        color var(--sl-transition);
+}
+
+#statistikLaporanPage .sl-sanction-tab:hover:not(.is-active) {
+    background: #EAF4FF;
+    border-color: var(--sl-accent-soft);
+}
+
+#statistikLaporanPage .sl-sanction-tab.is-active,
+#statistikLaporanPage .sl-sanction-tab[aria-selected="true"] {
+    border-color: var(--sl-primary);
+    background: var(--sl-primary);
+    color: #FFFFFF;
+}
+
+/* =========================================================
+   22. TABEL DETAIL SANKSI
+   ========================================================= */
+
+#statistikLaporanPage .sl-sanction-tab-panel {
+    width: 100%;
+    min-width: 0;
+}
+
+#statistikLaporanPage .sl-sanction-table-scroll {
+    width: 100%;
+    min-width: 0;
+
+    border: 1px solid var(--sl-sanction-border);
+    border-radius: 8px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--sl-accent-soft) var(--sl-track);
+}
+
+#statistikLaporanPage .sl-sanction-detail-table {
+    width: 100%;
+    min-width: 500px;
+    table-layout: fixed;
+
+    border-collapse: collapse;
+    border-spacing: 0;
+
+    background: #FFFFFF;
+    color: var(--sl-text);
+
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#statistikLaporanPage .sl-sanction-detail-table thead {
+    background: #EAF4FF;
+}
+
+#statistikLaporanPage .sl-sanction-detail-table th,
+#statistikLaporanPage .sl-sanction-detail-table td {
+    padding: 8px 12px;
+
+    border-bottom: 1px solid #E3EDF8;
+
+    text-align: left;
+    vertical-align: middle;
+
+    overflow-wrap: anywhere;
+}
+
+#statistikLaporanPage .sl-sanction-detail-table thead th {
+    color: var(--sl-text);
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+#statistikLaporanPage .sl-sanction-detail-table th:first-child,
+#statistikLaporanPage .sl-sanction-detail-table td:first-child {
+    width: 48px;
+    text-align: center;
+}
+
+/* Lebar kolom identik untuk kedua tab Detail Sanksi. */
+#statistikLaporanPage .sl-sanction-detail-table thead th:nth-child(3) {
+    width: 35%;
+}
+
+#statistikLaporanPage .sl-sanction-detail-table th:last-child,
+#statistikLaporanPage .sl-sanction-detail-table td:last-child {
+    width: 125px;
+    text-align: center;
+}
+
+#statistikLaporanPage .sl-sanction-detail-table tbody tr {
+    background: #FFFFFF;
+    transition: background var(--sl-transition);
+}
+
+#statistikLaporanPage .sl-sanction-detail-table tbody tr:nth-child(even) {
+    background: #F7FAFE;
+}
+
+#statistikLaporanPage .sl-sanction-detail-table tbody tr:hover {
+    background: #EDF6FF;
+}
+
+#statistikLaporanPage .sl-sanction-detail-table tbody td {
+    color: var(--sl-text-secondary);
+    font-size: 14px;
+}
+
+#statistikLaporanPage .sl-sanction-table-count {
+    color: var(--sl-text);
+    font-size: 13px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+#statistikLaporanPage .sl-sanction-detail-table tfoot {
+    background: #EAF4FF;
+}
+
+#statistikLaporanPage .sl-sanction-detail-table tfoot th,
+#statistikLaporanPage .sl-sanction-detail-table tfoot td {
+    border-bottom: none;
+
+    color: var(--sl-text);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+#statistikLaporanPage .sl-sanction-detail-table tfoot td strong {
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   23. BADGE TINGKAT SANKSI
+   ========================================================= */
+
+#statistikLaporanPage .sl-sanction-level-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 72px;
+    max-width: 100%;
+
+    padding: 4px 9px;
+
+    border: 1px solid var(--sl-level-border, var(--sl-border));
+    border-radius: 20px;
+
+    background: var(--sl-level-bg, #FFFFFF);
+    color: var(--sl-level-text, var(--sl-text));
+
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: center;
+}
+
+/* =========================================================
+   24. RINGKASAN HASIL PENANGANAN LAINNYA
+   ========================================================= */
+
+#statistikLaporanPage .sl-sanction-other-results {
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px 14px;
+
+    border: 1px solid var(--sl-sanction-border);
+    border-radius: 9px;
+
+    background: #FFFFFF;
+}
+
+#statistikLaporanPage .sl-sanction-other-heading {
+    margin-bottom: 9px;
+}
+
+#statistikLaporanPage .sl-sanction-other-heading h3 {
+    margin: 0 0 3px;
+
+    color: var(--sl-text);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+#statistikLaporanPage .sl-sanction-other-heading p {
+    margin: 0;
+
+    color: var(--sl-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#statistikLaporanPage .sl-sanction-other-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+#statistikLaporanPage .sl-sanction-other-card {
+    min-width: 0;
+    padding: 10px 11px;
+
+    border: 1px solid var(--sl-sanction-border);
+    border-radius: 8px;
+
+    background: #FFFFFF;
+}
+
+#statistikLaporanPage .sl-sanction-other-title {
+    display: block;
+    margin-bottom: 7px;
+
+    color: var(--sl-text);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+#statistikLaporanPage .sl-sanction-other-values {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+}
+
+#statistikLaporanPage .sl-sanction-other-values > div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    min-width: 0;
+    min-height: 59px;
+
+    padding: 8px;
+
+    border: 1px solid #CBDFD0;
+    border-radius: 7px;
+
+    background: #F4FAF5;
+}
+
+#statistikLaporanPage .sl-sanction-other-values > div[data-outcome="tidak_dapat_ditindaklanjuti"] {
+    border-color: #D9DDE2;
+    background: #F5F6F7;
+}
+
+#statistikLaporanPage .sl-sanction-other-values span {
+    color: var(--sl-text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+#statistikLaporanPage .sl-sanction-other-values strong {
+    display: block;
+    margin-top: auto;
+
+    color: var(--sl-text);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   25. INFORMASI CAKUPAN DATA
+   ========================================================= */
+
+#statistikLaporanPage .sl-sanction-data-coverage {
+    width: 100%;
+    min-width: 0;
+
+    padding: 10px 13px;
+
+    border: 1px solid var(--sl-sanction-border);
+    border-radius: 8px;
+
+    background: #FFFFFF;
+}
+
+#statistikLaporanPage .sl-sanction-data-coverage h3 {
+    margin: 0 0 5px;
+
+    color: var(--sl-text);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+#statistikLaporanPage .sl-sanction-data-coverage p {
+    margin: 4px 0;
+
+    color: var(--sl-text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#statistikLaporanPage .sl-sanction-data-coverage strong {
+    color: var(--sl-text);
+    font-weight: 800;
+}
+
+#statistikLaporanPage .sl-sanction-coverage-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 13px;
+
+    margin: 7px 0;
+}
+
+#statistikLaporanPage .sl-sanction-coverage-list > span {
+    color: var(--sl-text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   26. RESPONSIVE — DESKTOP BESAR
+   ========================================================= */
+
+@media (min-width: 1500px) {
+    #statistikLaporanPage {
+        --sl-gap: 13px;
+    }
+
+    #statistikLaporanPage .sl-sanction-trend-grid,
+    #statistikLaporanPage .sl-sanction-distribution-grid {
+        gap: 13px;
+    }
+
+    #statistikLaporanPage .sl-sanction-trend-card,
+    #statistikLaporanPage .sl-sanction-distribution-card {
+        padding: 15px;
+    }
+}
+
+/* =========================================================
+   27. RESPONSIVE — LAPTOP
+   ========================================================= */
+
+@media (max-width: 1350px) {
+    #statistikLaporanPage {
+        --sl-gap: 10px;
+    }
+
+    #statistikLaporanPage .sl-card {
+        padding: 13px;
+    }
+
+    #statistikLaporanPage .sl-kpi {
+        padding: 10px 12px;
+    }
+
+    #statistikLaporanPage .sl-sanction-trend-card,
+    #statistikLaporanPage .sl-sanction-distribution-card,
+    #statistikLaporanPage .sl-sanction-detail-card {
+        padding: 12px;
+    }
+
+    #statistikLaporanPage .sl-sanction-kpi {
+        min-height: 65px;
+        padding: 7px 8px;
+    }
+
+    #statistikLaporanPage .sl-sanction-kpi-grid {
+        gap: 6px;
+    }
+
+    #statistikLaporanPage .sl-sanction-level-list {
+        gap: 10px;
+    }
+}
+
+/* =========================================================
+   28. RESPONSIVE — TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+    #statistikLaporanPage .sl-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #statistikLaporanPage .sl-grid-two:not(
+        .sl-sanction-trend-grid
+    ):not(
+        .sl-sanction-distribution-grid
+    ) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #statistikLaporanPage .sl-annual-card,
+    #statistikLaporanPage .sl-category-card {
+        min-height: auto;
+    }
+
+    #statistikLaporanPage .sl-sanction-detail-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #statistikLaporanPage .sl-sanction-tabs {
+        width: 100%;
+    }
+
+    #statistikLaporanPage .sl-sanction-tab {
+        flex: 1;
+    }
+
+    #statistikLaporanPage .sl-month-plot {
+        height: 125px;
+    }
+}
+
+/* =========================================================
+   29. RESPONSIVE — TABLET KECIL DAN HANDPHONE
+   ========================================================= */
+
+@media (max-width: 680px) {
+    #statistikLaporanPage {
+        --sl-gap: 10px;
+        padding-bottom: 16px;
+    }
+
+    #statistikLaporanPage .sl-hero {
+        padding: 15px;
+        border-radius: 9px;
+    }
+
+    #statistikLaporanPage .sl-hero h1 {
+        font-size: 25px;
+    }
+
+    #statistikLaporanPage .sl-hero p {
+        font-size: 14px;
+    }
+
+    #statistikLaporanPage .sl-period {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 9px;
+        padding: 11px;
+    }
+
+    #statistikLaporanPage .sl-period h2 {
+        font-size: 17px;
+    }
+
+    #statistikLaporanPage .sl-period-form {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    #statistikLaporanPage .sl-period-form select {
+        flex: 1;
+        min-width: 110px;
+    }
+
+    #statistikLaporanPage .sl-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    #statistikLaporanPage .sl-kpi {
+        min-height: 77px;
+        padding: 10px;
+    }
+
+    #statistikLaporanPage .sl-kpi-label {
+        font-size: 14px;
+    }
+
+    #statistikLaporanPage .sl-kpi-value {
+        font-size: 28px;
+    }
+
+    #statistikLaporanPage .sl-kpi-description {
+        font-size: 13px;
+    }
+
+    #statistikLaporanPage .sl-card {
+        padding: 12px;
+        border-radius: 9px;
+    }
+
+    #statistikLaporanPage .sl-card-heading h2,
+    #statistikLaporanPage .sl-card-heading h3 {
+        font-size: 17px;
+    }
+
+    #statistikLaporanPage .sl-month-chart {
+        min-width: 540px;
+        gap: 7px;
+    }
+
+    #statistikLaporanPage .sl-month-plot {
+        height: 115px;
+    }
+
+    #statistikLaporanPage .sl-sanction-section {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    #statistikLaporanPage .sl-section-heading h2 {
+        font-size: 18px;
+    }
+
+    #statistikLaporanPage .sl-section-heading p {
+        font-size: 13px;
+    }
+
+    #statistikLaporanPage .sl-sanction-trend-grid,
+    #statistikLaporanPage .sl-sanction-distribution-grid,
+    #statistikLaporanPage .sl-sanction-other-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #statistikLaporanPage .sl-sanction-trend-card,
+    #statistikLaporanPage .sl-sanction-distribution-card,
+    #statistikLaporanPage .sl-sanction-detail-card {
+        padding: 12px;
+    }
+
+    #statistikLaporanPage .sl-sanction-kpi {
+        min-height: 65px;
+    }
+
+    #statistikLaporanPage .sl-sanction-kpi-label {
+        font-size: 12px;
+    }
+
+    #statistikLaporanPage .sl-sanction-kpi-value {
+        font-size: 23px;
+    }
+
+    #statistikLaporanPage .sl-sanction-chart-wrapper {
+        min-height: 0;
+    }
+
+    #statistikLaporanPage .sl-sanction-detail-heading {
+        align-items: stretch;
+    }
+
+    #statistikLaporanPage .sl-sanction-tabs {
+        gap: 6px;
+    }
+
+    #statistikLaporanPage .sl-sanction-tab {
+        min-width: 0;
+        padding: 7px 9px;
+
+        font-size: 13px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    #statistikLaporanPage .sl-sanction-other-values {
+        gap: 7px;
+    }
+
+    #statistikLaporanPage .sl-sanction-detail-table {
+        min-width: 480px;
+    }
+}
+
+/* =========================================================
+   30. RESPONSIVE — HANDPHONE KECIL
+   ========================================================= */
+
+@media (max-width: 380px) {
+    #statistikLaporanPage .sl-kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #statistikLaporanPage .sl-period-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #statistikLaporanPage .sl-period-form select {
+        width: 100%;
+    }
+
+    #statistikLaporanPage .sl-sanction-kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #statistikLaporanPage .sl-sanction-other-values {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #statistikLaporanPage .sl-demographic-number,
+    #statistikLaporanPage .sl-sanction-level-value {
+        gap: 7px;
+    }
+}
+
+/* =========================================================
+   31. AKSESIBILITAS — REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    #statistikLaporanPage *,
+    #statistikLaporanPage *::before,
+    #statistikLaporanPage *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* Layout Divisi Penanganan dan Divisi Riset - khusus Statistik Laporan */
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"]))
+{ --sl-nav-height: 70px; --sl-side-width: 16%; --sl-main-padding: 0 27px 22px; background: #fff; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .dashboard-container { width: 100%; min-width: 0; background: #fff; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .dashboard-main { min-width: 0; margin-top: 0; padding: var(--sl-main-padding); background: #fff; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .dashboard-navbar { display:flex; align-items:center; justify-content:space-between; gap:16px; width:100%; height:var(--sl-nav-height); min-height:var(--sl-nav-height); padding:10px 28px; background:#fff; border-bottom:1px solid #DCEAF9; box-shadow:none; box-sizing:border-box; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) :is(.navbar-brand-area,.dashboard-brand) { display:flex; align-items:center; gap:10px; min-width:0; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .dashboard-brand { text-decoration:none; white-space:nowrap; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .dashboard-logo { width:36px; height:36px; flex-shrink:0; object-fit:contain; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .dashboard-brand > span { background:linear-gradient(90deg,#0067C1,#00315B); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; font-size: 22px; font-weight:800; letter-spacing:-.6px; line-height:1.2; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .brand-dot { display:none; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .navbar-right { display:flex; align-items:center; justify-content:flex-end; gap:20px; min-width:0; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .navbar-role { display:flex; align-items:center; gap:10px; min-width:0; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .role-avatar { display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; flex-shrink:0; background:#0067C1; color:#fff; border:0; border-radius:50%; font-size: 16px; font-weight:700; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .navbar-role strong { display:block; margin:0; color:#08183F; font-size: 14px; font-weight:700; line-height:1.4; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .navbar-role small { display:block; margin-top:2px; color:#66758D; font-size: 12px; font-weight:500; line-height:1.4; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .navbar-right form { margin:0; flex-shrink:0; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .logout-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-width:88px; min-height:36px; padding:8px 15px; background:#0067C1; color:#fff; border:1px solid #0067C1; border-radius:11px; font-size: 14px; font-weight:700; cursor:pointer; white-space:nowrap; box-shadow:none; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .logout-button:not(:has(svg))::after { content:'→'; font-size: 16px; line-height:1; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .logout-button:hover { background:#003F7E; border-color:#003F7E; color:#fff; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .dashboard-sidebar { display:flex; flex-direction:column; padding:26px 15px 28px; background:linear-gradient(110deg,#0067C1 25%,#00315B 100%); color:#fff; border:0; border-radius:0 18px 0 0; box-sizing:border-box; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .sidebar-label { margin:0 0 18px; padding:0 14px; color:#fff; font-size: 12px; font-weight:800; letter-spacing:.5px; line-height:1.5; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .sidebar-menu { display:flex; flex-direction:column; gap:7px; width:100%; min-width:0; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .sidebar-link { display:flex; align-items:center; gap:10px; width:100%; min-width:0; min-height:48px; padding:10px 14px; background:transparent; color:#fff; border:0; border-radius:10px; font-size: 14px; font-weight:600; line-height:1.5; text-decoration:none; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .sidebar-link > span:last-child { color:inherit; min-width:0; white-space:normal; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .sidebar-link:hover { background:#EAF4FF; color:#0067C1; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .sidebar-link:is(.active,[aria-current="page"],[href*="/statistik-laporan"]) { background:#D6EAFE; color:#0067C1; font-weight:700; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .sidebar-link.active::before { content:none; display:none; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .sidebar-bottom { margin-top:auto; padding:24px 13px 0; color:#fff; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .sidebar-bottom p { margin:0 0 15px; color:#fff; font-size: 13px; font-weight:500; line-height:1.75; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .sidebar-small-line { width:35px; height:3px; background:#fff; border-radius:99px; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .sidebar-heart, body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .dashboard-sidebar::before, body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .dashboard-sidebar::after { display:none; content:none; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .sidebar-link[href$="/dashboard"] { --sl-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 11 10-9 10 9M5 10v11h5v-7h4v7h5V10'/%3E%3C/svg%3E"); }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .sidebar-link[href*="/data-pengaduan"] { --sl-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h8'/%3E%3C/svg%3E"); }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .sidebar-link[href*="/monitoring-penanganan"] { --sl-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 18 9 11l4 4 8-10M15 5h6v6M3 22h18'/%3E%3C/svg%3E"); }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .sidebar-link[href*="/dashboard/konsultasi"] { --sl-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M2 21v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3zM17 3a4 4 0 0 1 0 8M19 14a5 5 0 0 1 3 4v3h-3'/%3E%3C/svg%3E"); }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .sidebar-link[href*="/statistik-laporan"] { --sl-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v18h18M8 17v-5m5 5V8m5 9V4'/%3E%3C/svg%3E"); }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .sidebar-link:is([href$="/dashboard"],[href*="/data-pengaduan"],[href*="/monitoring-penanganan"],[href*="/dashboard/konsultasi"],[href*="/statistik-laporan"]) .sidebar-icon { display:none; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .sidebar-link:is([href$="/dashboard"],[href*="/data-pengaduan"],[href*="/monitoring-penanganan"],[href*="/dashboard/konsultasi"],[href*="/statistik-laporan"])::after { content:""; display:block; position:static; order:-1; width:19px; height:19px; flex-shrink:0; background-color:currentColor; mask:var(--sl-menu-icon) center/contain no-repeat; -webkit-mask:var(--sl-menu-icon) center/contain no-repeat; pointer-events:none; transform:none; }
+body:is(.role-divisi-penanganan, .role-divisi-riset) #statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"]) .sl-period { border-radius:13px; box-shadow:0 3px 12px rgba(0,103,193,.045); }
+body:is(.role-divisi-penanganan, .role-divisi-riset) #statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"]) .sl-period-form select { border-color:#A9CFFF; appearance:none; padding-right:34px; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230067C1' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 10px center/14px no-repeat; }
+body:is(.role-divisi-penanganan, .role-divisi-riset) #statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"]) .sl-period-form select:focus { border-color:#0067C1; }
+body:is(.role-divisi-penanganan, .role-divisi-riset) #statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"]) .sl-kpi { min-height:86px; padding:13px 17px; border-radius:13px; box-shadow:0 3px 12px rgba(0,103,193,.045); }
+body:is(.role-divisi-penanganan, .role-divisi-riset) #statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"]) .sl-card { box-shadow:0 3px 12px rgba(0,103,193,.045); }
+body:is(.role-divisi-penanganan, .role-divisi-riset) #statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"]) .sl-annual-fill, body:is(.role-divisi-penanganan, .role-divisi-riset) #statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"]) .sl-annual-fill[data-selected="true"] { background:#78B7F5; }
+body:is(.role-divisi-penanganan, .role-divisi-riset) #statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"]) .sl-sanction-detail-table thead { background:linear-gradient(180deg,#C1EBFF,#9DDEFA); }
+body:is(.role-divisi-penanganan, .role-divisi-riset) #statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"]) .sl-sanction-detail-table thead th { background:transparent; }
+@media(min-width:1025px) {
+ body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .dashboard-container { display:flex; align-items:stretch; min-height:calc(100dvh - var(--sl-nav-height)); }
+ body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .dashboard-sidebar { flex:0 0 var(--sl-side-width); width:var(--sl-side-width); min-width:0; min-height:calc(100dvh - var(--sl-nav-height)); }
+ body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .dashboard-main { flex:1 1 0; width:auto; max-width:calc(100% - var(--sl-side-width)); }
+}
+@media(min-width:1025px) and (max-width:1366px) { body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) { --sl-side-width:max(220px,16%); --sl-main-padding:0 20px 22px; } body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .dashboard-sidebar { padding:26px 15px 28px; } body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .sidebar-link { padding:10px 14px; font-size: 14px; } }
+@media(max-width:1024px) { body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) { --sl-main-padding:0 16px 20px; } body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .dashboard-navbar { padding:10px 18px; } }
+@media(max-width:768px) { body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) { --sl-nav-height:64px; --sl-main-padding:0 14px 20px; } body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .dashboard-navbar { padding:10px 12px; gap:9px; } body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .dashboard-logo { width:32px; height:32px; } body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .dashboard-brand > span { font-size: 19px; } body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .navbar-right { gap:8px; } body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .navbar-role > div:not(.role-avatar) { display:none; } body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .role-avatar { width:34px; height:34px; } body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .logout-button { min-width:0; min-height:34px; padding:7px 10px; } body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .dashboard-sidebar { border-radius:0; } }
+@media(max-width:680px) { body:is(.role-divisi-penanganan, .role-divisi-riset) #statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"]) .sl-hero { min-height:112px; padding:17px 18px; border-radius:13px; } body:is(.role-divisi-penanganan, .role-divisi-riset) #statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"]) .sl-hero h1 { font-size: 25px; } body:is(.role-divisi-penanganan, .role-divisi-riset) #statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"]) .sl-kpi { min-height:78px; padding:11px 12px; } }
+@media(max-width:480px) { body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .role-avatar { display:none; } body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .dashboard-brand > span { font-size: 16px; } body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage:is([data-role="divisi_penanganan"], [data-role="divisi_riset"])) .dashboard-logo { width:28px; height:28px; } }
+
+/* =========================================================
+   DISTRIBUSI PENGADUAN BERDASARKAN UNIT AKADEMIK
+   ========================================================= */
+
+#statistikLaporanPage .sl-unit-section {
+    min-width: 0;
+    border: 1px solid #CFE2F7;
+    border-radius: var(--sl-radius);
+    background: #EAF4FF;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+#statistikLaporanPage .sl-unit-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 0;
+}
+
+#statistikLaporanPage .sl-unit-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    color: var(--sl-primary);
+    background: #D6EAFE;
+    border-radius: 9px;
+}
+
+#statistikLaporanPage .sl-unit-heading-copy {
+    flex: 1 1 230px;
+    min-width: 0;
+}
+
+#statistikLaporanPage .sl-unit-heading h2 {
+    margin: 0 0 2px;
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 800;
+}
+
+#statistikLaporanPage .sl-unit-heading p,
+#statistikLaporanPage .sl-unit-note {
+    margin: 0;
+    color: var(--sl-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#statistikLaporanPage .sl-unit-source {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#statistikLaporanPage .sl-unit-source select {
+    min-height: 34px;
+    padding: 6px 10px;
+    border: 1px solid #CFE2F7;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--sl-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+#statistikLaporanPage .sl-unit-card {
+    min-height: 205px;
+    gap: 9px;
+}
+
+#statistikLaporanPage .sl-unit-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#statistikLaporanPage .sl-unit-card-heading h3 {
+    flex: 1 1 145px;
+    min-width: 0;
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+#statistikLaporanPage .sl-unit-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    max-width: 100%;
+}
+
+#statistikLaporanPage .sl-unit-tab {
+    min-height: 30px;
+    padding: 6px 10px;
+    border: 1px solid #CFE2F7;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--sl-text);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background var(--sl-transition), color var(--sl-transition);
+}
+
+#statistikLaporanPage .sl-unit-tab:hover {
+    background: #EAF4FF;
+}
+
+#statistikLaporanPage .sl-unit-tab.is-active {
+    border-color: var(--sl-primary);
+    background: var(--sl-primary);
+    color: #fff;
+}
+
+#statistikLaporanPage .sl-unit-subtitle {
+    margin: 0 0 9px;
+    color: var(--sl-muted);
+    font-size: 13px;
+}
+
+#statistikLaporanPage .sl-unit-chart {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+#statistikLaporanPage .sl-unit-row,
+#statistikLaporanPage .sl-unit-axis {
+    display: grid;
+    grid-template-columns: minmax(0, 43%) minmax(0, 1fr) minmax(24px, auto);
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+#statistikLaporanPage .sl-unit-label {
+    color: var(--sl-text);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#statistikLaporanPage .sl-unit-plot {
+    height: 10px;
+    background: #EEF2F7;
+    border-radius: 5px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+#statistikLaporanPage .sl-unit-bar {
+    display: block;
+    width: var(--sl-unit-width, 0%);
+    max-width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #78B7F5, #3F92DF);
+}
+
+#statistikLaporanPage .sl-unit-row strong {
+    color: var(--sl-text);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+#statistikLaporanPage .sl-unit-axis {
+    margin-top: 7px;
+    font-size: 13px;
+    color: var(--sl-muted);
+}
+
+#statistikLaporanPage .sl-unit-axis > span:nth-child(2) {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--sl-border);
+    padding-top: 3px;
+}
+
+@media (max-width: 900px) {
+    #statistikLaporanPage .sl-unit-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 680px) {
+    #statistikLaporanPage .sl-unit-section {
+        padding: 10px;
+    }
+
+    #statistikLaporanPage .sl-unit-source {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    #statistikLaporanPage .sl-unit-card {
+        min-height: 0;
+    }
+}
+
+/* Keterbacaan: ruang untuk teks dan kontrol yang diperbesar. */
+#statistikLaporanPage .sl-month-count { line-height: 19px; }
+#statistikLaporanPage :is(.sl-period-form select, .sl-filter-button, .sl-unit-source select, .sl-unit-tab, .sl-sanction-tab) { min-height: 40px; }
+#statistikLaporanPage .sl-sanction-detail-table th,
+#statistikLaporanPage .sl-sanction-detail-table td { padding: 10px 12px; }
+#statistikLaporanPage .sl-sanction-detail-table { min-width: 560px; }
+#statistikLaporanPage .sl-sanction-kpi { min-height: 82px; }
+#statistikLaporanPage .sl-month-name { white-space: normal; overflow-wrap: normal; }
+#statistikLaporanPage .sl-unit-label { line-height: 1.45; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage) .sidebar-link { min-height: 48px; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage) .sidebar-label { letter-spacing: .5px; }
+@media (max-width: 680px) {
+    #statistikLaporanPage .sl-kpi-description { font-size: 12px; }
+    #statistikLaporanPage .sl-period-form select,
+    #statistikLaporanPage .sl-unit-source select { font-size: 16px; }
+}
+
+/* Standar tipografi sidebar lintas halaman. */
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage) .sidebar-link { box-sizing: border-box; }
+body:is(.role-divisi-penanganan, .role-divisi-riset):has(#statistikLaporanPage) .sidebar-link > span:last-child { font-size: inherit; line-height: inherit; font-weight: inherit; letter-spacing: normal; }
+
+/* Standar dimensi banner lintas halaman (acuan Dashboard Penanganan). */
+body:is(.role-divisi-penanganan,.role-divisi-riset):has(#statistikLaporanPage) { --cc-banner-height: 128px; --cc-banner-padding: 22px 26px; --cc-banner-radius: 17px; --cc-banner-title: 28px; --cc-content-gutter: 27px; --cc-sidebar-width: 16%; }
+body:is(.role-divisi-penanganan,.role-divisi-riset):has(#statistikLaporanPage) .dashboard-main { box-sizing: border-box; margin-top: 0 !important; padding: 0 var(--cc-content-gutter) 22px !important; min-width: 0; }
+body:is(.role-divisi-penanganan,.role-divisi-riset):has(#statistikLaporanPage) #statistikLaporanPage .sl-hero { box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; height: auto; min-height: var(--cc-banner-height) !important; padding: var(--cc-banner-padding) !important; margin: 0 !important; border: none; border-radius: var(--cc-banner-radius) !important; }
+body:is(.role-divisi-penanganan,.role-divisi-riset):has(#statistikLaporanPage) #statistikLaporanPage .sl-hero h1 { font-size: var(--cc-banner-title) !important; line-height: 1.25; margin: 0 0 7px; }
+body:is(.role-divisi-penanganan,.role-divisi-riset):has(#statistikLaporanPage) #statistikLaporanPage .sl-hero p { font-size: 14px !important; line-height: 1.6; margin: 0; }
+body:is(.role-divisi-penanganan,.role-divisi-riset):has(#statistikLaporanPage) #statistikLaporanPage .sl-hero .hero-eyebrow { font-size: 11px; line-height: 1.5; }
+@media (min-width: 1025px) {
+    body:is(.role-divisi-penanganan,.role-divisi-riset):has(#statistikLaporanPage) .dashboard-sidebar { box-sizing: border-box; flex: 0 0 var(--cc-sidebar-width) !important; width: var(--cc-sidebar-width) !important; min-width: 0; }
+    body:is(.role-divisi-penanganan,.role-divisi-riset):has(#statistikLaporanPage) .dashboard-main { flex: 1 1 0; width: auto; max-width: calc(100% - var(--cc-sidebar-width)) !important; }
+}
+@media (min-width: 1025px) and (max-width: 1366px) { body:is(.role-divisi-penanganan,.role-divisi-riset):has(#statistikLaporanPage) { --cc-sidebar-width: max(220px, 16%); --cc-content-gutter: 20px; } }
+@media (max-width: 1024px) { body:is(.role-divisi-penanganan,.role-divisi-riset):has(#statistikLaporanPage) { --cc-content-gutter: 16px; } }
+@media (max-width: 768px) { body:is(.role-divisi-penanganan,.role-divisi-riset):has(#statistikLaporanPage) { --cc-content-gutter: 14px; --cc-banner-height: 115px; --cc-banner-padding: 18px 20px; --cc-banner-title: 25px; --cc-banner-radius: 13px; } }
+@media (max-width: 480px) { body:is(.role-divisi-penanganan,.role-divisi-riset):has(#statistikLaporanPage) { --cc-content-gutter: 12px; --cc-banner-height: 110px; --cc-banner-padding: 17px 18px; --cc-banner-title: 22px; } }
+
+body:is(.role-divisi-penanganan,.role-divisi-riset):has(#statistikLaporanPage) #statistikLaporanPage { gap: 12px; }
