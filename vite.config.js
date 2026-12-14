@@ -1,3 +1,4 @@
+
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
 import { bunny } from 'laravel-vite-plugin/fonts';
@@ -25,6 +26,7 @@ export default defineConfig({
 
                 // Register
                 'resources/css/register.css',
+                'resources/js/register.js',
 
                 // Pengaduan
                 'resources/css/pengaduan.css',
