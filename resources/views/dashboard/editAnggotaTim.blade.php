@@ -58,7 +58,8 @@
         $pathFotoAnggota = $anggota->foto_path ?? null;
 
         $urlFotoAnggota = $pathFotoAnggota
-            ? \Illuminate\Support\Facades\Storage::disk('public')->url($pathFotoAnggota)
+            ? \Illuminate\Support\Facades\Storage::disk('b2_photos')
+                ->temporaryUrl($pathFotoAnggota, now()->addMinutes(30))
             : null;
 
         $hapusFotoLama = (string) old('hapus_foto', '0') === '1';

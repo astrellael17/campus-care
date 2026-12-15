@@ -81,7 +81,7 @@
 
             <p>
                 Dapatkan dukungan dan pendampingan dari
-                tim konseling CampusCare. Pilih jadwal,
+                tim pendamping CampusCare. Pilih jadwal,
                 daftarkan diri, dan pantau status
                 permohonan Anda di sini.
             </p>
@@ -368,8 +368,8 @@
                                         $anggota?->foto_path;
 
                                     $fotoUrl = filled($fotoPath)
-                                        ? \Illuminate\Support\Facades\Storage::disk('public')
-                                            ->url($fotoPath)
+                                        ? \Illuminate\Support\Facades\Storage::disk('b2_photos')
+                                            ->temporaryUrl($fotoPath, now()->addMinutes(30))
                                         : null;
 
                                     // ==============================

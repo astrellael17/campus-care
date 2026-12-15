@@ -1155,8 +1155,8 @@
                         ?->foto_path;
 
                 $pendampingFotoUrl = $pendampingFotoPath
-                    ? \Illuminate\Support\Facades\Storage::disk('public')
-                        ->url($pendampingFotoPath)
+                    ? \Illuminate\Support\Facades\Storage::disk('b2_photos')
+                        ->temporaryUrl($pendampingFotoPath, now()->addMinutes(30))
                     : null;
 
                 $pencatatDetail =
@@ -2254,7 +2254,7 @@
 
                                                 @if ($anggota->foto_path)
                                                     <img
-                                                        src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($anggota->foto_path) }}"
+                                                        src="{{ \Illuminate\Support\Facades\Storage::disk('b2_photos')->temporaryUrl($anggota->foto_path, now()->addMinutes(30)) }}"
                                                         alt="Foto {{ $anggota->nama_lengkap }}"
                                                         class="mk-member-avatar-image"
                                                         loading="lazy"

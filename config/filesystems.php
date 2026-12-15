@@ -6,11 +6,6 @@ return [
     |--------------------------------------------------------------------------
     | Default Filesystem Disk
     |--------------------------------------------------------------------------
-    |
-    | Here you may specify the default filesystem disk that should be used
-    | by the framework. The "local" disk, as well as a variety of cloud
-    | based disks are available to your application for file storage.
-    |
     */
 
     'default' => env('FILESYSTEM_DISK', 'local'),
@@ -19,16 +14,13 @@ return [
     |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
-    |
-    | Below you may configure as many filesystem disks as necessary, and you
-    | may even configure multiple disks for the same driver. Examples for
-    | most supported storage drivers are configured here for reference.
-    |
-    | Supported drivers: "local", "ftp", "sftp", "s3"
-    |
     */
 
     'disks' => [
+
+        // ==========================================
+        // PENYIMPANAN LOKAL PRIVAT
+        // ==========================================
 
         'local' => [
             'driver' => 'local',
@@ -38,6 +30,10 @@ return [
             'report' => false,
         ],
 
+        // ==========================================
+        // PENYIMPANAN LOKAL PUBLIK
+        // ==========================================
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
@@ -46,6 +42,10 @@ return [
             'throw' => false,
             'report' => false,
         ],
+
+        // ==========================================
+        // AWS S3
+        // ==========================================
 
         's3' => [
             'driver' => 's3',
@@ -60,17 +60,32 @@ return [
             'report' => false,
         ],
 
+        // ==========================================
+        // BACKBLAZE B2 - FOTO ANGGOTA PENDAMPING
+        // ==========================================
+
+        'b2_photos' => [
+            'driver' => 's3',
+            'key' => env('B2_PHOTOS_KEY_ID'),
+            'secret' => env('B2_PHOTOS_APPLICATION_KEY'),
+            'region' => env('B2_PHOTOS_REGION', 'us-east-005'),
+            'bucket' => env('B2_PHOTOS_BUCKET', 'campuscare-photos'),
+            'endpoint' => env(
+                'B2_PHOTOS_ENDPOINT',
+                'https://s3.us-east-005.backblazeb2.com'
+            ),
+            'use_path_style_endpoint' => true,
+            'visibility' => 'private',
+            'throw' => true,
+            'report' => false,
+        ],
+
     ],
 
     /*
     |--------------------------------------------------------------------------
     | Symbolic Links
     |--------------------------------------------------------------------------
-    |
-    | Here you may configure the symbolic links that will be created when the
-    | `storage:link` Artisan command is executed. The array keys should be
-    | the locations of the links and the values should be their targets.
-    |
     */
 
     'links' => [

@@ -38,6 +38,21 @@ class ManajemenKonsultasiController extends Controller
 
     private const TIMEZONE = 'Asia/Jakarta';
 
+    private const DISK_FOTO = 'b2_photos';
+
+    // Pembersihan foto tidak boleh menutupi error transaksi atau
+    // menggagalkan respons setelah perubahan database berhasil.
+    private function hapusFileFoto(string $path): void
+    {
+        try {
+            if (!Storage::disk(self::DISK_FOTO)->delete($path)) {
+                throw new \RuntimeException('Foto anggota gagal dihapus dari penyimpanan.');
+            }
+        } catch (Throwable $exception) {
+            report($exception);
+        }
+    }
+
     // ==================================================
     // 2. HAK AKSES
     // ==================================================
@@ -299,7 +314,7 @@ class ManajemenKonsultasiController extends Controller
             if ($fileFoto) {
                 $fotoPath = $fileFoto->store(
                     'anggota-konseling',
-                    'public'
+                    self::DISK_FOTO
                 );
 
                 if (!$fotoPath) {
@@ -316,9 +331,7 @@ class ManajemenKonsultasiController extends Controller
             });
         } catch (Throwable $exception) {
             if ($fotoPath) {
-                Storage::disk('public')->delete(
-                    $fotoPath
-                );
+                $this->hapusFileFoto($fotoPath);
             }
 
             throw $exception;
@@ -438,7 +451,7 @@ class ManajemenKonsultasiController extends Controller
             if ($fileFoto) {
                 $fotoPathBaru = $fileFoto->store(
                     'anggota-konseling',
-                    'public'
+                    self::DISK_FOTO
                 );
 
                 if (!$fotoPathBaru) {
@@ -475,9 +488,7 @@ class ManajemenKonsultasiController extends Controller
             );
         } catch (Throwable $exception) {
             if ($fotoPathBaru) {
-                Storage::disk('public')->delete(
-                    $fotoPathBaru
-                );
+                $this->hapusFileFoto($fotoPathBaru);
             }
 
             throw $exception;
@@ -488,9 +499,7 @@ class ManajemenKonsultasiController extends Controller
             && ($fotoPathBaru !== null || $hapusFoto)
             && $fotoPathLama !== $fotoPathBaru
         ) {
-            Storage::disk('public')->delete(
-                $fotoPathLama
-            );
+            $this->hapusFileFoto($fotoPathLama);
         }
 
         return redirect()
@@ -571,9 +580,7 @@ class ManajemenKonsultasiController extends Controller
         );
 
         if (!empty($hasil['foto_path'])) {
-            Storage::disk('public')->delete(
-                $hasil['foto_path']
-            );
+            $this->hapusFileFoto($hasil['foto_path']);
         }
 
         return redirect()
