@@ -2144,79 +2144,89 @@ body.campuscare-beranda .cc-navbar .cc-navbar-logout {
 }
 
 
-/* ============================================================
-   BERANDA — LAYOUT REFERENSI FINAL
-   ============================================================ */
-.campuscare-beranda .beranda-hero-section {padding-top:32px;}
-.campuscare-beranda .beranda-hero-photo-frame {aspect-ratio:1.82;}
-.campuscare-beranda .beranda-benefits-section,
-.campuscare-beranda .beranda-services-section,
-.campuscare-beranda .beranda-flow-section {padding-top:28px;}
-.campuscare-beranda .beranda-benefits {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4fr);padding:20px 24px;min-height:112px;border-radius:20px;background:linear-gradient(110deg,#003653,#00577f);}
-.campuscare-beranda .beranda-benefits-heading {border:0;padding:0 16px 0 0;}
-.campuscare-beranda .beranda-benefits-description {display:none;}
-.campuscare-beranda .beranda-benefits-list {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
-.campuscare-beranda .beranda-benefit-icon {display:flex;}
-.campuscare-beranda .beranda-benefit-icon svg {width:27px;height:27px;}
-.campuscare-beranda .beranda-services-panel {background:#f5f9fd;border:1px solid #e1e9f3;border-radius:22px;overflow:hidden;box-shadow:0 4px 14px #00315b0b;}
-.campuscare-beranda .beranda-services-heading {text-align:center;background:linear-gradient(110deg,#005b94,#1687b5);padding:18px 20px 32px;color:#fff;}
-.campuscare-beranda .beranda-main .beranda-services-heading h2 {font-size:27px;font-weight:800;color:#fff;margin-bottom:5px;}
-.campuscare-beranda .beranda-services-heading p {color:#fff;font-size:14px;}
-.campuscare-beranda .beranda-services-grid {position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:18px;margin-top:-16px;background:#f5f9fd;border-radius:20px 20px 0 0;align-items:stretch;}
-.campuscare-beranda .beranda-service-card {display:flex;flex-direction:column;min-width:0;padding:14px;background:#fff;border:1px solid #e7edf5;border-radius:16px;box-shadow:0 5px 15px #00315b0b;}
-.campuscare-beranda .beranda-service-image-wrapper {width:100%;aspect-ratio:1.85;overflow:hidden;border-radius:12px;background:#e8f3ff;}
-.campuscare-beranda .beranda-service-image {width:100%;height:100%;object-fit:cover;}
-.campuscare-beranda .beranda-service-placeholder {height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--bc-primary);text-align:center;padding:12px;background:linear-gradient(135deg,#eef7ff,#d5e9ff);font-weight:700;}
-.campuscare-beranda .beranda-service-placeholder svg {width:48px;height:48px;}
-.campuscare-beranda .beranda-service-content {display:flex;flex-direction:column;align-items:flex-start;flex:1;gap:8px;padding:0 6px 6px;}
-.campuscare-beranda .beranda-service-symbol {display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#d8edff;color:var(--bc-primary);border:3px solid #fff;margin-top:-24px;position:relative;}
-.campuscare-beranda .beranda-main .beranda-service-text h3 {font-size:clamp(18px,1.65vw,23px);font-weight:800;color:var(--bc-heading);margin-bottom:5px;line-height:1.25;}
-.campuscare-beranda .beranda-service-text {flex:1;}
-.campuscare-beranda .beranda-service-text p {font-size:14px;line-height:1.5;color:var(--bc-text);}
-.campuscare-beranda .beranda-service-button {display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:42px;padding:10px 18px;margin-top:10px;border-radius:999px;background:var(--bc-primary);color:#fff;font-size:13px;font-weight:800;}
-.campuscare-beranda .beranda-service-button:hover {background:var(--bc-primary-hover);color:#fff;}
-.campuscare-beranda .beranda-service-button svg {width:18px;height:18px;}
-.campuscare-beranda .beranda-flow-panel {grid-template-columns:minmax(0,1fr) minmax(0,3.8fr);gap:20px;padding:24px;background:#e5f3ff;}
-.campuscare-beranda .beranda-flow-introduction {display:none;}
-.campuscare-beranda .beranda-flow-grid {grid-column:auto;padding:0;border:0;gap:8px;}
-.campuscare-beranda .beranda-flow-item {align-items:center;text-align:center;}
-.campuscare-beranda .beranda-flow-visual {justify-content:center;}
-.campuscare-beranda .beranda-flow-icon {width:50px;height:50px;}
-.campuscare-beranda .beranda-flow-text h3 {font-size:15px;}
-.campuscare-beranda .beranda-main {padding-bottom:36px;}
-.campuscare-beranda .beranda-footer {background:#f2f6f9;color:#526579;font-size:13px;}
-.campuscare-beranda .beranda-footer-main {background:#102d53;color:#fff;padding:28px 0;}
-.campuscare-beranda .beranda-footer-grid {display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:24px;}
-.campuscare-beranda .beranda-footer-logo {display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:25px;}
-.campuscare-beranda .beranda-footer-logo img {object-fit:contain;}
-.campuscare-beranda .beranda-footer-brand p {margin:8px 0;max-width:320px;line-height:1.6;color:#e5effb;}
-.campuscare-beranda .beranda-footer-grid nav {display:flex;flex-direction:column;gap:8px;min-width:0;}
-.campuscare-beranda .beranda-footer-grid h3 {margin:8px 0 4px;font-size:16px;color:#fff;}
-.campuscare-beranda .beranda-footer-grid nav a {color:#e5effb;text-decoration:none;overflow-wrap:anywhere;}
-.campuscare-beranda .beranda-footer-grid nav a:hover {text-decoration:underline;color:#fff;}
-.campuscare-beranda .beranda-footer-inner {display:flex;justify-content:space-between;align-items:center;gap:12px 24px;min-height:60px;padding-block:14px;}
-.campuscare-beranda .beranda-footer-copyright,.campuscare-beranda .beranda-footer-credit {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
-.campuscare-beranda .beranda-footer-credit svg {width:17px;height:17px;color:var(--bc-primary);flex-shrink:0;}
-.campuscare-beranda :is(.beranda-footer a,.beranda-service-button):focus-visible {outline:3px solid #78b7f5;outline-offset:3px;}
-.campuscare-beranda :is(#tentang-kami,#layanan,#alur-layanan,#layanan-pemeriksaan,#layanan-pendampingan) {scroll-margin-top:90px;}
-@media(max-width:1000px){
- .campuscare-beranda .beranda-benefits {grid-template-columns:1fr;gap:16px;}
- .campuscare-beranda .beranda-benefits-heading {justify-content:center;text-align:center;min-height:0;padding:0;}
- .campuscare-beranda .beranda-benefits-heading h2 {max-width:none;}
- .campuscare-beranda .beranda-benefits-list {border-left:0;}
- .campuscare-beranda .beranda-flow-panel {grid-template-columns:1fr;}
- .campuscare-beranda .beranda-footer-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+/* Approved landing page layout; scoped to Beranda. */
+body.campuscare-beranda { --bc-container: 1200px; }
+.campuscare-beranda .beranda-section-container,
+.campuscare-beranda #campuscareNavbar .cc-navbar-container { width:min(calc(100% - 48px),var(--bc-container)); margin-inline:auto; }
+.campuscare-beranda .beranda-hero-section { padding-top:20px; }
+.campuscare-beranda .beranda-hero-inner { grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,4vw,72px); min-height:0; }
+.campuscare-beranda .beranda-hero-photo-frame { max-width:none; aspect-ratio:2.05; }
+.campuscare-beranda .beranda-hero-content h1 { font-size:clamp(38px,4vw,54px); letter-spacing:-2px; }
+.campuscare-beranda .beranda-hero-description { font-size:16px; line-height:1.45; }
+.campuscare-beranda .beranda-benefits-section,.campuscare-beranda .beranda-services-section,.campuscare-beranda .beranda-flow-section { padding-top:16px; }
+.campuscare-beranda .beranda-benefits { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,3fr); align-items:center; gap:0; padding:14px 24px; min-height:78px; border-radius:20px; background:linear-gradient(110deg,#003653,#00577f); }
+.campuscare-beranda .beranda-benefits-heading { border:0; padding:0 16px 0 0; min-height:0; }
+.campuscare-beranda .beranda-benefits-heading h2 { font-size:22px; }
+.campuscare-beranda .beranda-benefits-description,.campuscare-beranda .beranda-flow-introduction { display:none; }
+.campuscare-beranda .beranda-benefits-list { display:grid; grid-column:auto; grid-template-columns:repeat(3,minmax(0,1fr)); min-height:0; padding:0; }
+.campuscare-beranda .beranda-benefit-item { display:grid; grid-template-columns:36px minmax(0,1fr); gap:3px 10px; text-align:left; min-height:46px; padding:4px 14px; }
+.campuscare-beranda .beranda-benefit-icon { grid-row:1/3; color:#78c8ff; }
+.campuscare-beranda .beranda-benefit-icon svg { width:32px; height:32px; }
+.campuscare-beranda .beranda-services-panel { background:#eaf5fc; border-radius:20px; overflow:hidden; box-shadow:0 4px 14px #00315b0b; }
+.campuscare-beranda .beranda-services-heading { text-align:center; background:linear-gradient(110deg,#005b94,#087f98); padding:10px 16px; color:#fff; }
+.campuscare-beranda .beranda-main .beranda-services-heading h2 { font-size:25px; font-weight:800; color:#fff; }
+.campuscare-beranda .beranda-services-heading p { color:#fff; font-size:13px; }
+.campuscare-beranda .beranda-services-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; padding:14px; align-items:stretch; }
+.campuscare-beranda .beranda-service-card { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); align-items:center; gap:16px; min-width:0; padding:12px; background:#fff; border-radius:16px; box-shadow:0 4px 12px #00315b0b; }
+.campuscare-beranda .beranda-service-image-wrapper { width:100%; min-width:0; aspect-ratio:2; overflow:hidden; border-radius:12px; background:#e8f3ff; }
+.campuscare-beranda .beranda-service-image { width:100%; height:100%; object-fit:cover; }
+.campuscare-beranda .beranda-service-placeholder { height:100%; display:grid; place-content:center; justify-items:center; gap:8px; text-align:center; color:var(--bc-primary); }
+.campuscare-beranda .beranda-service-content { display:flex; flex-direction:column; align-items:stretch; gap:8px; min-width:0; }
+.campuscare-beranda .beranda-main .beranda-service-text h3 { font-size:clamp(16px,1.4vw,21px); font-weight:800; color:var(--bc-heading); line-height:1.25; margin-bottom:4px; }
+.campuscare-beranda .beranda-service-text p { font-size:13px; line-height:1.4; }
+.campuscare-beranda .beranda-service-button { display:flex; align-items:center; justify-content:center; gap:12px; width:100%; min-height:38px; padding:8px 12px; border-radius:999px; background:var(--bc-primary); color:#fff; font-size:13px; font-weight:800; text-align:center; }
+.campuscare-beranda .beranda-service-button:hover { background:var(--bc-primary-hover); color:#fff; }
+.campuscare-beranda .beranda-service-button svg { width:18px; height:18px; }
+.campuscare-beranda .beranda-flow-panel { grid-template-columns:minmax(0,1fr) minmax(0,4.4fr); gap:16px; padding:14px 22px; min-height:0; background:#e5f3fc; border-radius:20px; }
+.campuscare-beranda .beranda-flow-header { border-right:1px solid #cbdff1; padding-right:12px; }
+.campuscare-beranda .beranda-flow-header h2 { font-size:23px; }
+.campuscare-beranda .beranda-flow-grid { grid-column:auto; grid-template-columns:repeat(3,minmax(0,1fr) 22px) minmax(0,1fr); padding:0; border:0; gap:6px; align-items:center; }
+.campuscare-beranda .beranda-flow-item { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; min-width:0; height:auto; padding:0; text-align:center; background:transparent; border:0; }
+.campuscare-beranda .beranda-flow-visual { justify-content:center; }
+.campuscare-beranda .beranda-flow-icon { width:42px; height:42px; }
+.campuscare-beranda .beranda-flow-text h3 { font-size:14px; }
+.campuscare-beranda .beranda-flow-text p { font-size:12px; line-height:1.4; }
+.campuscare-beranda .beranda-main { padding-bottom:16px; }
+.campuscare-beranda .beranda-footer { background:#e9f4fc; border-radius:20px; overflow:hidden; margin-bottom:12px; color:#152b50; font-size:13px; }
+.campuscare-beranda .beranda-footer-main { width:100%; border-radius:20px; padding:16px 28px; background:#102d53; color:#fff; }
+.campuscare-beranda .beranda-footer-grid { display:grid; grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr)); gap:24px; align-items:stretch; }
+.campuscare-beranda .beranda-footer-logo { display:flex; align-items:center; gap:8px; color:#fff; text-decoration:none; font-size:20px; }
+.campuscare-beranda .beranda-footer-logo img { width:34px; height:34px; object-fit:contain; }
+.campuscare-beranda .beranda-footer-brand p { margin:4px 0; line-height:1.45; }
+.campuscare-beranda .beranda-footer-grid nav { display:flex; flex-direction:column; min-width:0; border-left:1px solid #ffffff70; padding-left:24px; gap:3px; }
+.campuscare-beranda .beranda-footer-grid h3 { margin:0 0 4px; font-size:15px; color:#fff; }
+.campuscare-beranda .beranda-footer-grid nav a,.campuscare-beranda .beranda-footer-unavailable { color:#fff; text-decoration:none; overflow-wrap:anywhere; }
+.campuscare-beranda .beranda-footer-grid nav a:hover { text-decoration:underline; }
+.campuscare-beranda .beranda-footer-inner { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:44px; padding:10px 28px; }
+.campuscare-beranda .beranda-footer-copyright { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.campuscare-beranda :is(.beranda-footer a,.beranda-service-button):focus-visible { outline:3px solid #78b7f5; outline-offset:3px; }
+.campuscare-beranda :is(#tentang-kami,#layanan,#alur-layanan) { scroll-margin-top:100px; }
+@media(max-width:1000px) {
+ .campuscare-beranda .beranda-hero-inner,.campuscare-beranda .beranda-benefits,.campuscare-beranda .beranda-flow-panel { grid-template-columns:minmax(0,1fr); }
+ .campuscare-beranda .beranda-benefits-heading { padding:0 0 12px; }
+ .campuscare-beranda .beranda-benefits-list { border-left:0; }
+ .campuscare-beranda .beranda-services-grid { grid-template-columns:minmax(0,1fr); }
+ .campuscare-beranda .beranda-flow-header { border:0; }
+ .campuscare-beranda .beranda-flow-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:stretch; }
+ .campuscare-beranda .beranda-flow-arrow { display:none; }
+ .campuscare-beranda .beranda-flow-item { padding:12px 8px; background:#f7fbff; border-radius:12px; }
+ .campuscare-beranda .beranda-flow-text { width:100%; overflow-wrap:anywhere; }
+ .campuscare-beranda .beranda-footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .campuscare-beranda .beranda-footer-grid nav { border:0; padding:0; }
 }
-@media(max-width:700px){
- .campuscare-beranda .beranda-services-grid {grid-template-columns:1fr;padding:12px;}
- .campuscare-beranda .beranda-benefits-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0;}
- .campuscare-beranda .beranda-benefit-item:nth-child(3) {border-left:0;}
- .campuscare-beranda .beranda-flow-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
- .campuscare-beranda .beranda-flow-arrow {display:none;}
- .campuscare-beranda .beranda-flow-item {padding:0;}
- .campuscare-beranda .beranda-footer-inner {flex-direction:column;text-align:center;}
- .campuscare-beranda .beranda-footer-copyright {justify-content:center;}
- .campuscare-beranda .beranda-footer-grid {gap:20px;}
- .campuscare-beranda .beranda-footer-brand {grid-column:1/-1;}
+@media(max-width:700px) {
+ .campuscare-beranda .beranda-section-container,.campuscare-beranda #campuscareNavbar .cc-navbar-container { width:calc(100% - 24px); max-width:100%; }
+ .campuscare-beranda #campuscareNavbar .cc-navbar-container { flex-wrap:wrap; gap:8px; }
+ .campuscare-beranda #campuscareNavbar .cc-navbar-actions { min-width:0; max-width:100%; gap:6px; }
+ .campuscare-beranda .beranda-benefits-list { grid-template-columns:minmax(0,1fr); }
+ .campuscare-beranda .beranda-benefit-item { border-left:0; padding:8px 0; }
+ .campuscare-beranda .beranda-benefit-item + .beranda-benefit-item { border-left:0; border-top:1px solid #ffffff40; }
+ .campuscare-beranda .beranda-service-card { grid-template-columns:minmax(0,1fr); }
+ .campuscare-beranda .beranda-service-image-wrapper { aspect-ratio:1.85; }
+ .campuscare-beranda .beranda-flow-panel { padding:16px 12px; }
+ .campuscare-beranda .beranda-footer-main { padding:20px; }
+ .campuscare-beranda .beranda-footer-brand { grid-column:1/-1; }
+ .campuscare-beranda .beranda-footer-inner { flex-direction:column; text-align:center; padding:12px; }
+ .campuscare-beranda .beranda-footer-copyright { justify-content:center; }
 }
-@media(max-width:380px){.campuscare-beranda .beranda-footer-grid {grid-template-columns:1fr;}}
+@media(max-width:340px) { .campuscare-beranda .beranda-flow-grid,.campuscare-beranda .beranda-footer-grid { grid-template-columns:minmax(0,1fr); } }
