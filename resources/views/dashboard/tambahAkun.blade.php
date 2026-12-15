@@ -394,71 +394,6 @@
 
 
                     {{-- ======================================
-                         ROLE PETUGAS
-                         ====================================== --}}
-
-                    <div class="tap-field tap-full">
-
-                        <label for="tapRole">
-
-                            Role Petugas <span>*</span>
-
-                        </label>
-
-                        <select
-                            id="tapRole"
-                            name="role_id"
-                            required
-                            @error('role_id')
-                                aria-invalid="true"
-                            @enderror
-                        >
-
-                            <option value="">
-                                Pilih Role Petugas
-                            </option>
-
-                            @foreach ($rolesPetugas as $role)
-
-                                <option
-                                    value="{{ $role->id }}"
-                                    @selected(
-                                        (string) old('role_id')
-                                            === (string) $role->id
-                                    )
-                                >
-
-                                    {{ $namaRole[$role->name] }}
-
-                                </option>
-
-                            @endforeach
-
-                        </select>
-
-                        @error('role_id')
-
-                            <small class="tap-error">
-                                {{ $message }}
-                            </small>
-
-                        @enderror
-
-                        @if ($rolesPetugas->isEmpty())
-
-                            <small class="tap-error">
-
-                                Belum tersedia role petugas
-                                yang dapat ditambahkan.
-
-                            </small>
-
-                        @endif
-
-                    </div>
-
-
-                    {{-- ======================================
                          PASSWORD
                          ====================================== --}}
 
@@ -588,6 +523,71 @@
                         @enderror
 
                     </div>
+
+                    {{-- ======================================
+                         ROLE PETUGAS
+                         ====================================== --}}
+
+                    <div class="tap-field">
+
+                        <label for="tapRole">
+
+                            Role Petugas <span>*</span>
+
+                        </label>
+
+                        <select
+                            id="tapRole"
+                            name="role_id"
+                            required
+                            @error('role_id')
+                                aria-invalid="true"
+                            @enderror
+                        >
+
+                            <option value="">
+                                Pilih Role Petugas
+                            </option>
+
+                            @foreach ($rolesPetugas as $role)
+
+                                <option
+                                    value="{{ $role->id }}"
+                                    @selected(
+                                        (string) old('role_id')
+                                            === (string) $role->id
+                                    )
+                                >
+
+                                    {{ $namaRole[$role->name] }}
+
+                                </option>
+
+                            @endforeach
+
+                        </select>
+
+                        @error('role_id')
+
+                            <small class="tap-error">
+                                {{ $message }}
+                            </small>
+
+                        @enderror
+
+                        @if ($rolesPetugas->isEmpty())
+
+                            <small class="tap-error">
+
+                                Belum tersedia role petugas
+                                yang dapat ditambahkan.
+
+                            </small>
+
+                        @endif
+
+                    </div>
+
 
                 </div>
 

@@ -363,6 +363,13 @@
     grid-column: 1 / -1;
 }
 
+/* Role Pengguna: lebar 65% kolom kiri, sesuai layout referensi. */
+.ea-field-role {
+    grid-column: 1;
+    width: 65%;
+    min-width: 0;
+}
+
 .ea-field label {
     color: #00315B;
 
@@ -873,6 +880,11 @@
         grid-column: auto;
     }
 
+    .ea-field-role {
+        grid-column: auto;
+        width: 100%;
+    }
+
     .ea-form-footer {
         padding: 12px 14px;
     }
@@ -936,4 +948,16 @@
         transition: none !important;
     }
 
+}
+
+/* Penyelarasan lebar Role Pengguna */
+.ea-fields-grid > .ea-field:has(#eaRole) {
+    grid-column: auto;
+    width: 100%;
+    max-width: none;
+}
+
+.ea-page #eaRole {
+    width: 100%;
+    max-width: none;
 }

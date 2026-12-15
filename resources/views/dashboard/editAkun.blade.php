@@ -438,7 +438,7 @@
                              ROLE PENGGUNA
                              ================================== --}}
 
-                        <div class="ea-field ea-field-full">
+                        <div class="ea-field ea-field-role">
 
                             <label for="eaRole">
                                 Role Pengguna

@@ -3348,3 +3348,48 @@ body.role-divisi-penanganan:has(#detailPengaduanPage) #detailPengaduanPage .ccd-
 @media (max-width: 1024px) { body.role-divisi-penanganan:has(#detailPengaduanPage) { --cc-content-gutter: 16px; } }
 @media (max-width: 768px) { body.role-divisi-penanganan:has(#detailPengaduanPage) { --cc-content-gutter: 14px; --cc-banner-height: 115px; --cc-banner-padding: 18px 20px; --cc-banner-title: 25px; --cc-banner-radius: 13px; } }
 @media (max-width: 480px) { body.role-divisi-penanganan:has(#detailPengaduanPage) { --cc-content-gutter: 12px; --cc-banner-height: 110px; --cc-banner-padding: 17px 18px; --cc-banner-title: 22px; } }
+
+
+/* =========================================================
+   FINAL - WARNA TOMBOL WHATSAPP DAN UNDUH PDF
+   ========================================================= */
+
+/* Tombol Hubungi via WhatsApp */
+.ccd-page {
+    --ccd-whatsapp-text: #FFFFFF;
+}
+
+.ccd-page .ccd-whatsapp-button:not(.is-disabled),
+.ccd-page .ccd-whatsapp-button:not(.is-disabled):link,
+.ccd-page .ccd-whatsapp-button:not(.is-disabled):visited,
+.ccd-page .ccd-whatsapp-button:not(.is-disabled):hover,
+.ccd-page .ccd-whatsapp-button:not(.is-disabled):active,
+.ccd-page .ccd-whatsapp-button:not(.is-disabled):focus,
+.ccd-page .ccd-whatsapp-button:not(.is-disabled):focus-visible {
+    color: #FFFFFF !important;
+}
+
+/* Ikon dan teks tombol WhatsApp */
+.ccd-page .ccd-whatsapp-button:not(.is-disabled) svg,
+.ccd-page .ccd-whatsapp-button:not(.is-disabled) i,
+.ccd-page .ccd-whatsapp-button:not(.is-disabled) span {
+    color: #FFFFFF !important;
+}
+
+/* Tombol Unduh PDF pada seluruh tahapan penanganan */
+.ccd-page .ccd-button-pdf:not(:disabled):not(.is-disabled),
+.ccd-page .ccd-button-pdf:not(:disabled):not(.is-disabled):link,
+.ccd-page .ccd-button-pdf:not(:disabled):not(.is-disabled):visited,
+.ccd-page .ccd-button-pdf:not(:disabled):not(.is-disabled):hover,
+.ccd-page .ccd-button-pdf:not(:disabled):not(.is-disabled):active,
+.ccd-page .ccd-button-pdf:not(:disabled):not(.is-disabled):focus,
+.ccd-page .ccd-button-pdf:not(:disabled):not(.is-disabled):focus-visible {
+    color: #FFFFFF !important;
+}
+
+/* Ikon dan teks tombol Unduh PDF */
+.ccd-page .ccd-button-pdf:not(:disabled):not(.is-disabled) svg,
+.ccd-page .ccd-button-pdf:not(:disabled):not(.is-disabled) i,
+.ccd-page .ccd-button-pdf:not(:disabled):not(.is-disabled) span {
+    color: #FFFFFF !important;
+}

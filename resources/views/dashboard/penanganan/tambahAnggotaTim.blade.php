@@ -83,7 +83,7 @@
             <div class="ta-hero-text">
 
                 <h1 id="taPageTitle">
-                    Tambah Anggota Tim Konseling
+                    Tambah Anggota Tim Pendamping
                 </h1>
 
                 <p>

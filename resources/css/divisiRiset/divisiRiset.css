@@ -1881,3 +1881,88 @@ body.role-divisi-riset .riset-dashboard .riset-global-period-submit {
         min-width: 0;
     }
 }
+
+
+/* ============================================================
+   34. MOBILE — PENYERAGAMAN DASHBOARD DIVISI PENANGANAN
+   ============================================================ */
+@media (max-width: 768px) {
+    body.role-divisi-riset:has(.riset-dashboard) {
+        --r-chrome-navbar-height: 64px;
+        --r-chrome-navbar-padding: 10px 12px;
+        --r-chrome-logo-size: 32px;
+        --r-chrome-brand-font: 19px;
+        --r-chrome-navbar-gap: 8px;
+        --r-chrome-logout-width: 0px;
+        --r-chrome-logout-height: 38px;
+        --r-chrome-logout-padding: 7px 10px;
+    }
+    body.role-divisi-riset:has(.riset-dashboard) .dashboard-navbar {
+        gap: 9px;
+        padding: var(--r-chrome-navbar-padding);
+    }
+    body.role-divisi-riset:has(.riset-dashboard) .dashboard-brand { gap: 7px; }
+    body.role-divisi-riset:has(.riset-dashboard) .dashboard-brand > span {
+        font-size: var(--r-chrome-brand-font);
+    }
+    body.role-divisi-riset:has(.riset-dashboard) .navbar-role,
+    body.role-divisi-riset:has(.riset-dashboard) .role-avatar { display: none !important; }
+    body.role-divisi-riset:has(.riset-dashboard) .sidebar-toggle {
+        color: #0067C1;
+        background: #EAF4FF;
+        border-color: #D4E6FA;
+    }
+    body.role-divisi-riset:has(.riset-dashboard) .logout-button {
+        padding: var(--r-chrome-logout-padding);
+    }
+    body.role-divisi-riset .riset-dashboard .riset-hero h1 { font-size: 25px; }
+    body.role-divisi-riset .riset-dashboard .riset-hero p { font-size: 14px; }
+    body.role-divisi-riset .riset-dashboard .riset-role-banner {
+        display: grid;
+        grid-template-columns: 34px minmax(0, 1fr);
+        gap: 10px 12px;
+    }
+    body.role-divisi-riset .riset-dashboard .riset-role-badge {
+        grid-column: 2;
+        justify-self: end;
+    }
+    body.role-divisi-riset .riset-dashboard .riset-global-period-form {
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+}
+@media (max-width: 480px) {
+    body.role-divisi-riset:has(.riset-dashboard) {
+        --r-chrome-navbar-padding: 9px 10px;
+        --r-chrome-logo-size: 28px;
+        --r-chrome-brand-font: 16px;
+    }
+    body.role-divisi-riset:has(.riset-dashboard) .navbar-brand-area { gap: 6px; }
+    body.role-divisi-riset .riset-dashboard { --r-chart-height: 155px; }
+    body.role-divisi-riset .riset-dashboard .riset-hero h1 { font-size: 22px; }
+    body.role-divisi-riset .riset-dashboard .riset-role-info strong { font-size: 13px; }
+    body.role-divisi-riset .riset-dashboard .riset-role-info p { font-size: 12px; }
+    body.role-divisi-riset .riset-dashboard .riset-stat-card { border-radius: 11px; }
+    body.role-divisi-riset .riset-dashboard .riset-stat-content span { font-size: 12px; }
+    body.role-divisi-riset .riset-dashboard .riset-stat-content strong { font-size: 25px; }
+    body.role-divisi-riset .riset-dashboard .riset-panel-heading h2 { font-size: 16px; }
+    body.role-divisi-riset .riset-dashboard .riset-global-period-form label { font-size: 13px; }
+    body.role-divisi-riset .riset-dashboard .riset-global-period-form .riset-period-select {
+        width: min(200px, 60%);
+        height: 40px;
+        font-size: 13px;
+    }
+    body.role-divisi-riset .riset-dashboard .riset-chart-scroll { padding-top: 16px; }
+    body.role-divisi-riset .riset-dashboard .riset-vertical-chart {
+        min-width: 449px;
+        grid-template-columns: 23px minmax(0, 1fr);
+        gap: 6px;
+    }
+    body.role-divisi-riset .riset-dashboard .riset-vertical-bars,
+    body.role-divisi-riset .riset-dashboard .riset-chart-labels { gap: 5px; padding-inline: 4px; }
+    body.role-divisi-riset .riset-dashboard .riset-vertical-bar { width: min(100%, 28px); }
+    body.role-divisi-riset .riset-dashboard .riset-chart-labels span { font-size: 10px; }
+}
+@media (max-width: 350px) {
+    body.role-divisi-riset .riset-dashboard .riset-hero h1 { font-size: 20px; }
+}

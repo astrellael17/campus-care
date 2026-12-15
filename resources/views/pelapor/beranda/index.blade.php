@@ -165,7 +165,7 @@
              ======================================================== --}}
 
         <section
-            class="beranda-hero-section"
+            class="beranda-hero-section" id="tentang-kami"
             aria-labelledby="beranda-hero-title"
         >
 
@@ -233,9 +233,9 @@
 
                             <p class="beranda-hero-description">
 
-                                Layanan pengaduan dan perlindungan bagi seluruh
-                                sivitas akademika untuk mewujudkan lingkungan
-                                kampus yang aman dan bebas dari kekerasan.
+                                Layanan pengaduan dan pendampingan psikologis bagi seluruh
+                                pengguna untuk mewujudkan lingkungan kampus yang aman,
+                                sehat, dan bebas dari kekerasan.
 
                             </p>
 
@@ -528,6 +528,12 @@
                         </div>
 
 
+                        <div class="beranda-benefit-item">
+                            <span class="beranda-benefit-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></svg></span>
+                            <h3>Responsif</h3>
+                            <p>Penanganan terarah</p>
+                        </div>
+
                         {{-- KEUNGGULAN 3 --}}
 
                         <div class="beranda-benefit-item">
@@ -590,7 +596,7 @@
              ======================================================== --}}
 
         <section
-            class="beranda-services-section"
+            class="beranda-services-section" id="layanan"
             aria-labelledby="beranda-services-title"
         >
 
@@ -598,169 +604,56 @@
 
 
                 <div class="beranda-services-panel">
-                <header class="beranda-services-heading">
-                    <div class="beranda-services-heading-copy">
-                        <h2 id="beranda-services-title">Layanan CampusCare</h2>
-                        <p>Akses layanan pengaduan dan pemantauan laporan dengan mudah.</p>
+                    <header class="beranda-services-heading">
+                        <div class="beranda-services-heading-copy">
+                            <h2 id="beranda-services-title">Layanan CampusCare</h2>
+                            <p>Layanan terpadu untuk pengaduan dan pendampingan psikologis di lingkungan kampus.</p>
+                        </div>
+                    </header>
+                    <div class="beranda-services-grid">
+                        <article id="layanan-pengaduan" class="beranda-service-card beranda-service-card--pengaduan">
+                            <div class="beranda-service-image-wrapper">
+                                @if ($fotoLayanan = $cariGambarBeranda('pengaduan'))
+                                    <img src="{{ $fotoLayanan }}" alt="Pengaduan Aman" class="beranda-service-image" loading="lazy" decoding="async">
+                                @else
+                                    <div class="beranda-service-placeholder"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>Pengaduan Aman</span></div>
+                                @endif
+                            </div>
+                            <div class="beranda-service-content">
+                                <span class="beranda-service-symbol"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                                <div class="beranda-service-text"><h3>Pengaduan Aman</h3><p>Sampaikan laporan kekerasan secara aman, mudah, dan rahasia.</p></div>
+                                <a href="{{ $urlPengaduan }}" class="beranda-service-button"><span>Ajukan Pengaduan</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+                            </div>
+                        </article>
+                        <article id="layanan-pemeriksaan" class="beranda-service-card beranda-service-card--pemeriksaan">
+                            <div class="beranda-service-image-wrapper">
+                                @if ($fotoLayanan = $cariGambarBeranda('pemeriksaan'))
+                                    <img src="{{ $fotoLayanan }}" alt="Pemeriksaan Awal" class="beranda-service-image" loading="lazy" decoding="async">
+                                @else
+                                    <div class="beranda-service-placeholder"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Pemeriksaan Awal</span></div>
+                                @endif
+                            </div>
+                            <div class="beranda-service-content">
+                                <span class="beranda-service-symbol"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>
+                                <div class="beranda-service-text"><h3>Pemeriksaan Awal</h3><p>Pemeriksaan kondisi emosional bagi pelapor yang merupakan korban.</p></div>
+                                <a href="#alur-layanan" class="beranda-service-button"><span>Lihat Alur Pemeriksaan</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+                            </div>
+                        </article>
+                        <article id="layanan-pendampingan" class="beranda-service-card beranda-service-card--pendampingan">
+                            <div class="beranda-service-image-wrapper">
+                                @if ($fotoLayanan = $cariGambarBeranda('pendampingan'))
+                                    <img src="{{ $fotoLayanan }}" alt="Pendampingan Psikologis" class="beranda-service-image" loading="lazy" decoding="async">
+                                @else
+                                    <div class="beranda-service-placeholder"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Pendampingan Psikologis</span></div>
+                                @endif
+                            </div>
+                            <div class="beranda-service-content">
+                                <span class="beranda-service-symbol"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                                <div class="beranda-service-text"><h3>Pendampingan Psikologis</h3><p>Pendampingan psikologis bagi korban sesuai kebutuhan dan alur penanganan.</p></div>
+                                <a href="#alur-layanan" class="beranda-service-button"><span>Lihat Informasi</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+                            </div>
+                        </article>
                     </div>
-                </header>
-
-                <div class="beranda-services-grid">
-
-
-                    {{-- ============================================
-                         CARD 1: PENGADUAN AMAN
-                         ============================================ --}}
-
-                    <article class="beranda-service-card beranda-service-card--pengaduan">
-
-
-                        {{-- FOTO CARD --}}
-
-                        <div class="beranda-service-image-wrapper">
-
-                            <img src="{{ asset('images/pengaduan.png') }}"
-                                 alt="Formulir pengaduan CampusCare"
-                                 class="beranda-service-image" loading="lazy" decoding="async">
-
-                        </div>
-
-
-                        {{-- KONTEN CARD --}}
-
-                        <div class="beranda-service-content">
-
-
-
-                            <div class="beranda-service-text">
-
-                                <h3>
-                                    Pengaduan Aman
-                                </h3>
-
-                                <p>
-
-                                    Sampaikan laporan secara aman,
-                                    mudah,
-                                    dan rahasia.
-
-                                </p>
-
-                            </div>
-
-
-                            <a
-                                href="{{ $urlPengaduan }}"
-                                class="beranda-service-button"
-                            >
-
-                                <span>
-                                    Ajukan Pengaduan
-                                </span>
-
-                                <svg
-                                    width="18"
-                                    height="18"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-
-                                    <path d="M5 12h14"/>
-
-                                    <path d="m12 5 7 7-7 7"/>
-
-                                </svg>
-
-                            </a>
-
-
-                        </div>
-
-                    </article>
-
-
-
-                    {{-- ============================================
-                         CARD 2: TRACKING DAN TINDAK LANJUT
-                         ============================================ --}}
-
-                    <article class="beranda-service-card beranda-service-card--tracking">
-
-
-                        {{-- FOTO CARD --}}
-
-                        <div class="beranda-service-image-wrapper">
-
-                            <img src="{{ asset('images/tracking.png') }}"
-                                 alt="Pemantauan status laporan CampusCare"
-                                 class="beranda-service-image" loading="lazy" decoding="async">
-
-                        </div>
-
-
-                        {{-- KONTEN CARD --}}
-
-                        <div class="beranda-service-content">
-
-
-
-                            <div class="beranda-service-text">
-
-                                <h3>
-                                    Tracking &amp; Tindak Lanjut
-                                </h3>
-
-                                <p>
-
-                                    Pantau perkembangan laporan
-                                    dan tindak lanjutnya.
-
-                                </p>
-
-                            </div>
-
-
-                            <a
-                                href="{{ $urlTracking }}"
-                                class="beranda-service-button"
-                            >
-
-                                <span>
-                                    Cek Status Laporan
-                                </span>
-
-                                <svg
-                                    width="18"
-                                    height="18"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-
-                                    <path d="M5 12h14"/>
-
-                                    <path d="m12 5 7 7-7 7"/>
-
-                                </svg>
-
-                            </a>
-
-
-                        </div>
-
-                    </article>
-
-
-                </div>
                 </div> {{-- /beranda-services-panel --}}
 
             </div>
@@ -1334,6 +1227,25 @@
 
 
     </main>
+
+    <footer class="beranda-footer">
+        <div class="beranda-footer-main">
+            <div class="beranda-section-container beranda-footer-grid">
+                <div class="beranda-footer-brand">
+                    <a href="{{ $urlBeranda }}" class="beranda-footer-logo"><img src="{{ asset('images/logo_campuscare.png') }}" alt="" width="44" height="44"><strong>CampusCare</strong></a>
+                    <p>Layanan pengaduan dan pendampingan psikologis untuk lingkungan kampus yang aman dan sehat.</p>
+                    <p>Universitas Mercu Buana</p>
+                </div>
+                <nav aria-label="Navigasi beranda"><h3>Beranda</h3><a href="#tentang-kami">Tentang Kami</a><a href="#layanan">Layanan</a><a href="#alur-layanan">Alur Layanan</a></nav>
+                <nav aria-label="Navigasi layanan"><h3>Layanan</h3><a href="{{ $urlPengaduan }}">Pengaduan</a><a href="#layanan-pemeriksaan">Pemeriksaan Awal</a><a href="#layanan-pendampingan">Pendampingan Psikologis</a><a href="{{ $urlTracking }}">Tracking Laporan</a></nav>
+                <nav aria-label="Akses akun"><h3>Akses</h3>@guest <a href="{{ route('login') }}">Masuk</a>@if (Route::has('register'))<a href="{{ route('register') }}">Daftar</a>@endif @endguest <a href="#alur-layanan">Panduan Layanan</a><a href="{{ $urlTracking }}">Pantau Laporan</a></nav>
+            </div>
+        </div>
+        <div class="beranda-section-container beranda-footer-inner">
+            <div class="beranda-footer-copyright"><span>Copyright &copy; {{ now()->year }} Universitas Mercu Buana</span><span aria-hidden="true">&middot;</span><span>v1.0.0</span></div>
+            <div class="beranda-footer-credit"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg><span>Crafted by CampusCare</span></div>
+        </div>
+    </footer>
 
 </body>
 

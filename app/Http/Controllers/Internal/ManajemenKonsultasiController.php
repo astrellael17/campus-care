@@ -136,14 +136,6 @@ class ManajemenKonsultasiController extends Controller
         // ==========================================
         // DATA POLA JADWAL RUTIN
         // ==========================================
-        //
-        // Jadwal rutin tidak difilter menggunakan
-        // scope mendatang() karena tidak lagi
-        // bergantung pada satu tanggal tertentu.
-        //
-        // Data anggota nonaktif tetap ditampilkan
-        // agar jadwalnya dapat digunakan kembali.
-        // ==========================================
 
         $jadwalKonsultasi = PolaJadwalKonsultasi::query()
             ->with('timKonseling')

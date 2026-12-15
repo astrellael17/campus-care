@@ -115,11 +115,11 @@
                 <div class="mk-edit-page-title-text">
 
                     <h1>
-                        Edit Anggota Tim Konseling
+                        Edit Anggota Tim Pendamping
                     </h1>
 
                     <p>
-                        Perbarui informasi anggota tim konseling
+                        Perbarui informasi anggota tim Pendamping
                         sesuai data yang telah dikonfirmasi.
                     </p>
 
