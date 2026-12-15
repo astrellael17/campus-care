@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Throwable;
 
 class DataPengaduanController extends Controller
@@ -642,68 +643,162 @@ class DataPengaduanController extends Controller
     // =========================================
 
     public function downloadBukti(
-        Request $request,
-        Pengaduan $pengaduan,
-        BuktiPengaduan $bukti
-    ): BinaryFileResponse {
+    Request $request,
+    Pengaduan $pengaduan,
+    BuktiPengaduan $bukti
+): StreamedResponse {
 
-        $this->periksaAksesPenanganan($request);
+    // ==========================================
+    // 1. VALIDASI HAK AKSES
+    // ==========================================
+
+    $this->periksaAksesPenanganan($request);
+
+    abort_unless(
+        (int) $bukti->pengaduan_id === (int) $pengaduan->id,
+        404,
+        'Bukti tidak ditemukan pada laporan ini.'
+    );
+
+    // ==========================================
+    // 2. VALIDASI PATH FILE
+    // ==========================================
+
+    $path = $bukti->path_file;
+
+    abort_if(
+        !is_string($path) || $path === '',
+        404,
+        'Lokasi file bukti tidak tersedia.'
+    );
+
+    abort_if(
+        str_starts_with($path, '/') ||
+        str_starts_with($path, '\\') ||
+        preg_match('/^[A-Za-z]:/', $path) ||
+        str_contains($path, '..') ||
+        str_contains($path, '\\') ||
+        str_contains($path, "\0"),
+        404,
+        'Lokasi file bukti tidak valid.'
+    );
+
+    // ==========================================
+    // 3. PEMILIHAN STORAGE
+    // ==========================================
+
+    $prefixCloud = 'bukti-pengaduan/cloud/';
+
+    if (str_starts_with($path, $prefixCloud)) {
+
+        $prefixLaporan =
+            $prefixCloud . $pengaduan->id . '/';
 
         abort_unless(
-            (int) $bukti->pengaduan_id ===
-            (int) $pengaduan->id,
-            404,
-            'Bukti tidak ditemukan pada laporan ini.'
-        );
-
-        $path = $bukti->path_file;
-
-        abort_if(
-            !is_string($path) || $path === '',
-            404,
-            'Lokasi file bukti tidak tersedia.'
-        );
-
-        abort_if(
-            str_starts_with($path, '/') ||
-            str_starts_with($path, '\\') ||
-            preg_match('/^[A-Za-z]:/', $path) ||
-            str_contains($path, '..') ||
-            str_contains($path, '\\'),
+            str_starts_with($path, $prefixLaporan)
+            && strlen($path) > strlen($prefixLaporan)
+            && !str_contains(
+                substr($path, strlen($prefixLaporan)),
+                '/'
+            ),
             404,
             'Lokasi file bukti tidak valid.'
         );
 
-        $disk = Storage::disk('local');
+        $disk = Storage::disk('b2_evidence');
+
+    } else {
 
         abort_unless(
-            $disk->exists($path),
-            404,
-            'File bukti tidak ditemukan di penyimpanan.'
+            str_starts_with($path, 'bukti-pengaduan/'),
+            404
         );
 
-        $namaFile = $bukti->nama_asli
-            ?: 'bukti-pengaduan-' . $bukti->id;
-
-        $namaFile = $this->bersihkanNamaFile(
-            $namaFile
-        );
-
-        return response()->download(
-            $disk->path($path),
-            $namaFile,
-            [
-                'Content-Type' =>
-                    'application/octet-stream',
-
-                'X-Content-Type-Options' =>
-                    'nosniff',
-
-                'Cache-Control' =>
-                    'private, no-store, max-age=0',
-            ]
-        );
+        $disk = Storage::disk('local');
     }
+
+    // ==========================================
+    // 4. VALIDASI KEBERADAAN FILE
+    // ==========================================
+
+    abort_unless(
+        $disk->exists($path),
+        404,
+        'File bukti tidak ditemukan di penyimpanan.'
+    );
+
+    // ==========================================
+    // 5. IDENTIFIKASI NAMA DAN UKURAN FILE
+    // ==========================================
+
+    $namaFile = $bukti->nama_asli
+        ?: 'bukti-pengaduan-' . $bukti->id;
+
+    $namaFile = $this->bersihkanNamaFile($namaFile);
+
+    $ukuranFile = $disk->size($path);
+
+    abort_if(
+        $bukti->ukuran_file !== null
+        && (int) $bukti->ukuran_file !== $ukuranFile,
+        409,
+        'Ukuran file bukti tidak sesuai dengan data asli.'
+    );
+
+    // ==========================================
+    // 6. MEMBUKA STREAM FILE
+    // ==========================================
+
+    $stream = $disk->readStream($path);
+
+    abort_unless(
+        is_resource($stream),
+        500,
+        'File bukti tidak dapat dibaca.'
+    );
+
+    // ==========================================
+    // 7. STREAMING DOWNLOAD
+    // ==========================================
+
+    return response()->streamDownload(
+        function () use ($stream) {
+
+            try {
+
+                while (!feof($stream)) {
+
+                    $chunk = fread($stream, 1024 * 1024);
+
+                    if ($chunk === false) {
+                        throw new \RuntimeException(
+                            'Gagal membaca stream bukti.'
+                        );
+                    }
+
+                    echo $chunk;
+
+                    flush();
+                }
+
+            } finally {
+
+                if (is_resource($stream)) {
+                    fclose($stream);
+                }
+            }
+
+        },
+        $namaFile,
+        [
+            'Content-Type' => 'application/octet-stream',
+            'Content-Length' => (string) $ukuranFile,
+            'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => 'private, no-store, max-age=0',
+            'X-Accel-Buffering' => 'no',
+        ]
+    );
+}
 
 
     // =========================================

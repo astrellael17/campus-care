@@ -17,6 +17,7 @@ class BuktiPengaduan extends Model
         'ukuran_file',
     ];
 
+
     public function pengaduan(): BelongsTo
     {
         return $this->belongsTo(Pengaduan::class);

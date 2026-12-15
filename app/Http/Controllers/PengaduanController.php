@@ -14,6 +14,8 @@ use Throwable;
 
 class PengaduanController extends Controller
 {
+    private const DISK_BUKTI = 'b2_evidence';
+
     public function store(Request $request)
     {
         // ==========================================
@@ -847,13 +849,21 @@ class PengaduanController extends Controller
 
                     foreach (($validated['bukti'] ?? []) as $file) {
 
-                        $pathBukti = $file->store(
-                            'bukti-pengaduan',
-                            'local'
+                        $direktori = 'bukti-pengaduan/cloud/' . $pengaduan->id;
+                        $namaSimpan = $file->hashName();
+                        $pathBukti = $direktori . '/' . $namaSimpan;
+
+                        // Catat path sebelum upload agar kegagalan parsial dapat dibersihkan.
+                        $pathBuktiTersimpan[] = $pathBukti;
+
+                        $hasilUpload = $file->storeAs(
+                            $direktori,
+                            $namaSimpan,
+                            ['disk' => self::DISK_BUKTI, 'visibility' => 'private']
                         );
 
 
-                        if (!$pathBukti) {
+                        if ($hasilUpload !== $pathBukti) {
 
                             throw new \RuntimeException(
                                 'Gagal menyimpan lampiran pengaduan.'
@@ -861,8 +871,6 @@ class PengaduanController extends Controller
 
                         }
 
-
-                        $pathBuktiTersimpan[] = $pathBukti;
 
                         $pengaduan->bukti()->create([
 
@@ -896,7 +904,7 @@ class PengaduanController extends Controller
             foreach ($pathBuktiTersimpan as $pathBukti) {
 
                 try {
-                    if (!Storage::disk('local')->delete($pathBukti)) {
+                    if (!Storage::disk(self::DISK_BUKTI)->delete($pathBukti)) {
                         report(new \RuntimeException(
                             'Gagal menghapus lampiran setelah transaksi gagal.'
                         ));

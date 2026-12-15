@@ -3312,6 +3312,23 @@ body.role-divisi-penanganan:has(#detailPengaduanPage)
     padding-inline: 18px;
 }
 
+/* ==========================================
+   WARNA TOMBOL UNDUH BUKTI PENGADUAN
+   ========================================== */
+
+a.ccd-file-button,
+a.ccd-file-button:link,
+a.ccd-file-button:visited,
+a.ccd-file-button:hover,
+a.ccd-file-button:active,
+a.ccd-file-button:focus-visible {
+    color: #FFFFFF !important;
+}
+
+a.ccd-file-button svg {
+    color: #FFFFFF !important;
+}
+
 /* Standar tipografi sidebar lintas halaman. */
 body.role-divisi-penanganan:has(#detailPengaduanPage) .sidebar-link { box-sizing: border-box; }
 body.role-divisi-penanganan:has(#detailPengaduanPage) .sidebar-link > span:last-child { font-size: inherit; line-height: inherit; font-weight: inherit; letter-spacing: normal; }

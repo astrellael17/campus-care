@@ -97,7 +97,8 @@ class StatistikLaporanController extends Controller
             'Biro Kampus Cabang',
 
         ];
-private const BULAN_AWAL = 9;
+    private const TAHUN_AWAL_AKADEMIK = 2024;
+    private const BULAN_AWAL = 9;
 
     private const JUMLAH_BULAN_AKADEMIK = 12;
 
@@ -167,7 +168,7 @@ private const BULAN_AWAL = 9;
 
         // Urutan filter mengikuti Dashboard Divisi Penanganan.
         $pilihanTahun = range(
-            $tahunAkademikSekarang - 2,
+            self::TAHUN_AWAL_AKADEMIK,
             $tahunAkademikSekarang
         );
 
@@ -197,8 +198,7 @@ private const BULAN_AWAL = 9;
         // =====================================================
 
         // Khusus Seluruh Periode, rentang grafik mencakup
-        // semua tahun akademik yang memiliki data, minimal
-        // tiga tahun akademik yang tersedia pada filter.
+        // seluruh tahun akademik sejak 2024/2025 dan data historis.
         $tahunAwalGrafik = $seluruhPeriode
             ? $pilihanTahun[0]
             : $tahun;
@@ -460,6 +460,13 @@ private const BULAN_AWAL = 9;
             $jenisPengaduan[$label] = ($jenisPengaduan[$label] ?? 0) + (int) $item->jumlah;
         }
         arsort($jenisPengaduan);
+
+        // Kategori Lainnya selalu berada di urutan terakhir.
+        if (array_key_exists('Lainnya', $jenisPengaduan)) {
+            $jumlahLainnya = $jenisPengaduan['Lainnya'];
+            unset($jenisPengaduan['Lainnya']);
+            $jenisPengaduan['Lainnya'] = $jumlahLainnya;
+        }
 
         $statistikKategoriDisembunyikan = false;
 
